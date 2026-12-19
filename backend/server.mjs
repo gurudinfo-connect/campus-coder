@@ -238,7 +238,15 @@ if(p==='/api/login'&&m==='POST'){limit(req);const b=await body(req),u=one('SELEC
 const u=user(req);
 if(p==='/api/java-practice'&&m==='GET')return send({enabled:javaEnabled()});
 if(p==='/api/java-practice'&&m==='POST'){const b=await body(req);return send(await practiceJava(b.code,b.stdin??''));}
-if(p==='/api/sql-practice'&&m==='POST'){const b=await body(req);return send(await practiceSQL(b.sql))}
+if(p==='/api/sql-practice'&&m==='POST'){
+  if(process.env.DEMO_MODE !== '1' ||
+     process.env.HOST !== '127.0.0.1'){
+    fail(403, 'Online SQL execution is disabled. Use a local SQL client.');
+  }
+
+  const b = await body(req);
+  return send(await practiceSQL(b.sql));
+}
 if(p==='/api/me')return send(publicUser(u));
 if(p==='/api/logout'&&m==='POST'){run('DELETE FROM sessions WHERE hash=?',tokenHash(req.headers.authorization.slice(7)));return send({ok:true})}
 if(p==='/api/courses'&&m==='GET')return send(q(`SELECT c.*,COUNT(l.id) lesson_count,SUM(CASE WHEN p.lesson_id IS NULL THEN 0 ELSE 1 END) completed FROM published_courses c LEFT JOIN lessons l ON l.course_id=c.id AND l.archived=0 AND (length(trim(l.content))>0 OR length(l.video)>0 OR length(l.material)>0) LEFT JOIN progress p ON p.lesson_id=l.id AND p.user_id=? WHERE c.archived=0 GROUP BY c.id ORDER BY c.catalogue_order`,u.id));
