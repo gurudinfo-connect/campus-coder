@@ -1,0 +1,1850 @@
+{
+  "source_pages": 60,
+  "overview": "<h3>COMPLETE COURSE HANDBOOK</h3>\n<h3>JavaScript</h3>\n<p>From first programs to interactive web applications, modern language features and browser APIs.</p>\n<h3>BEGINNER TO ADVANCED FOUNDATIONS</h3>\n<h3>What you will learn</h3>\n<p>Write clear programs with variables, conditions, loops, functions, strings, collections and objects. Understand type conversion, scope, error handling and debugging.</p>\n<p>Build interactive pages with the DOM and events. Retrieve and process JSON, use browser APIs, and organize larger programs with classes, modules and asynchronous functions.</p>\n<p>Develop reusable components, understand modern date/time types, inspect binary data, draw graphics and maintain older AJAX, jQuery and JSONP code.</p>\n<h3>How to use this handbook</h3>\n<p>Follow each lesson in order. Read the theory, type the example, predict the result, execute the code, and complete the exercise before checking its solution. The examples use small college-related datasets and interface elements.</p>\n<h3>Learning environment</h3>\n<p>A current browser, a text editor and optional Node.js for standalone language examples. Browser examples require a page; network and module examples require a local server. New APIs may require feature detection or a compatible runtime.</p>\n<h3>Course outcomes</h3>\n<p>49 ordered lessons across five syllabus groups, followed by applied labs, a course-dashboard project, a final assessment and answer key.</p>\n<h3>COURSE MAP / 1 OF 2</h3>\n<h3>Contents</h3>\n<h3>01 | JS Tutorial</h3>\n<p>01. JS Home (p. 5) 02. JS Introduction (p. 6)</p>\n<p>03. JS Where To (p. 7) 04. JS Output (p. 8)</p>\n<p>05. JS Syntax (p. 9) 06. JS Operators (p. 10)</p>\n<p>07. JS If Conditions (p. 11) 08. JS Loops (p. 12)</p>\n<p>09. JS Strings (p. 13) 10. JS Numbers (p. 14)</p>\n<p>11. JS Functions (p. 15) 12. JS Timers (p. 16)</p>\n<p>13. JS Objects (p. 17) 14. JS Scope (p. 18)</p>\n<p>15. JS Dates (p. 19) 16. JS Arrays (p. 20)</p>\n<p>17. JS Sets (p. 21) 18. JS Maps (p. 22)</p>\n<p>19. JS Iterations (p. 23) 20. JS Math (p. 24)</p>\n<p>21. JS RegExp (p. 25) 22. JS Data Types (p. 26)</p>\n<p>23. JS Errors (p. 27) 24. JS Debugging (p. 28)</p>\n<p>25. JS Style Guide (p. 29) 26. JS Reference (p. 30)</p>\n<p>27. JS Projects (p. 31) 28. JS Versions (p. 32)</p>\n<p>29. JS HTML DOM (p. 33) 30. JS HTML Events (p. 34)</p>\n<p>31. JS HTML First (p. 35)</p>\n<h3>COURSE MAP / 2 OF 2</h3>\n<h3>Contents / continued</h3>\n<h3>02 | JS Web API</h3>\n<p>32. JS Window API | page 36</p>\n<p>33. JS Fetch API | page 37</p>\n<p>34. JS JSON | page 38</p>\n<p>35. JS Web API | page 39</p>\n<h3>03 | JS Advanced</h3>\n<p>36. JS Temporal | page 40</p>\n<p>37. JS Functions | page 41</p>\n<p>38. JS Objects | page 42</p>\n<p>39. JS Classes | page 43</p>\n<p>40. JS Asynchronous | page 44</p>\n<p>41. JS Modules | page 45</p>\n<p>42. JS Meta &amp; Proxy | page 46</p>\n<p>43. JS Typed Arrays | page 47</p>\n<p>44. JS DOM Navigation | page 48</p>\n<p>45. JS Graphics | page 49</p>\n<h3>04 | Old Technologies</h3>\n<p>46. JS AJAX | page 50</p>\n<p>47. JS jQuery | page 51</p>\n<p>48. JS JSONP | page 52</p>\n<h3>05 | JS Examples</h3>\n<p>49. JS Examples | page 53</p>\n<h3>Applied labs and assessment</h3>\n<p>54 | Marks calculator 55 | Interactive quiz 56 | Fetch and filter 57-58 | CC Learning dashboard capstone 59-60 | Final assessment and answer key</p>",
+  "lessons": [
+    {
+      "title": "Set up your coding workspace",
+      "module": "Practice Environment",
+      "page_start": 4,
+      "page_end": 4,
+      "duration": "Self-paced",
+      "content": "<h3>Step 1 - Create a folder</h3>\n<p>Create a folder called cc-javascript. Use a text editor to save index.html and app.js in that folder. HTML snippets can be placed inside the body of index.html; snippets starting with JavaScript statements can be placed in app.js or entered into the developer console. Run each lesson in a fresh page or console context to avoid duplicate declarations.</p>\n<h3>Step 2 - Create the starter page</h3>\n<pre><code>&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;\n  &lt;title&gt;CC JavaScript Practice&lt;/title&gt;\n  &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;\n&lt;/head&gt;\n&lt;body&gt;&lt;h1&gt;JavaScript practice&lt;/h1&gt;&lt;/body&gt;\n&lt;/html&gt;</code></pre>\n<h3>Step 3 - Run a script</h3>\n<p>Save console.log(&quot;Ready&quot;); in app.js. Open index.html in the browser, open Developer Tools (usually F12), select Console and inspect the output.</p>\n<h3>Step 4 - Use a local server</h3>\n<p>For modules and fetch, run the following command inside the project folder if Python 3 is installed. Open the local address printed by the server in the browser; stop the server with Ctrl+C. No external website is needed.</p>\n<pre><code>python -m http.server 8000</code></pre>\n<h3>Step 5 - Test and reset</h3>\n<p>Save changes, reload the page and inspect errors. For a console-only lesson, start with a fresh context or wrap its code in a block. For examples with multiple files, create each file separately as labeled. Never paste unknown scripts into a console.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create the starter page and app.js, run the script and check the console.",
+            "starter": {
+              "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CC JavaScript Practice</title>\n  \n</head>\n<body><h1>JavaScript practice</h1></body>\n</html>",
+              "css": "",
+              "js": "console.log(\"Ready\");"
+            },
+            "solution": "",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CC JavaScript Practice</title>\n  \n</head>\n<body><h1>JavaScript practice</h1></body>\n</html>",
+          "css": "",
+          "js": "console.log(\"Ready\");"
+        },
+        "note": "Preview combines index.html and app.js. For a separate server, use a free port such as 8080; CampusCoder uses 8000."
+      }
+    },
+    {
+      "title": "JS Home",
+      "module": "JS Tutorial",
+      "page_start": 5,
+      "page_end": 5,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>JavaScript adds behavior to a page: responding to input, calculating values, updating content and communicating with services. HTML supplies structure, CSS supplies presentation, and JavaScript coordinates actions. A browser includes a JavaScript engine and exposes browser APIs such as the DOM. Node.js runs JavaScript outside the browser but does not provide a page DOM by default.</p>\n<p>Begin with small programs, predict their output, then run them. Learn language fundamentals before manipulating a page. Use the browser developer tools Console for standalone JavaScript examples; use an HTML file for examples containing markup. Later, serve multi-file and network examples through a local HTTP server.</p>\n<h3>Worked example</h3>\n<pre><code>console.log(&#x27;Welcome to CC Learning&#x27;);\nconsole.log(12 + 8);</code></pre>\n<h3>Expected result</h3>\n<p>Welcome to CC Learning; then 20 appears in the console.</p>\n<h3>Practice exercise</h3>\n<p>Change the welcome text and calculate the total of 15 and 25.</p>\n<details><summary>Solution / self-check</summary><p>console.log(&#x27;Hello, student&#x27;); console.log(15 + 25); // 40</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Avoid confusing JavaScript with Java: they are separate languages. Save your files as UTF-8.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Change the welcome text and calculate the total of 15 and 25.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "console.log('Welcome to CC Learning');\nconsole.log(12 + 8);"
+            },
+            "solution": "console.log('Hello, student'); console.log(15 + 25); // 40",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "console.log('Welcome to CC Learning');\nconsole.log(12 + 8);"
+        }
+      }
+    },
+    {
+      "title": "JS Introduction",
+      "module": "JS Tutorial",
+      "page_start": 6,
+      "page_end": 6,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>JavaScript programs consist of statements and expressions. An expression produces a value; a statement performs a task. Variables hold values, functions group reusable behavior, and events signal that something happened. JavaScript is dynamically typed: a variable may hold values of different types over time, although predictable types make programs easier to maintain.</p>\n<p>A typical interaction has three stages: receive input, transform it, and produce a result. The browser can change page text without reloading. The example uses a button and an event listener; the HTML must exist before the script runs.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;p id=&quot;message&quot;&gt;Ready&lt;/p&gt;\n&lt;button id=&quot;start&quot;&gt;Start lesson&lt;/button&gt;\n&lt;script&gt;\n  document.querySelector(&#x27;#start&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {\n    document.querySelector(&#x27;#message&#x27;).textContent = &#x27;Lesson started&#x27;;\n  });\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>Clicking the button replaces Ready with Lesson started.</p>\n<h3>Practice exercise</h3>\n<p>Change the message to Course completed when the button is clicked.</p>\n<details><summary>Solution / self-check</summary><p>Inside the listener, set message.textContent to &#x27;Course completed&#x27; using document.querySelector(&#x27;#message&#x27;).</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Use textContent for plain text instead of inserting arbitrary HTML.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Change the message to Course completed when the button is clicked.",
+            "starter": {
+              "html": "<p id=\"message\">Ready</p>\n<button id=\"start\">Start lesson</button>",
+              "css": "",
+              "js": "  document.querySelector('#start').addEventListener('click', () => {\n    document.querySelector('#message').textContent = 'Lesson started';\n  });"
+            },
+            "solution": "Inside the listener, set message.textContent to 'Course completed' using document.querySelector('#message').",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<p id=\"message\">Ready</p>\n<button id=\"start\">Start lesson</button>",
+          "css": "",
+          "js": "  document.querySelector('#start').addEventListener('click', () => {\n    document.querySelector('#message').textContent = 'Lesson started';\n  });"
+        }
+      }
+    },
+    {
+      "title": "JS Where To",
+      "module": "JS Tutorial",
+      "page_start": 7,
+      "page_end": 7,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Scripts may be written inside a script element or loaded from a separate .js file. An external script promotes reuse and separates behavior from markup. A classic script with defer runs after document parsing, in document order; async runs when available and does not guarantee order. Module scripts are deferred by default and have their own scope.</p>\n<p>Create index.html and app.js in the same directory. The HTML script element loads app.js. For module examples or fetch requests, serve the folder over HTTP rather than opening file URLs directly.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;!-- index.html --&gt;\n&lt;p id=&quot;status&quot;&gt;Waiting&lt;/p&gt;\n&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre>\n<pre><code>// app.js (separate file)\ndocument.getElementById(&#x27;status&#x27;).textContent = &#x27;Loaded&#x27;;</code></pre>\n<h3>Expected result</h3>\n<p>The paragraph displays Loaded once the external script executes.</p>\n<h3>Practice exercise</h3>\n<p>Move the external script into a folder named js and update the HTML.</p>\n<details><summary>Solution / self-check</summary><p>&lt;script src=&quot;js/app.js&quot; defer&gt;&lt;/script&gt;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not paste HTML tags into a JavaScript file. Relative paths are resolved from the document URL for script src.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Move the external script into a folder named js and update the HTML.",
+            "starter": {
+              "html": "<!-- index.html -->\n<p id=\"status\">Waiting</p>",
+              "css": "",
+              "js": "// app.js (separate file)\ndocument.getElementById('status').textContent = 'Loaded';"
+            },
+            "solution": "<script src=\"js/app.js\" defer></script>",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<!-- index.html -->\n<p id=\"status\">Waiting</p>",
+          "css": "",
+          "js": "// app.js (separate file)\ndocument.getElementById('status').textContent = 'Loaded';"
+        },
+        "note": "Preview combines the two files; original files are included in javascript-labs/external-script."
+      }
+    },
+    {
+      "title": "JS Output",
+      "module": "JS Tutorial",
+      "page_start": 8,
+      "page_end": 8,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A program can present results in the developer console, the page, or a dialog. console.log helps inspect values while debugging. textContent updates visible text safely. alert opens a blocking browser dialog and is generally unsuitable for routine interface feedback. document.write can overwrite a loaded document and should not be used for modern applications.</p>\n<p>Use output appropriate to the audience: console messages for developers and semantic HTML elements for learners. An output element or status region can communicate calculations to users, including those using assistive technologies.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;\n&lt;script&gt;\n  const total = 25 + 35;\n  console.log({ total });\n  document.getElementById(&#x27;result&#x27;).textContent = `Total: ${total}`;\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>The page shows Total: 60; the console shows an object containing total: 60.</p>\n<h3>Practice exercise</h3>\n<p>Display the average of 80 and 90 inside the result paragraph.</p>\n<details><summary>Solution / self-check</summary><p>document.getElementById(&#x27;result&#x27;).textContent = `Average: ${(80 + 90) / 2}`;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Use descriptive messages instead of relying on the console for user-visible errors.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Display the average of 80 and 90 inside the result paragraph.",
+            "starter": {
+              "html": "<p id=\"result\" role=\"status\"></p>",
+              "css": "",
+              "js": "  const total = 25 + 35;\n  console.log({ total });\n  document.getElementById('result').textContent = `Total: ${total}`;"
+            },
+            "solution": "document.getElementById('result').textContent = `Average: ${(80 + 90) / 2}`;",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<p id=\"result\" role=\"status\"></p>",
+          "css": "",
+          "js": "  const total = 25 + 35;\n  console.log({ total });\n  document.getElementById('result').textContent = `Total: ${total}`;"
+        }
+      }
+    },
+    {
+      "title": "JS Syntax",
+      "module": "JS Tutorial",
+      "page_start": 9,
+      "page_end": 9,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Identifiers name variables and functions. They are case-sensitive and cannot be reserved keywords. Use let for reassigned variables and const for bindings that are not reassigned. var is function-scoped and has older hoisting behavior. Comments begin with // or use /* ... */. Semicolons can often be inferred but explicit statement endings avoid certain parsing surprises.</p>\n<p>Literals are values written directly in source code, such as 42, &#x27;HTML&#x27;, true, and [1, 2]. Blocks use braces. Declare variables before using them; const and let have a temporal dead zone before initialization. A const object can still be mutated.</p>\n<h3>Worked example</h3>\n<pre><code>const course = &#x27;JavaScript&#x27;;\nlet completed = 2;\ncompleted += 1;\nconst progress = { course, completed };\nprogress.completed = 4;\nconsole.log(progress.completed);</code></pre>\n<h3>Expected result</h3>\n<p>4; the object property changes without reassigning progress.</p>\n<h3>Practice exercise</h3>\n<p>Declare a constant totalLessons of 10 and a mutable done of 3. Increase done by 2.</p>\n<details><summary>Solution / self-check</summary><p>const totalLessons = 10; let done = 3; done += 2;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Prefer meaningful names such as lessonCount over x. Do not redeclare let or const in the same scope.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Declare a constant totalLessons of 10 and a mutable done of 3. Increase done by 2.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const course = 'JavaScript';\nlet completed = 2;\ncompleted += 1;\nconst progress = { course, completed };\nprogress.completed = 4;\nconsole.log(progress.completed);"
+            },
+            "solution": "const totalLessons = 10; let done = 3; done += 2;",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const course = 'JavaScript';\nlet completed = 2;\ncompleted += 1;\nconst progress = { course, completed };\nprogress.completed = 4;\nconsole.log(progress.completed);"
+        }
+      }
+    },
+    {
+      "title": "JS Operators",
+      "module": "JS Tutorial",
+      "page_start": 10,
+      "page_end": 10,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Arithmetic operators include +, -, *, /, %, and **. Assignment operators update bindings. Comparisons return booleans; strict equality (===) checks types and values without coercion. Logical operators &amp;&amp; and || short-circuit and return operands, not necessarily booleans. Nullish coalescing (??) falls back only for null or undefined. Optional chaining (?.) avoids access on nullish values.</p>\n<p>Precedence determines grouping; multiplication precedes addition. Use parentheses to express intention. The + operator can concatenate strings, so explicitly convert numeric input when necessary. Bitwise operators work with 32-bit integers for Number operands, and separately with BigInt.</p>\n<h3>Worked example</h3>\n<pre><code>const marks = 75;\nconsole.log(2 + 3 * 4, (2 + 3) * 4);\nconsole.log(marks &gt;= 50 &amp;&amp; marks &lt;= 100);\nconsole.log(&#x27;5&#x27; === 5, &#x27;5&#x27; == 5);\nconsole.log(0 ?? 10, 0 || 10);\nconsole.log({ profile: null }.profile?.name ?? &#x27;Guest&#x27;);</code></pre>\n<h3>Expected result</h3>\n<p>14 20; true; false true; 0 10; Guest.</p>\n<h3>Practice exercise</h3>\n<p>Calculate a discounted price of 1200 with a 15% discount, then check if it is below 1100.</p>\n<details><summary>Solution / self-check</summary><p>const price = 1200 * (1 - 0.15); console.log(price &lt; 1100); // true</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not use == merely to make mixed types compare equal. Validate and convert input deliberately.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Calculate a discounted price of 1200 with a 15% discount, then check if it is below 1100.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const marks = 75;\nconsole.log(2 + 3 * 4, (2 + 3) * 4);\nconsole.log(marks >= 50 && marks <= 100);\nconsole.log('5' === 5, '5' == 5);\nconsole.log(0 ?? 10, 0 || 10);\nconsole.log({ profile: null }.profile?.name ?? 'Guest');"
+            },
+            "solution": "const price = 1200 * (1 - 0.15); console.log(price < 1100); // true",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const marks = 75;\nconsole.log(2 + 3 * 4, (2 + 3) * 4);\nconsole.log(marks >= 50 && marks <= 100);\nconsole.log('5' === 5, '5' == 5);\nconsole.log(0 ?? 10, 0 || 10);\nconsole.log({ profile: null }.profile?.name ?? 'Guest');"
+        }
+      }
+    },
+    {
+      "title": "JS If Conditions",
+      "module": "JS Tutorial",
+      "page_start": 11,
+      "page_end": 11,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Use if to execute a block when its condition is truthy, else if to test alternatives and else for the remaining case. Falsy values include false, 0, -0, 0n, an empty string, null, undefined and NaN. A non-empty string such as &#x27;false&#x27; is truthy. A conditional expression (condition ? a : b) selects one of two values.</p>\n<p>A switch compares a value against cases using strict equality. A break prevents unintended fall-through. For ranges, if/else is usually clearer. Check invalid values before applying business rules.</p>\n<h3>Worked example</h3>\n<pre><code>function grade(score) {\n  if (!Number.isFinite(score) || score &lt; 0 || score &gt; 100) {\n    return &#x27;Invalid&#x27;;\n  }\n  if (score &gt;= 90) return &#x27;A&#x27;;\n  if (score &gt;= 75) return &#x27;B&#x27;;\n  if (score &gt;= 50) return &#x27;C&#x27;;\n  return &#x27;Fail&#x27;;\n}\nconsole.log(grade(82), grade(-3));</code></pre>\n<h3>Expected result</h3>\n<p>B Invalid.</p>\n<h3>Practice exercise</h3>\n<p>Write a function returning Eligible when attendance is at least 75 and Not eligible otherwise.</p>\n<details><summary>Solution / self-check</summary><p>const eligibility = n =&gt; n &gt;= 75 ? &#x27;Eligible&#x27; : &#x27;Not eligible&#x27;;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Order conditions from most restrictive to least restrictive. Test exact boundary values.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Write a function returning Eligible when attendance is at least 75 and Not eligible otherwise.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function grade(score) {\n  if (!Number.isFinite(score) || score < 0 || score > 100) {\n    return 'Invalid';\n  }\n  if (score >= 90) return 'A';\n  if (score >= 75) return 'B';\n  if (score >= 50) return 'C';\n  return 'Fail';\n}\nconsole.log(grade(82), grade(-3));"
+            },
+            "solution": "const eligibility = n => n >= 75 ? 'Eligible' : 'Not eligible';",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function grade(score) {\n  if (!Number.isFinite(score) || score < 0 || score > 100) {\n    return 'Invalid';\n  }\n  if (score >= 90) return 'A';\n  if (score >= 75) return 'B';\n  if (score >= 50) return 'C';\n  return 'Fail';\n}\nconsole.log(grade(82), grade(-3));"
+        }
+      }
+    },
+    {
+      "title": "JS Loops",
+      "module": "JS Tutorial",
+      "page_start": 12,
+      "page_end": 12,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A for loop contains initialization, condition and update. A while loop checks its condition before each iteration; do...while checks after the body, so it executes at least once. break exits the loop and continue skips the remainder of the current iteration. for...of traverses iterable values; for...in enumerates enumerable string keys, including inherited keys.</p>\n<p>Use a loop when the same operation must occur repeatedly. Establish a termination condition, then update the state. Array indices begin at zero, so a loop normally uses i &lt; array.length rather than &lt;=.</p>\n<h3>Worked example</h3>\n<pre><code>const marks = [70, 85, 90];\nlet sum = 0;\nfor (const mark of marks) {\n  sum += mark;\n}\nfor (let i = 1; i &lt;= 3; i++) {\n  console.log(`Lesson ${i}`);\n}\nconsole.log(sum / marks.length);</code></pre>\n<h3>Expected result</h3>\n<p>Lesson 1, Lesson 2, Lesson 3, then approximately 81.67.</p>\n<h3>Practice exercise</h3>\n<p>Print only even integers from 1 to 10 using a for loop.</p>\n<details><summary>Solution / self-check</summary><p>for (let i = 2; i &lt;= 10; i += 2) console.log(i);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Avoid infinite loops and do not use for...in to iterate array values.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Print only even integers from 1 to 10 using a for loop.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const marks = [70, 85, 90];\nlet sum = 0;\nfor (const mark of marks) {\n  sum += mark;\n}\nfor (let i = 1; i <= 3; i++) {\n  console.log(`Lesson ${i}`);\n}\nconsole.log(sum / marks.length);"
+            },
+            "solution": "for (let i = 2; i <= 10; i += 2) console.log(i);",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const marks = [70, 85, 90];\nlet sum = 0;\nfor (const mark of marks) {\n  sum += mark;\n}\nfor (let i = 1; i <= 3; i++) {\n  console.log(`Lesson ${i}`);\n}\nconsole.log(sum / marks.length);"
+        }
+      }
+    },
+    {
+      "title": "JS Strings",
+      "module": "JS Tutorial",
+      "page_start": 13,
+      "page_end": 13,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Strings represent immutable sequences of UTF-16 code units. Single quotes, double quotes and template literals are valid. Template literals support interpolation with ${expression} and multiline text. Common methods include slice, includes, indexOf, replace, split, trim, toUpperCase and toLowerCase. Methods produce new strings; they do not change the original.</p>\n<p>Use trim to remove surrounding whitespace, then normalize case where appropriate. indexOf returns -1 when a substring is absent. replace replaces the first string match; replaceAll handles all matches. length counts code units, not always user-perceived characters (emoji may occupy multiple units).</p>\n<h3>Worked example</h3>\n<pre><code>const raw = &#x27;  JavaScript Basics  &#x27;;\nconst title = raw.trim();\nconsole.log(title.length, title.slice(0, 10));\nconsole.log(title.includes(&#x27;Basics&#x27;));\nconsole.log(title.replace(&#x27;Basics&#x27;, &#x27;Advanced&#x27;));\nconsole.log(&#x27;HTML,CSS,JS&#x27;.split(&#x27;,&#x27;));</code></pre>\n<h3>Expected result</h3>\n<p>17 JavaScript; true; JavaScript Advanced; an array of three course names.</p>\n<h3>Practice exercise</h3>\n<p>Normalize &#x27; STUDENT@EXAMPLE.COM &#x27; to lowercase without surrounding spaces.</p>\n<details><summary>Solution / self-check</summary><p>console.log(&#x27; STUDENT@EXAMPLE.COM &#x27;.trim().toLowerCase());</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Treat strings as immutable and avoid assuming length equals visible character count.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Normalize ' STUDENT@EXAMPLE.COM ' to lowercase without surrounding spaces.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const raw = '  JavaScript Basics  ';\nconst title = raw.trim();\nconsole.log(title.length, title.slice(0, 10));\nconsole.log(title.includes('Basics'));\nconsole.log(title.replace('Basics', 'Advanced'));\nconsole.log('HTML,CSS,JS'.split(','));"
+            },
+            "solution": "console.log(' STUDENT@EXAMPLE.COM '.trim().toLowerCase());",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const raw = '  JavaScript Basics  ';\nconst title = raw.trim();\nconsole.log(title.length, title.slice(0, 10));\nconsole.log(title.includes('Basics'));\nconsole.log(title.replace('Basics', 'Advanced'));\nconsole.log('HTML,CSS,JS'.split(','));"
+        }
+      }
+    },
+    {
+      "title": "JS Numbers",
+      "module": "JS Tutorial",
+      "page_start": 14,
+      "page_end": 14,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Number uses IEEE 754 double-precision floating-point representation, which can introduce rounding differences. NaN represents an invalid numeric result and Infinity is possible. Number.isFinite and Number.isNaN test values without coercion. Number(), parseInt and parseFloat perform different conversions; parseInt can accept an initial numeric portion of a string.</p>\n<p>BigInt stores integers beyond the safe Number integer range. Write a literal with n, such as 9007199254740993n. Do not mix BigInt and Number in ordinary arithmetic. For monetary calculations, consider storing integer minor units and formatting at the presentation boundary.</p>\n<h3>Worked example</h3>\n<pre><code>const amount = Number(&#x27;125.50&#x27;);\nconsole.log(amount + 10);\nconsole.log(Number.isNaN(Number(&#x27;abc&#x27;)));\nconsole.log((0.1 + 0.2).toFixed(2));\nconsole.log(Number.isSafeInteger(9007199254740992));\nconsole.log(9007199254740993n + 1n);</code></pre>\n<h3>Expected result</h3>\n<p>135.5; true; string &#x27;0.30&#x27;; false; 9007199254740994n.</p>\n<h3>Practice exercise</h3>\n<p>Convert &#x27;42&#x27; into a number and reject an empty or invalid input.</p>\n<details><summary>Solution / self-check</summary><p>const s = &#x27;42&#x27;; const n = Number(s); console.log(s.trim() !== &#x27;&#x27; &amp;&amp; Number.isFinite(n));</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Remember that toFixed returns a string. Number(&#x27;&#x27;) produces 0, so reject empty input separately.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Convert '42' into a number and reject an empty or invalid input.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const amount = Number('125.50');\nconsole.log(amount + 10);\nconsole.log(Number.isNaN(Number('abc')));\nconsole.log((0.1 + 0.2).toFixed(2));\nconsole.log(Number.isSafeInteger(9007199254740992));\nconsole.log(9007199254740993n + 1n);"
+            },
+            "solution": "const s = '42'; const n = Number(s); console.log(s.trim() !== '' && Number.isFinite(n));",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const amount = Number('125.50');\nconsole.log(amount + 10);\nconsole.log(Number.isNaN(Number('abc')));\nconsole.log((0.1 + 0.2).toFixed(2));\nconsole.log(Number.isSafeInteger(9007199254740992));\nconsole.log(9007199254740993n + 1n);"
+        }
+      }
+    },
+    {
+      "title": "JS Functions",
+      "module": "JS Tutorial",
+      "page_start": 15,
+      "page_end": 15,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A function is a reusable unit that may receive arguments and return a result. Declarations, function expressions and arrow functions are common forms. Parameters are names in the definition; arguments are actual values supplied by callers. Default parameters apply when an argument is undefined. A return statement ends execution and yields a value.</p>\n<p>Keep calculations separate from UI updates where possible. Pure functions avoid external changes and return the same result for the same inputs. Arrow functions have lexical this and cannot be used as constructors; normal functions have call-dependent this.</p>\n<h3>Worked example</h3>\n<pre><code>function percent(done, total = 10) {\n  if (total &lt;= 0) return 0;\n  return (done / total) * 100;\n}\nconst square = n =&gt; n * n;\nconsole.log(percent(4), square(6));</code></pre>\n<h3>Expected result</h3>\n<p>40 36.</p>\n<h3>Practice exercise</h3>\n<p>Create a function that takes three marks and returns their average.</p>\n<details><summary>Solution / self-check</summary><p>const average = (a, b, c) =&gt; (a + b + c) / 3;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Return values rather than only logging them if the result is needed elsewhere.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create a function that takes three marks and returns their average.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function percent(done, total = 10) {\n  if (total <= 0) return 0;\n  return (done / total) * 100;\n}\nconst square = n => n * n;\nconsole.log(percent(4), square(6));"
+            },
+            "solution": "const average = (a, b, c) => (a + b + c) / 3;",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function percent(done, total = 10) {\n  if (total <= 0) return 0;\n  return (done / total) * 100;\n}\nconst square = n => n * n;\nconsole.log(percent(4), square(6));"
+        }
+      }
+    },
+    {
+      "title": "JS Timers",
+      "module": "JS Tutorial",
+      "page_start": 16,
+      "page_end": 16,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>setTimeout schedules a callback after a minimum delay; setInterval schedules recurring callbacks. clearTimeout and clearInterval cancel timers using their returned handles. Timer execution is not exact because the event loop may be busy, and browsers may throttle background tabs. A delay of zero does not mean immediate execution.</p>\n<p>Use a function as the callback, not a string of code. Clean up repeating timers when a task finishes. For animations use requestAnimationFrame; for elapsed time measure timestamps rather than counting intervals.</p>\n<h3>Worked example</h3>\n<pre><code>let count = 0;\nconst timer = setInterval(() =&gt; {\n  count++;\n  console.log(count);\n  if (count === 3) clearInterval(timer);\n}, 1000);\nsetTimeout(() =&gt; console.log(&#x27;Started&#x27;), 100);</code></pre>\n<h3>Expected result</h3>\n<p>Started appears first, followed by 1, 2 and 3 at roughly one-second intervals.</p>\n<h3>Practice exercise</h3>\n<p>Schedule a reminder after two seconds and cancel it immediately.</p>\n<details><summary>Solution / self-check</summary><p>const id = setTimeout(() =&gt; console.log(&#x27;Reminder&#x27;), 2000); clearTimeout(id);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Never assume timers run at precise real-time deadlines.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Schedule a reminder after two seconds and cancel it immediately.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "let count = 0;\nconst timer = setInterval(() => {\n  count++;\n  console.log(count);\n  if (count === 3) clearInterval(timer);\n}, 1000);\nsetTimeout(() => console.log('Started'), 100);"
+            },
+            "solution": "const id = setTimeout(() => console.log('Reminder'), 2000); clearTimeout(id);",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "let count = 0;\nconst timer = setInterval(() => {\n  count++;\n  console.log(count);\n  if (count === 3) clearInterval(timer);\n}, 1000);\nsetTimeout(() => console.log('Started'), 100);"
+        }
+      }
+    },
+    {
+      "title": "JS Objects",
+      "module": "JS Tutorial",
+      "page_start": 17,
+      "page_end": 17,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Objects associate property keys with values. Object literals use braces and key-value pairs. Dot notation uses a fixed identifier; bracket notation supports computed keys. Methods are functions stored as properties. Destructuring extracts properties, and spread copies enumerable own properties into a new object, but nested values remain shared.</p>\n<p>Objects are compared by identity, not by matching contents. A normal method can access its receiver through this when called as obj.method(). Object.keys, Object.values and Object.entries return arrays of own enumerable string-keyed properties or pairs.</p>\n<h3>Worked example</h3>\n<pre><code>const student = {\n  name: &#x27;Maya&#x27;, marks: 82,\n  passed() { return this.marks &gt;= 50; }\n};\nconst { name, marks } = student;\nconst updated = { ...student, marks: 90 };\nconsole.log(name, marks, student.passed());\nconsole.log(updated.marks, student.marks);</code></pre>\n<h3>Expected result</h3>\n<p>Maya 82 true; 90 82.</p>\n<h3>Practice exercise</h3>\n<p>Create a course object with title and duration; read duration using bracket notation.</p>\n<details><summary>Solution / self-check</summary><p>const course = { title: &#x27;JS&#x27;, duration: 30 }; console.log(course[&#x27;duration&#x27;]);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A spread copy is shallow; nested objects can still be shared.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create a course object with title and duration; read duration using bracket notation.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const student = {\n  name: 'Maya', marks: 82,\n  passed() { return this.marks >= 50; }\n};\nconst { name, marks } = student;\nconst updated = { ...student, marks: 90 };\nconsole.log(name, marks, student.passed());\nconsole.log(updated.marks, student.marks);"
+            },
+            "solution": "const course = { title: 'JS', duration: 30 }; console.log(course['duration']);",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const student = {\n  name: 'Maya', marks: 82,\n  passed() { return this.marks >= 50; }\n};\nconst { name, marks } = student;\nconst updated = { ...student, marks: 90 };\nconsole.log(name, marks, student.passed());\nconsole.log(updated.marks, student.marks);"
+        }
+      }
+    },
+    {
+      "title": "JS Scope",
+      "module": "JS Tutorial",
+      "page_start": 18,
+      "page_end": 18,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Scope determines where a binding is accessible. let and const are block-scoped, while var is function-scoped. Functions create local scopes and can access bindings in their enclosing lexical scopes. A closure retains access to those bindings after the outer function finishes.</p>\n<p>Avoid accidental global variables by declaring names. Modules use strict mode automatically. Shadowing occurs when an inner binding uses the same name as an outer binding. Use distinct names when shadowing would confuse readers.</p>\n<h3>Worked example</h3>\n<pre><code>function makeCounter() {\n  let count = 0;\n  return () =&gt; ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());\nif (true) {\n  const message = &#x27;inside block&#x27;;\n  console.log(message);\n}</code></pre>\n<h3>Expected result</h3>\n<p>1 2; inside block. message is unavailable outside its block.</p>\n<h3>Practice exercise</h3>\n<p>Create two independent counters with makeCounter and call each once.</p>\n<details><summary>Solution / self-check</summary><p>const a = makeCounter(); const b = makeCounter(); console.log(a(), b()); // 1 1</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not confuse closure with a snapshot: it retains access to live lexical bindings.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create two independent counters with makeCounter and call each once.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());\nif (true) {\n  const message = 'inside block';\n  console.log(message);\n}"
+            },
+            "solution": "const a = makeCounter(); const b = makeCounter(); console.log(a(), b()); // 1 1",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());\nif (true) {\n  const message = 'inside block';\n  console.log(message);\n}"
+        }
+      }
+    },
+    {
+      "title": "JS Dates",
+      "module": "JS Tutorial",
+      "page_start": 19,
+      "page_end": 19,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Date represents a timestamp in milliseconds relative to the Unix epoch. Local and UTC getters display that same instant differently. Use ISO date-time strings with explicit offsets for predictable parsing. Numeric Date constructor months are zero-based; getMonth also returns 0 through 11. Invalid dates have a NaN timestamp.</p>\n<p>Use toISOString for UTC serialization and Intl.DateTimeFormat for display in a chosen locale and time zone. Calendar arithmetic in local time can cross daylight-saving changes. For date-only records, keep the calendar date as a string or use Temporal.PlainDate where supported.</p>\n<h3>Worked example</h3>\n<pre><code>const exam = new Date(&#x27;2026-12-15T09:00:00Z&#x27;);\nconsole.log(exam.toISOString());\nconsole.log(exam.getUTCMonth() + 1);\nconst next = new Date(exam.getTime() + 3600000);\nconsole.log(next.toISOString());</code></pre>\n<h3>Expected result</h3>\n<p>2026-12-15T09:00:00.000Z; 12; 2026-12-15T10:00:00.000Z.</p>\n<h3>Practice exercise</h3>\n<p>Find the difference in hours between exam and next.</p>\n<details><summary>Solution / self-check</summary><p>console.log((next - exam) / 3600000); // 1</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Avoid parsing locale-dependent strings such as 03/04/26.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Find the difference in hours between exam and next.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const exam = new Date('2026-12-15T09:00:00Z');\nconsole.log(exam.toISOString());\nconsole.log(exam.getUTCMonth() + 1);\nconst next = new Date(exam.getTime() + 3600000);\nconsole.log(next.toISOString());"
+            },
+            "solution": "console.log((next - exam) / 3600000); // 1",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const exam = new Date('2026-12-15T09:00:00Z');\nconsole.log(exam.toISOString());\nconsole.log(exam.getUTCMonth() + 1);\nconst next = new Date(exam.getTime() + 3600000);\nconsole.log(next.toISOString());"
+        }
+      }
+    },
+    {
+      "title": "JS Arrays",
+      "module": "JS Tutorial",
+      "page_start": 20,
+      "page_end": 20,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Arrays are ordered, zero-indexed collections. Access elements with brackets and inspect length. push/pop operate at the end; shift/unshift at the beginning. splice changes the original array, whereas slice creates a shallow copy. map transforms values, filter selects values, reduce accumulates and find returns the first matching item or undefined.</p>\n<p>Sort mutates the array and defaults to string comparison; use a numeric comparator or toSorted where supported for a non-mutating version. Array.isArray reliably distinguishes arrays from other objects. Spread copies an array shallowly.</p>\n<h3>Worked example</h3>\n<pre><code>const marks = [82, 45, 96, 71];\nconst passed = marks.filter(n =&gt; n &gt;= 50);\nconst bonus = passed.map(n =&gt; n + 2);\nconst sum = marks.reduce((a, n) =&gt; a + n, 0);\nconsole.log(passed, bonus, sum / marks.length);\nconsole.log([...marks].sort((a, b) =&gt; a - b));</code></pre>\n<h3>Expected result</h3>\n<p>[82,96,71]; [84,98,73]; 73.5; [45,71,82,96].</p>\n<h3>Practice exercise</h3>\n<p>Find the first mark above 90 and count the marks at least 70.</p>\n<details><summary>Solution / self-check</summary><p>console.log(marks.find(n =&gt; n &gt; 90), marks.filter(n =&gt; n &gt;= 70).length); // 96 3</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Use reduce with an initial value, especially if the array may be empty.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Find the first mark above 90 and count the marks at least 70.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const marks = [82, 45, 96, 71];\nconst passed = marks.filter(n => n >= 50);\nconst bonus = passed.map(n => n + 2);\nconst sum = marks.reduce((a, n) => a + n, 0);\nconsole.log(passed, bonus, sum / marks.length);\nconsole.log([...marks].sort((a, b) => a - b));"
+            },
+            "solution": "console.log(marks.find(n => n > 90), marks.filter(n => n >= 70).length); // 96 3",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const marks = [82, 45, 96, 71];\nconst passed = marks.filter(n => n >= 50);\nconst bonus = passed.map(n => n + 2);\nconst sum = marks.reduce((a, n) => a + n, 0);\nconsole.log(passed, bonus, sum / marks.length);\nconsole.log([...marks].sort((a, b) => a - b));"
+        }
+      }
+    },
+    {
+      "title": "JS Sets",
+      "module": "JS Tutorial",
+      "page_start": 21,
+      "page_end": 21,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A Set stores unique values and preserves insertion order during iteration. add inserts a value, has tests membership, delete removes a value and clear empties the set. size reports the number of unique entries. Values are compared using SameValueZero, so NaN equals NaN for membership; objects are compared by identity.</p>\n<p>Sets are useful for unique tags and membership tests. Convert arrays to sets to remove duplicate primitive values and use spread to convert back. Modern set operations include union, intersection, difference and symmetricDifference; feature availability may vary, so manual implementations remain useful.</p>\n<h3>Worked example</h3>\n<pre><code>const courses = new Set([&#x27;HTML&#x27;, &#x27;CSS&#x27;, &#x27;HTML&#x27;]);\ncourses.add(&#x27;JS&#x27;);\nconsole.log(courses.size, courses.has(&#x27;CSS&#x27;));\nconsole.log([...courses]);\nconst chosen = new Set([&#x27;CSS&#x27;, &#x27;SQL&#x27;]);\nconsole.log([...courses].filter(x =&gt; chosen.has(x)));</code></pre>\n<h3>Expected result</h3>\n<p>3 true; [HTML,CSS,JS]; [CSS].</p>\n<h3>Practice exercise</h3>\n<p>Remove duplicates from [2, 2, 3, 5, 3].</p>\n<details><summary>Solution / self-check</summary><p>console.log([...new Set([2, 2, 3, 5, 3])]); // [2,3,5]</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Two separate objects with equal properties are still separate Set values.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Remove duplicates from [2, 2, 3, 5, 3].",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const courses = new Set(['HTML', 'CSS', 'HTML']);\ncourses.add('JS');\nconsole.log(courses.size, courses.has('CSS'));\nconsole.log([...courses]);\nconst chosen = new Set(['CSS', 'SQL']);\nconsole.log([...courses].filter(x => chosen.has(x)));"
+            },
+            "solution": "console.log([...new Set([2, 2, 3, 5, 3])]); // [2,3,5]",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const courses = new Set(['HTML', 'CSS', 'HTML']);\ncourses.add('JS');\nconsole.log(courses.size, courses.has('CSS'));\nconsole.log([...courses]);\nconst chosen = new Set(['CSS', 'SQL']);\nconsole.log([...courses].filter(x => chosen.has(x)));"
+        }
+      }
+    },
+    {
+      "title": "JS Maps",
+      "module": "JS Tutorial",
+      "page_start": 22,
+      "page_end": 22,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A Map associates arbitrary keys with values, including object keys. set inserts or updates a pair; get reads the value; has tests whether the key exists; delete removes it; size counts entries. Map iteration yields key-value pairs in insertion order. Unlike ordinary object properties, numeric and string keys remain distinct.</p>\n<p>Use a Map for dynamic lookups and frequency counters. get returns undefined for missing keys, so use has if undefined is a valid stored value. Map does not directly serialize its entries through JSON.stringify; convert to an array of pairs when needed.</p>\n<h3>Worked example</h3>\n<pre><code>const counts = new Map();\nfor (const name of [&#x27;JS&#x27;, &#x27;CSS&#x27;, &#x27;JS&#x27;]) {\n  counts.set(name, (counts.get(name) ?? 0) + 1);\n}\nfor (const [name, count] of counts) {\n  console.log(name, count);\n}</code></pre>\n<h3>Expected result</h3>\n<p>JS 2; CSS 1.</p>\n<h3>Practice exercise</h3>\n<p>Create a Map associating course IDs 101 and 102 with names, and read 102.</p>\n<details><summary>Solution / self-check</summary><p>const m = new Map([[101, &#x27;HTML&#x27;], [102, &#x27;CSS&#x27;]]); console.log(m.get(102));</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Use map.set(key, value), not map[key] = value.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create a Map associating course IDs 101 and 102 with names, and read 102.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const counts = new Map();\nfor (const name of ['JS', 'CSS', 'JS']) {\n  counts.set(name, (counts.get(name) ?? 0) + 1);\n}\nfor (const [name, count] of counts) {\n  console.log(name, count);\n}"
+            },
+            "solution": "const m = new Map([[101, 'HTML'], [102, 'CSS']]); console.log(m.get(102));",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const counts = new Map();\nfor (const name of ['JS', 'CSS', 'JS']) {\n  counts.set(name, (counts.get(name) ?? 0) + 1);\n}\nfor (const [name, count] of counts) {\n  console.log(name, count);\n}"
+        }
+      }
+    },
+    {
+      "title": "JS Iterations",
+      "module": "JS Tutorial",
+      "page_start": 23,
+      "page_end": 23,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>An iterable implements Symbol.iterator, returning an iterator with next(). Each next call returns an object containing value and done. Arrays, strings, maps and sets are iterable. A generator function (function*) produces an iterator and pauses at yield. for...of consumes iterables automatically.</p>\n<p>Use generators for sequences created on demand. An iterator is stateful and can become exhausted. Ordinary objects are not iterable unless they define the protocol; use Object.entries for key-value traversal. Array forEach, map, filter and reduce offer callback-based traversal.</p>\n<h3>Worked example</h3>\n<pre><code>function* lessonNumbers(n) {\n  for (let i = 1; i &lt;= n; i++) yield i;\n}\nconst it = lessonNumbers(3);\nconsole.log(it.next());\nconsole.log([...it]);\nconsole.log([...lessonNumbers(2)]);</code></pre>\n<h3>Expected result</h3>\n<p>{value:1,done:false}; [2,3]; [1,2].</p>\n<h3>Practice exercise</h3>\n<p>Write a generator that yields the first three even positive integers.</p>\n<details><summary>Solution / self-check</summary><p>function* evens() { for (let i = 2; i &lt;= 6; i += 2) yield i; }</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A generator does not execute its body until iteration begins.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Write a generator that yields the first three even positive integers.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function* lessonNumbers(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\nconst it = lessonNumbers(3);\nconsole.log(it.next());\nconsole.log([...it]);\nconsole.log([...lessonNumbers(2)]);"
+            },
+            "solution": "function* evens() { for (let i = 2; i <= 6; i += 2) yield i; }",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function* lessonNumbers(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\nconst it = lessonNumbers(3);\nconsole.log(it.next());\nconsole.log([...it]);\nconsole.log([...lessonNumbers(2)]);"
+        }
+      }
+    },
+    {
+      "title": "JS Math",
+      "module": "JS Tutorial",
+      "page_start": 24,
+      "page_end": 24,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Math is a namespace of numeric functions and constants, including PI, abs, min, max, floor, ceil, round, trunc, sqrt and pow. Math.random produces a pseudo-random value from 0 inclusive to 1 exclusive. It is suitable for simple learning simulations but not passwords, authentication tokens or security decisions.</p>\n<p>To generate a random integer from min through max inclusive, scale the random range by max-min+1, floor it and add min. Use crypto.getRandomValues for cryptographic randomness. Math functions generally operate on Number, not BigInt.</p>\n<h3>Worked example</h3>\n<pre><code>console.log(Math.round(3.6), Math.floor(-2.3));\nconsole.log(Math.sqrt(81), Math.max(8, 3, 10));\nconst dice = Math.floor(Math.random() * 6) + 1;\nconsole.log(dice);</code></pre>\n<h3>Expected result</h3>\n<p>4 -3; 9 10; a varying integer from 1 to 6.</p>\n<h3>Practice exercise</h3>\n<p>Calculate the area of a circle with radius 5 and format to two decimals.</p>\n<details><summary>Solution / self-check</summary><p>console.log((Math.PI * 5 ** 2).toFixed(2)); // 78.54</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Math.floor rounds toward negative infinity, not toward zero.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Calculate the area of a circle with radius 5 and format to two decimals.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "console.log(Math.round(3.6), Math.floor(-2.3));\nconsole.log(Math.sqrt(81), Math.max(8, 3, 10));\nconst dice = Math.floor(Math.random() * 6) + 1;\nconsole.log(dice);"
+            },
+            "solution": "console.log((Math.PI * 5 ** 2).toFixed(2)); // 78.54",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "console.log(Math.round(3.6), Math.floor(-2.3));\nconsole.log(Math.sqrt(81), Math.max(8, 3, 10));\nconst dice = Math.floor(Math.random() * 6) + 1;\nconsole.log(dice);"
+        }
+      }
+    },
+    {
+      "title": "JS RegExp",
+      "module": "JS Tutorial",
+      "page_start": 25,
+      "page_end": 25,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Regular expressions describe text patterns. A literal /pattern/flags or new RegExp(pattern, flags) creates a pattern object. test returns a boolean; exec returns match details or null. String methods match, matchAll, search and replace work with patterns. Character classes such as [A-Z], quantifiers such as + and anchors ^ and $ control matching.</p>\n<p>Flags include i for case-insensitive matching, g for global matching and m for multiline anchors. Global or sticky regex objects update lastIndex during test and exec, so repeated tests can surprise. Validate simple formats with regex but use appropriate parsers for complex formats.</p>\n<h3>Worked example</h3>\n<pre><code>const code = /^[A-Z]{2}\\d{3}$/;\nconsole.log(code.test(&#x27;JS101&#x27;), code.test(&#x27;js101&#x27;));\nconst text = &#x27;Lesson 12, chapter 3&#x27;;\nconsole.log(text.match(/\\d+/g));\nconsole.log(text.replace(/\\d+/g, &#x27;#&#x27;));</code></pre>\n<h3>Expected result</h3>\n<p>true false; [&#x27;12&#x27;,&#x27;3&#x27;]; Lesson #, chapter #.</p>\n<h3>Practice exercise</h3>\n<p>Check whether a PIN consists of exactly six digits.</p>\n<details><summary>Solution / self-check</summary><p>const pin = /^\\d{6}$/; console.log(pin.test(&#x27;500001&#x27;)); // true</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Anchor whole-field validation; do not treat regex as a complete security boundary.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Check whether a PIN consists of exactly six digits.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const code = /^[A-Z]{2}\\d{3}$/;\nconsole.log(code.test('JS101'), code.test('js101'));\nconst text = 'Lesson 12, chapter 3';\nconsole.log(text.match(/\\d+/g));\nconsole.log(text.replace(/\\d+/g, '#'));"
+            },
+            "solution": "const pin = /^\\d{6}$/; console.log(pin.test('500001')); // true",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const code = /^[A-Z]{2}\\d{3}$/;\nconsole.log(code.test('JS101'), code.test('js101'));\nconst text = 'Lesson 12, chapter 3';\nconsole.log(text.match(/\\d+/g));\nconsole.log(text.replace(/\\d+/g, '#'));"
+        }
+      }
+    },
+    {
+      "title": "JS Data Types",
+      "module": "JS Tutorial",
+      "page_start": 26,
+      "page_end": 26,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>JavaScript has seven primitive types: undefined, null, boolean, number, bigint, string and symbol. Objects include arrays and functions. typeof returns useful categories, but typeof null is &#x27;object&#x27; for historical reasons; typeof a function is &#x27;function&#x27;. Use Array.isArray to identify arrays. Values can be explicitly converted with String, Number and Boolean.</p>\n<p>Primitive values are immutable. Objects can be mutated and multiple variables may refer to the same object. Assignment copies the value (which for objects is a reference). Strict equality distinguishes different types; Object.is differs for NaN and signed zero.</p>\n<h3>Worked example</h3>\n<pre><code>console.log(typeof 42, typeof 42n, typeof null);\nconsole.log(Array.isArray([]), typeof (() =&gt; {}));\nconsole.log(Boolean(&#x27;false&#x27;), Number(&#x27;12&#x27;));\nconst a = { score: 1 }; const b = a;\nb.score = 5;\nconsole.log(a.score, Object.is(NaN, NaN));</code></pre>\n<h3>Expected result</h3>\n<p>number bigint object; true function; true 12; 5 true.</p>\n<h3>Practice exercise</h3>\n<p>Test whether a value is null or an array without using typeof alone.</p>\n<details><summary>Solution / self-check</summary><p>const value = []; console.log(value === null, Array.isArray(value));</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not infer a boolean value from a non-empty string containing the word false.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Test whether a value is null or an array without using typeof alone.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "console.log(typeof 42, typeof 42n, typeof null);\nconsole.log(Array.isArray([]), typeof (() => {}));\nconsole.log(Boolean('false'), Number('12'));\nconst a = { score: 1 }; const b = a;\nb.score = 5;\nconsole.log(a.score, Object.is(NaN, NaN));"
+            },
+            "solution": "const value = []; console.log(value === null, Array.isArray(value));",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "console.log(typeof 42, typeof 42n, typeof null);\nconsole.log(Array.isArray([]), typeof (() => {}));\nconsole.log(Boolean('false'), Number('12'));\nconst a = { score: 1 }; const b = a;\nb.score = 5;\nconsole.log(a.score, Object.is(NaN, NaN));"
+        }
+      }
+    },
+    {
+      "title": "JS Errors",
+      "module": "JS Tutorial",
+      "page_start": 27,
+      "page_end": 27,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Syntax errors prevent parsing. Runtime errors arise during execution, such as accessing a property of null or calling an undefined function. Logical errors produce wrong results without necessarily throwing. try/catch handles thrown errors in its synchronous execution, finally performs cleanup, and throw signals exceptional conditions.</p>\n<p>Use Error subclasses such as TypeError or RangeError for meaningful failures. Do not swallow errors silently. Asynchronous promise rejections must be awaited inside try/catch or handled with catch on the promise chain.</p>\n<h3>Worked example</h3>\n<pre><code>function divide(a, b) {\n  if (b === 0) throw new RangeError(&#x27;Zero divisor&#x27;);\n  return a / b;\n}\ntry {\n  console.log(divide(10, 0));\n} catch (error) {\n  console.log(error.name, error.message);\n} finally {\n  console.log(&#x27;Finished&#x27;);\n}</code></pre>\n<h3>Expected result</h3>\n<p>RangeError Zero divisor; Finished.</p>\n<h3>Practice exercise</h3>\n<p>Throw a TypeError when a supplied course title is not a string.</p>\n<details><summary>Solution / self-check</summary><p>function checkTitle(t) { if (typeof t !== &#x27;string&#x27;) throw new TypeError(&#x27;Title must be text&#x27;); }</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Catch only when you can recover, report, or add meaningful context.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Throw a TypeError when a supplied course title is not a string.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function divide(a, b) {\n  if (b === 0) throw new RangeError('Zero divisor');\n  return a / b;\n}\ntry {\n  console.log(divide(10, 0));\n} catch (error) {\n  console.log(error.name, error.message);\n} finally {\n  console.log('Finished');\n}"
+            },
+            "solution": "function checkTitle(t) { if (typeof t !== 'string') throw new TypeError('Title must be text'); }",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function divide(a, b) {\n  if (b === 0) throw new RangeError('Zero divisor');\n  return a / b;\n}\ntry {\n  console.log(divide(10, 0));\n} catch (error) {\n  console.log(error.name, error.message);\n} finally {\n  console.log('Finished');\n}"
+        }
+      }
+    },
+    {
+      "title": "JS Debugging",
+      "module": "JS Tutorial",
+      "page_start": 28,
+      "page_end": 28,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Debugging is the process of locating and correcting unexpected behavior. Reproduce the issue with a small input, inspect the console and stack trace, set a breakpoint, step through statements and inspect variables. The debugger statement pauses execution when debugging tools are active. console.table is useful for arrays of records.</p>\n<p>Use assertions and small repeatable tests to catch regressions. Compare expected and actual results, including boundary values, empty inputs and invalid data. Remove temporary logs containing private information before release.</p>\n<h3>Worked example</h3>\n<pre><code>function average(values) {\n  if (values.length === 0) return 0;\n  return values.reduce((a, b) =&gt; a + b, 0) / values.length;\n}\nconsole.assert(average([10, 20]) === 15, &#x27;Average failed&#x27;);\nconsole.assert(average([]) === 0, &#x27;Empty case failed&#x27;);\nconsole.table([{ course: &#x27;JS&#x27;, score: 85 }]);</code></pre>\n<h3>Expected result</h3>\n<p>No failed assertion appears; a one-row table is shown.</p>\n<h3>Practice exercise</h3>\n<p>Add a test for average([5, 5, 5]) and inspect a failing assertion deliberately.</p>\n<details><summary>Solution / self-check</summary><p>console.assert(average([5, 5, 5]) === 5); console.assert(average([5]) === 0, &#x27;Intentional failure&#x27;);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A breakpoint helps inspect state before a bug occurs; a console log alone may be insufficient.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Add a test for average([5, 5, 5]) and inspect a failing assertion deliberately.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function average(values) {\n  if (values.length === 0) return 0;\n  return values.reduce((a, b) => a + b, 0) / values.length;\n}\nconsole.assert(average([10, 20]) === 15, 'Average failed');\nconsole.assert(average([]) === 0, 'Empty case failed');\nconsole.table([{ course: 'JS', score: 85 }]);"
+            },
+            "solution": "console.assert(average([5, 5, 5]) === 5); console.assert(average([5]) === 0, 'Intentional failure');",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function average(values) {\n  if (values.length === 0) return 0;\n  return values.reduce((a, b) => a + b, 0) / values.length;\n}\nconsole.assert(average([10, 20]) === 15, 'Average failed');\nconsole.assert(average([]) === 0, 'Empty case failed');\nconsole.table([{ course: 'JS', score: 85 }]);"
+        }
+      }
+    },
+    {
+      "title": "JS Style Guide",
+      "module": "JS Tutorial",
+      "page_start": 29,
+      "page_end": 29,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Consistent formatting makes JavaScript easier to read and maintain. Prefer descriptive camelCase names for variables and functions, PascalCase for classes, and consistent indentation (two spaces in this course). Choose const by default and let when reassignment is necessary. Keep functions focused and avoid unnecessary global state.</p>\n<p>Use strict comparisons and explicit conversions. Separate DOM operations from calculation logic. Write comments explaining why a decision was made, not repeating what each line does. Format code automatically and use a linter to catch common mistakes. Follow the project&#x27;s style rules rather than mixing styles.</p>\n<h3>Worked example</h3>\n<pre><code>const passMark = 50;\nfunction hasPassed(score) {\n  return Number.isFinite(score) &amp;&amp; score &gt;= passMark;\n}\nconst results = [30, 70, 90].filter(hasPassed);\nconsole.log(results);</code></pre>\n<h3>Expected result</h3>\n<p>[70,90]. The names communicate the purpose of the calculation.</p>\n<h3>Practice exercise</h3>\n<p>Rewrite var x=10; function f(a){return a*x} using const and descriptive names.</p>\n<details><summary>Solution / self-check</summary><p>const multiplier = 10; function scale(value) { return value * multiplier; }</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not confuse formatting with correctness: test the logic too.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Rewrite var x=10; function f(a){return a*x} using const and descriptive names.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const passMark = 50;\nfunction hasPassed(score) {\n  return Number.isFinite(score) && score >= passMark;\n}\nconst results = [30, 70, 90].filter(hasPassed);\nconsole.log(results);"
+            },
+            "solution": "const multiplier = 10; function scale(value) { return value * multiplier; }",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const passMark = 50;\nfunction hasPassed(score) {\n  return Number.isFinite(score) && score >= passMark;\n}\nconst results = [30, 70, 90].filter(hasPassed);\nconsole.log(results);"
+        }
+      }
+    },
+    {
+      "title": "JS Reference",
+      "module": "JS Tutorial",
+      "page_start": 30,
+      "page_end": 30,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Use a technical lookup to identify the object that owns a method, its parameters, return value and side effects. Array.map returns a new array; Array.push returns the new length and mutates the array. String.trim returns a new string. Object.keys returns property names. Number.isFinite tests finite numbers. Promise.all combines promises and rejects when any input rejects.</p>\n<p>Other frequently used operations: JSON.parse and JSON.stringify convert data; Math.max returns the greatest numeric argument; Map.get retrieves a value; Set.has checks membership; document.querySelector returns the first matching element or null; addEventListener registers a handler. These browser methods are not part of the core ECMAScript language.</p>\n<h3>Worked example</h3>\n<pre><code>const scores = [60, 90];\nconst lengths = scores.push(75);\nconst labels = scores.map(n =&gt; `${n}%`);\nconsole.log(lengths, labels);\nconsole.log(Object.keys({ title: &#x27;JS&#x27;, hours: 20 }));</code></pre>\n<h3>Expected result</h3>\n<p>3; [&#x27;60%&#x27;,&#x27;90%&#x27;,&#x27;75%&#x27;]; [&#x27;title&#x27;,&#x27;hours&#x27;].</p>\n<h3>Practice exercise</h3>\n<p>Choose a method to remove whitespace, test array membership, and convert an object into JSON text.</p>\n<details><summary>Solution / self-check</summary><p>Use str.trim(), array.includes(value), and JSON.stringify(object).</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Check the return type and mutation behavior before chaining methods.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Choose a method to remove whitespace, test array membership, and convert an object into JSON text.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const scores = [60, 90];\nconst lengths = scores.push(75);\nconst labels = scores.map(n => `${n}%`);\nconsole.log(lengths, labels);\nconsole.log(Object.keys({ title: 'JS', hours: 20 }));"
+            },
+            "solution": "Use str.trim(), array.includes(value), and JSON.stringify(object).",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const scores = [60, 90];\nconst lengths = scores.push(75);\nconst labels = scores.map(n => `${n}%`);\nconsole.log(lengths, labels);\nconsole.log(Object.keys({ title: 'JS', hours: 20 }));"
+        }
+      }
+    },
+    {
+      "title": "JS Projects",
+      "module": "JS Tutorial",
+      "page_start": 31,
+      "page_end": 31,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A project combines previously learned concepts to solve a specific problem. Define requirements, represent data, implement functions, then connect the interface. Test ordinary, empty, invalid and boundary inputs. Start with a minimum working version before adding persistence or remote data.</p>\n<p>Mini project: course progress tracker. Model total lessons and completed lessons as numbers. Clamp progress to a maximum of 100%, show a message and prevent invalid totals. The calculation is independent of the page and can be tested separately. Later, connect it to a progress element and a button.</p>\n<h3>Worked example</h3>\n<pre><code>function progress(done, total) {\n  if (!Number.isInteger(total) || total &lt; 1 ||\n      !Number.isInteger(done) || done &lt; 0) return 0;\n  return Math.min(100, Math.round(done / total * 100));\n}\nconsole.log(progress(4, 10));\nconsole.log(progress(11, 10), progress(0, 0));</code></pre>\n<h3>Expected result</h3>\n<p>40; 100 0.</p>\n<h3>Practice exercise</h3>\n<p>Extend the project with a function returning Completed only when progress is 100.</p>\n<details><summary>Solution / self-check</summary><p>const status = (done, total) =&gt; progress(done, total) === 100 ? &#x27;Completed&#x27; : &#x27;In progress&#x27;;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Project acceptance: 0/10 = 0, 4/10 = 40, 10/10 = 100, invalid totals do not cause NaN.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Extend the project with a function returning Completed only when progress is 100.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function progress(done, total) {\n  if (!Number.isInteger(total) || total < 1 ||\n      !Number.isInteger(done) || done < 0) return 0;\n  return Math.min(100, Math.round(done / total * 100));\n}\nconsole.log(progress(4, 10));\nconsole.log(progress(11, 10), progress(0, 0));"
+            },
+            "solution": "const status = (done, total) => progress(done, total) === 100 ? 'Completed' : 'In progress';",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function progress(done, total) {\n  if (!Number.isInteger(total) || total < 1 ||\n      !Number.isInteger(done) || done < 0) return 0;\n  return Math.min(100, Math.round(done / total * 100));\n}\nconsole.log(progress(4, 10));\nconsole.log(progress(11, 10), progress(0, 0));"
+        }
+      }
+    },
+    {
+      "title": "JS Versions",
+      "module": "JS Tutorial",
+      "page_start": 32,
+      "page_end": 32,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>ECMAScript is the language standard implemented by JavaScript engines. ES5 standardized important foundational methods and strict mode. ES2015 (ES6) introduced let, const, classes, modules, promises, arrow functions and more. Subsequent editions added async/await, optional chaining, nullish coalescing, BigInt and additional collection methods.</p>\n<p>Browser and runtime support is separate from standard publication. Transpilation can transform some syntax for older environments, while polyfills implement missing APIs where feasible. Feature detection is usually more reliable than testing browser names. Test on the browsers your application supports.</p>\n<h3>Worked example</h3>\n<pre><code>const course = { title: &#x27;JS&#x27;, details: null };\nconsole.log(course.details?.hours ?? 0);\nconst numbers = [3, 1, 2];\nconst sorted = typeof numbers.toSorted === &#x27;function&#x27;\n  ? numbers.toSorted((a, b) =&gt; a - b)\n  : [...numbers].sort((a, b) =&gt; a - b);\nconsole.log(sorted, numbers);</code></pre>\n<h3>Expected result</h3>\n<p>0; [1,2,3] and unchanged [3,1,2].</p>\n<h3>Practice exercise</h3>\n<p>Write a feature check for the availability of Temporal.</p>\n<details><summary>Solution / self-check</summary><p>console.log(typeof globalThis.Temporal !== &#x27;undefined&#x27;);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A supported syntax feature cannot always be safely tested by parsing it in an older engine; configure a build target when needed.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Write a feature check for the availability of Temporal.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const course = { title: 'JS', details: null };\nconsole.log(course.details?.hours ?? 0);\nconst numbers = [3, 1, 2];\nconst sorted = typeof numbers.toSorted === 'function'\n  ? numbers.toSorted((a, b) => a - b)\n  : [...numbers].sort((a, b) => a - b);\nconsole.log(sorted, numbers);"
+            },
+            "solution": "console.log(typeof globalThis.Temporal !== 'undefined');",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const course = { title: 'JS', details: null };\nconsole.log(course.details?.hours ?? 0);\nconst numbers = [3, 1, 2];\nconst sorted = typeof numbers.toSorted === 'function'\n  ? numbers.toSorted((a, b) => a - b)\n  : [...numbers].sort((a, b) => a - b);\nconsole.log(sorted, numbers);"
+        }
+      }
+    },
+    {
+      "title": "JS HTML DOM",
+      "module": "JS Tutorial",
+      "page_start": 33,
+      "page_end": 33,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>The Document Object Model represents a page as a tree of nodes. The document object provides entry points such as getElementById, querySelector and querySelectorAll. Element properties and methods allow changing text, attributes, classes and children. querySelector returns null when no match exists; querySelectorAll returns a static NodeList.</p>\n<p>Create elements with document.createElement, assign textContent, then append them. classList.add, remove and toggle change CSS classes. Use semantic HTML and preserve accessibility. Avoid innerHTML for untrusted strings, because inserted markup can introduce security problems.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;ul id=&quot;courses&quot;&gt;&lt;/ul&gt;\n&lt;script&gt;\n  const list = document.querySelector(&#x27;#courses&#x27;);\n  for (const title of [&#x27;HTML&#x27;, &#x27;CSS&#x27;, &#x27;JavaScript&#x27;]) {\n    const li = document.createElement(&#x27;li&#x27;);\n    li.textContent = title;\n    list.append(li);\n  }\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>A visible list with three course names is created.</p>\n<h3>Practice exercise</h3>\n<p>Append a fourth item named SQL using createElement and append.</p>\n<details><summary>Solution / self-check</summary><p>const li = document.createElement(&#x27;li&#x27;); li.textContent = &#x27;SQL&#x27;; document.querySelector(&#x27;#courses&#x27;).append(li);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Check elements exist before using them; load scripts after markup or with defer.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Append a fourth item named SQL using createElement and append.",
+            "starter": {
+              "html": "<ul id=\"courses\"></ul>",
+              "css": "",
+              "js": "  const list = document.querySelector('#courses');\n  for (const title of ['HTML', 'CSS', 'JavaScript']) {\n    const li = document.createElement('li');\n    li.textContent = title;\n    list.append(li);\n  }"
+            },
+            "solution": "const li = document.createElement('li'); li.textContent = 'SQL'; document.querySelector('#courses').append(li);",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<ul id=\"courses\"></ul>",
+          "css": "",
+          "js": "  const list = document.querySelector('#courses');\n  for (const title of ['HTML', 'CSS', 'JavaScript']) {\n    const li = document.createElement('li');\n    li.textContent = title;\n    list.append(li);\n  }"
+        }
+      }
+    },
+    {
+      "title": "JS HTML Events",
+      "module": "JS Tutorial",
+      "page_start": 34,
+      "page_end": 34,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Events describe interactions such as click, input, change, submit, focus and keydown. addEventListener registers a callback and receives an Event object. event.target identifies the originating element (subject to retargeting); currentTarget is the element whose listener is executing. Events may travel through capture, target and bubble phases.</p>\n<p>Event delegation attaches one listener to a parent and identifies the child involved. preventDefault cancels a cancelable default action, such as form submission; stopPropagation stops further propagation but not the default action. Prefer native buttons and form controls for keyboard interaction.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;form id=&quot;search&quot;&gt;\n  &lt;label&gt;Course &lt;input name=&quot;q&quot; required&gt;&lt;/label&gt;\n  &lt;button&gt;Search&lt;/button&gt;\n&lt;/form&gt;&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;\n&lt;script&gt;\n  document.querySelector(&#x27;#search&#x27;).addEventListener(&#x27;submit&#x27;, e =&gt; {\n    e.preventDefault();\n    const q = new FormData(e.currentTarget).get(&#x27;q&#x27;);\n    document.querySelector(&#x27;#status&#x27;).textContent = `Search: ${q}`;\n  });\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>Submitting a nonempty field displays its value without navigation.</p>\n<h3>Practice exercise</h3>\n<p>Display the uppercase search text instead.</p>\n<details><summary>Solution / self-check</summary><p>Set status.textContent to `Search: ${String(q).toUpperCase()}`.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Client-side event handling does not replace server-side validation.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Display the uppercase search text instead.",
+            "starter": {
+              "html": "<form id=\"search\">\n  <label>Course <input name=\"q\" required></label>\n  <button>Search</button>\n</form><p id=\"status\" role=\"status\"></p>",
+              "css": "",
+              "js": "  document.querySelector('#search').addEventListener('submit', e => {\n    e.preventDefault();\n    const q = new FormData(e.currentTarget).get('q');\n    document.querySelector('#status').textContent = `Search: ${q}`;\n  });"
+            },
+            "solution": "Set status.textContent to `Search: ${String(q).toUpperCase()}`.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<form id=\"search\">\n  <label>Course <input name=\"q\" required></label>\n  <button>Search</button>\n</form><p id=\"status\" role=\"status\"></p>",
+          "css": "",
+          "js": "  document.querySelector('#search').addEventListener('submit', e => {\n    e.preventDefault();\n    const q = new FormData(e.currentTarget).get('q');\n    document.querySelector('#status').textContent = `Search: ${q}`;\n  });"
+        }
+      }
+    },
+    {
+      "title": "JS HTML First",
+      "module": "JS Tutorial",
+      "page_start": 35,
+      "page_end": 35,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Build an interface from accessible HTML before adding JavaScript. A form can represent inputs and a submit button; a table can represent tabular data; a details element can expand content without script. JavaScript progressively enhances the existing interface rather than reconstructing everything unnecessarily.</p>\n<p>This approach gives the browser useful semantics, keyboard behavior and built-in constraint validation. Use required, min, max and appropriate input types, then add an event listener for calculations. Server-connected forms should retain a meaningful action and server-side validation if scripting is unavailable.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;form id=&quot;calc&quot;&gt;\n  &lt;label&gt;Marks &lt;input name=&quot;marks&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; required&gt;&lt;/label&gt;\n  &lt;button&gt;Check&lt;/button&gt;\n  &lt;output name=&quot;result&quot;&gt;&lt;/output&gt;\n&lt;/form&gt;\n&lt;script&gt;\n  const form = document.querySelector(&#x27;#calc&#x27;);\n  form.addEventListener(&#x27;submit&#x27;, e =&gt; {\n    e.preventDefault();\n    form.elements.result.value = form.elements.marks.valueAsNumber &gt;= 50 ? &#x27;Pass&#x27; : &#x27;Fail&#x27;;\n  });\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>Entering 75 and submitting shows Pass. Invalid range or empty input is blocked by native validation.</p>\n<h3>Practice exercise</h3>\n<p>Add a label and required input for attendance (0 to 100); require at least 75 for passing.</p>\n<details><summary>Solution / self-check</summary><p>Combine the mark check with form.elements.attendance.valueAsNumber &gt;= 75 using &amp;&amp;.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Use native controls before replacing them with custom scripted widgets.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Add a label and required input for attendance (0 to 100); require at least 75 for passing.",
+            "starter": {
+              "html": "<form id=\"calc\">\n  <label>Marks <input name=\"marks\" type=\"number\" min=\"0\" max=\"100\" required></label>\n  <button>Check</button>\n  <output name=\"result\"></output>\n</form>",
+              "css": "",
+              "js": "  const form = document.querySelector('#calc');\n  form.addEventListener('submit', e => {\n    e.preventDefault();\n    form.elements.result.value = form.elements.marks.valueAsNumber >= 50 ? 'Pass' : 'Fail';\n  });"
+            },
+            "solution": "Combine the mark check with form.elements.attendance.valueAsNumber >= 75 using &&.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<form id=\"calc\">\n  <label>Marks <input name=\"marks\" type=\"number\" min=\"0\" max=\"100\" required></label>\n  <button>Check</button>\n  <output name=\"result\"></output>\n</form>",
+          "css": "",
+          "js": "  const form = document.querySelector('#calc');\n  form.addEventListener('submit', e => {\n    e.preventDefault();\n    form.elements.result.value = form.elements.marks.valueAsNumber >= 50 ? 'Pass' : 'Fail';\n  });"
+        }
+      }
+    },
+    {
+      "title": "JS Window API",
+      "module": "JS Web API",
+      "page_start": 36,
+      "page_end": 36,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>The window object represents a browser browsing context and exposes APIs such as location, history, navigator, screen and timers. window.innerWidth and innerHeight describe the viewport. location exposes URL components and navigation methods. history.pushState updates the current same-origin URL without reloading; popstate helps handle history navigation.</p>\n<p>Use navigator.onLine as a rough connectivity hint, not proof of Internet access. Browser dialogs are blocking and popups may be restricted. Access to other windows is limited by the same-origin policy. Use URL and URLSearchParams to read and modify URL parameters reliably.</p>\n<h3>Worked example</h3>\n<pre><code>const url = new URL(window.location.href);\nurl.searchParams.set(&#x27;course&#x27;, &#x27;js&#x27;);\nconsole.log(url.searchParams.get(&#x27;course&#x27;));\nconsole.log(window.innerWidth);\n// Update same-origin address without a page reload:\nhistory.replaceState(null, &#x27;&#x27;, url);</code></pre>\n<h3>Expected result</h3>\n<p>js and the current viewport width; the address gains a course parameter.</p>\n<h3>Practice exercise</h3>\n<p>Read the course query parameter and use &#x27;home&#x27; when it is absent.</p>\n<details><summary>Solution / self-check</summary><p>const value = new URLSearchParams(location.search).get(&#x27;course&#x27;) ?? &#x27;home&#x27;;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not navigate to unvalidated user-provided destinations.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Read the course query parameter and use 'home' when it is absent.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const url = new URL(window.location.href);\nurl.searchParams.set('course', 'js');\nconsole.log(url.searchParams.get('course'));\nconsole.log(window.innerWidth);\n// Update same-origin address without a page reload:\nhistory.replaceState(null, '', url);"
+            },
+            "solution": "const value = new URLSearchParams(location.search).get('course') ?? 'home';",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const url = new URL(window.location.href);\nurl.searchParams.set('course', 'js');\nconsole.log(url.searchParams.get('course'));\nconsole.log(window.innerWidth);\n// Update same-origin address without a page reload:\nhistory.replaceState(null, '', url);"
+        },
+        "note": "Sandbox restrictions may prevent history.replaceState from changing the address. Use a normal local page for that part."
+      }
+    },
+    {
+      "title": "JS Fetch API",
+      "module": "JS Web API",
+      "page_start": 37,
+      "page_end": 37,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>fetch makes HTTP requests and returns a Promise resolving to a Response. It rejects on network failures, but HTTP errors such as 404 usually still resolve. Check response.ok before reading JSON. response.json is asynchronous and can reject if the body is not valid JSON. Set method, headers and body for requests that send data.</p>\n<p>Create courses.json in the same folder with the content shown below and serve the folder over local HTTP. Cross-origin requests depend on server CORS policy. AbortController can cancel requests. Never store privileged API secrets in browser code.</p>\n<h3>Worked example</h3>\n<pre><code>// courses.json: [{&quot;title&quot;:&quot;JavaScript&quot;}]\nasync function loadCourses() {\n  try {\n    const response = await fetch(&#x27;courses.json&#x27;);\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const courses = await response.json();\n    console.log(courses[0].title);\n  } catch (error) { console.error(error.message); }\n}\nloadCourses();</code></pre>\n<h3>Expected result</h3>\n<p>JavaScript if the local file exists and is served correctly; otherwise a handled error.</p>\n<h3>Practice exercise</h3>\n<p>Modify the function to print every course title instead of just the first.</p>\n<details><summary>Solution / self-check</summary><p>for (const course of courses) console.log(course.title);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not use mode: &#x27;no-cors&#x27; as a workaround for reading restricted cross-origin responses.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Modify the function to print every course title instead of just the first.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "// courses.json: [{\"title\":\"JavaScript\"}]\nasync function loadCourses() {\n  try {\n    const response = await fetch('data:application/json,%5B%7B%22title%22%3A%22JavaScript%22%7D%5D');\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const courses = await response.json();\n    console.log(courses[0].title);\n  } catch (error) { console.error(error.message); }\n}\nloadCourses();"
+            },
+            "solution": "for (const course of courses) console.log(course.title);",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "// courses.json: [{\"title\":\"JavaScript\"}]\nasync function loadCourses() {\n  try {\n    const response = await fetch('data:application/json,%5B%7B%22title%22%3A%22JavaScript%22%7D%5D');\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const courses = await response.json();\n    console.log(courses[0].title);\n  } catch (error) { console.error(error.message); }\n}\nloadCourses();"
+        },
+        "note": "The preview uses a bundled JSON fixture as a data URL; it does not contact an external server. The original HTTP example is preserved in the notes. Use javascript-labs/fetch for the actual local HTTP exercise."
+      }
+    },
+    {
+      "title": "JS JSON",
+      "module": "JS Web API",
+      "page_start": 38,
+      "page_end": 38,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>JSON is a text format for exchanging structured data. It supports objects, arrays, strings, numbers, booleans and null. Property names and strings use double quotes; trailing commas and comments are invalid. JavaScript object literals allow additional syntax that JSON does not.</p>\n<p>JSON.stringify serializes supported values; JSON.parse reads valid JSON. Undefined, functions and symbols are omitted from objects or become null in arrays. BigInt and cyclic structures can cause serialization errors. Dates normally serialize as strings. Validate parsed data before relying on its structure.</p>\n<h3>Worked example</h3>\n<pre><code>const student = { name: &#x27;Asha&#x27;, scores: [70, 80], active: true };\nconst text = JSON.stringify(student);\nconst copy = JSON.parse(text);\nconsole.log(text);\nconsole.log(copy.scores[1], copy === student);</code></pre>\n<h3>Expected result</h3>\n<p>JSON text containing name, scores and active; 80 false.</p>\n<h3>Practice exercise</h3>\n<p>Parse &#x27;{&quot;done&quot;:3,&quot;total&quot;:10}&#x27; and calculate percentage.</p>\n<details><summary>Solution / self-check</summary><p>const p = JSON.parse(&#x27;{&quot;done&quot;:3,&quot;total&quot;:10}&#x27;); console.log(p.done / p.total * 100); // 30</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not use eval to parse JSON, and do not assume all parsed data is trustworthy.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Parse '{\"done\":3,\"total\":10}' and calculate percentage.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const student = { name: 'Asha', scores: [70, 80], active: true };\nconst text = JSON.stringify(student);\nconst copy = JSON.parse(text);\nconsole.log(text);\nconsole.log(copy.scores[1], copy === student);"
+            },
+            "solution": "const p = JSON.parse('{\"done\":3,\"total\":10}'); console.log(p.done / p.total * 100); // 30",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const student = { name: 'Asha', scores: [70, 80], active: true };\nconst text = JSON.stringify(student);\nconst copy = JSON.parse(text);\nconsole.log(text);\nconsole.log(copy.scores[1], copy === student);"
+        }
+      }
+    },
+    {
+      "title": "JS Web API",
+      "module": "JS Web API",
+      "page_start": 39,
+      "page_end": 39,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Web APIs extend the language with browser functionality. Storage provides localStorage and sessionStorage for string values. Geolocation requires permission and a secure context. Workers run scripts away from the main UI thread and communicate via messages. Clipboard, notifications, media and other APIs have permission and context requirements.</p>\n<p>Use localStorage only for non-sensitive preferences, not credentials. Storage is scoped by origin and can fail when disabled or quota is exceeded. For larger structured local data, IndexedDB is more suitable. Feature-detect APIs and provide clear fallback behavior. Browser APIs may not exist in Node.js.</p>\n<h3>Worked example</h3>\n<pre><code>try {\n  localStorage.setItem(&#x27;cc-theme&#x27;, &#x27;dark&#x27;);\n  const theme = localStorage.getItem(&#x27;cc-theme&#x27;) ?? &#x27;light&#x27;;\n  console.log(theme);\n} catch (error) {\n  console.log(&#x27;Storage unavailable&#x27;);\n}</code></pre>\n<h3>Expected result</h3>\n<p>dark in a browser with storage enabled; otherwise Storage unavailable.</p>\n<h3>Practice exercise</h3>\n<p>Store the preferred course name and remove only that setting.</p>\n<details><summary>Solution / self-check</summary><p>localStorage.setItem(&#x27;cc-course&#x27;, &#x27;JS&#x27;); localStorage.removeItem(&#x27;cc-course&#x27;);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Avoid storing access tokens or sensitive student data in browser storage without a considered security design.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Store the preferred course name and remove only that setting.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "try {\n  localStorage.setItem('cc-theme', 'dark');\n  const theme = localStorage.getItem('cc-theme') ?? 'light';\n  console.log(theme);\n} catch (error) {\n  console.log('Storage unavailable');\n}"
+            },
+            "solution": "localStorage.setItem('cc-course', 'JS'); localStorage.removeItem('cc-course');",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "try {\n  localStorage.setItem('cc-theme', 'dark');\n  const theme = localStorage.getItem('cc-theme') ?? 'light';\n  console.log(theme);\n} catch (error) {\n  console.log('Storage unavailable');\n}"
+        },
+        "note": "The isolated preview blocks localStorage. Try the original code on a separate local page to test persistent storage."
+      }
+    },
+    {
+      "title": "JS Temporal",
+      "module": "JS Advanced",
+      "page_start": 40,
+      "page_end": 40,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Temporal provides separate immutable types for different time concepts. PlainDate represents a calendar date without a time zone, PlainTime represents a time of day, PlainDateTime combines date and time without a zone, Instant identifies an exact moment, ZonedDateTime adds time-zone context and Duration represents an amount of time. PlainYearMonth and PlainMonthDay represent partial dates.</p>\n<p>Use add, subtract, until, since and compare for calendar operations; choose the type matching the business requirement. Temporal is not present in every runtime: check availability or use an appropriate polyfill. PlainDate month numbers start at 1. Adding one calendar day to a zoned time is not always the same as adding 24 hours.</p>\n<h3>Worked example</h3>\n<pre><code>if (typeof globalThis.Temporal !== &#x27;undefined&#x27;) {\n  const exam = Temporal.PlainDate.from(&#x27;2026-12-15&#x27;);\n  const revision = exam.subtract({ days: 7 });\n  console.log(revision.toString());\n  console.log(revision.until(exam).days);\n} else { console.log(&#x27;Temporal unavailable&#x27;); }</code></pre>\n<h3>Expected result</h3>\n<p>2026-12-08 and 7 if supported; otherwise Temporal unavailable.</p>\n<h3>Practice exercise</h3>\n<p>When Temporal exists, add two months to 2026-01-15.</p>\n<details><summary>Solution / self-check</summary><p>Temporal.PlainDate.from(&#x27;2026-01-15&#x27;).add({ months: 2 }).toString(); // 2026-03-15</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Choose Instant for a timestamp and PlainDate for a birthday or calendar-only deadline.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "When Temporal exists, add two months to 2026-01-15.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "if (typeof globalThis.Temporal !== 'undefined') {\n  const exam = Temporal.PlainDate.from('2026-12-15');\n  const revision = exam.subtract({ days: 7 });\n  console.log(revision.toString());\n  console.log(revision.until(exam).days);\n} else { console.log('Temporal unavailable'); }"
+            },
+            "solution": "Temporal.PlainDate.from('2026-01-15').add({ months: 2 }).toString(); // 2026-03-15",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "if (typeof globalThis.Temporal !== 'undefined') {\n  const exam = Temporal.PlainDate.from('2026-12-15');\n  const revision = exam.subtract({ days: 7 });\n  console.log(revision.toString());\n  console.log(revision.until(exam).days);\n} else { console.log('Temporal unavailable'); }"
+        }
+      }
+    },
+    {
+      "title": "JS Functions",
+      "module": "JS Advanced",
+      "page_start": 41,
+      "page_end": 41,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Functions are first-class values: they can be stored, passed as arguments and returned. Higher-order functions accept or return functions. Rest parameters gather additional arguments into an array; spread expands iterable values into arguments. Closures enable encapsulation and reusable function factories.</p>\n<p>The value of this in a normal function depends on invocation. call and apply invoke with a specified receiver; bind produces a new function with a fixed receiver. Arrow functions capture lexical this and do not acquire a new receiver from call or bind. Avoid exposing mutable internal state unnecessarily.</p>\n<h3>Worked example</h3>\n<pre><code>function multiplier(factor) {\n  return n =&gt; n * factor;\n}\nconst double = multiplier(2);\nconst scores = [10, 20, 30].map(double);\nfunction total(...values) {\n  return values.reduce((a, b) =&gt; a + b, 0);\n}\nconsole.log(scores, total(...scores));</code></pre>\n<h3>Expected result</h3>\n<p>[20,40,60] and 120.</p>\n<h3>Practice exercise</h3>\n<p>Create a function factory that adds a fixed bonus to a score.</p>\n<details><summary>Solution / self-check</summary><p>const bonus = amount =&gt; score =&gt; score + amount; console.log(bonus(5)(80)); // 85</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Passing a method as a callback may lose its receiver; bind it when appropriate.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create a function factory that adds a fixed bonus to a score.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function multiplier(factor) {\n  return n => n * factor;\n}\nconst double = multiplier(2);\nconst scores = [10, 20, 30].map(double);\nfunction total(...values) {\n  return values.reduce((a, b) => a + b, 0);\n}\nconsole.log(scores, total(...scores));"
+            },
+            "solution": "const bonus = amount => score => score + amount; console.log(bonus(5)(80)); // 85",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function multiplier(factor) {\n  return n => n * factor;\n}\nconst double = multiplier(2);\nconst scores = [10, 20, 30].map(double);\nfunction total(...values) {\n  return values.reduce((a, b) => a + b, 0);\n}\nconsole.log(scores, total(...scores));"
+        }
+      }
+    },
+    {
+      "title": "JS Objects",
+      "module": "JS Advanced",
+      "page_start": 42,
+      "page_end": 42,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Objects inherit properties through their prototype chain. Object.create builds an object with a specified prototype; Object.getPrototypeOf retrieves it. Own properties can be checked with Object.hasOwn. Property descriptors control writable, enumerable and configurable behavior; getters and setters compute or validate property access.</p>\n<p>Object.freeze prevents extensions and makes existing own data properties non-writable, but it is shallow. Object.seal prevents adding or deleting properties while allowing writable properties to change. Use structuredClone for supported deep copies, recognizing that functions and some host objects cannot be cloned.</p>\n<h3>Worked example</h3>\n<pre><code>const base = { category: &#x27;Programming&#x27; };\nconst course = Object.create(base);\ncourse.title = &#x27;JavaScript&#x27;;\nObject.defineProperty(course, &#x27;hours&#x27;, { value: 30, enumerable: true });\nconsole.log(course.category, Object.hasOwn(course, &#x27;category&#x27;));\nconsole.log(Object.keys(course));</code></pre>\n<h3>Expected result</h3>\n<p>Programming false; [&#x27;title&#x27;,&#x27;hours&#x27;].</p>\n<h3>Practice exercise</h3>\n<p>Create an object with a getter that calculates completed percentage from done and total.</p>\n<details><summary>Solution / self-check</summary><p>const p = { done: 4, total: 10, get percent() { return this.done / this.total * 100; } };</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Avoid modifying built-in prototypes; it can change behavior throughout the application.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create an object with a getter that calculates completed percentage from done and total.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const base = { category: 'Programming' };\nconst course = Object.create(base);\ncourse.title = 'JavaScript';\nObject.defineProperty(course, 'hours', { value: 30, enumerable: true });\nconsole.log(course.category, Object.hasOwn(course, 'category'));\nconsole.log(Object.keys(course));"
+            },
+            "solution": "const p = { done: 4, total: 10, get percent() { return this.done / this.total * 100; } };",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const base = { category: 'Programming' };\nconst course = Object.create(base);\ncourse.title = 'JavaScript';\nObject.defineProperty(course, 'hours', { value: 30, enumerable: true });\nconsole.log(course.category, Object.hasOwn(course, 'category'));\nconsole.log(Object.keys(course));"
+        }
+      }
+    },
+    {
+      "title": "JS Classes",
+      "module": "JS Advanced",
+      "page_start": 43,
+      "page_end": 43,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Class syntax defines reusable object blueprints backed by prototypes. A constructor initializes an instance; instance methods are shared through the prototype. extends establishes inheritance; a derived constructor calls super before using this. Static methods belong to the class rather than individual instances. Private fields use # and are only accessible in their declaring class.</p>\n<p>Use classes when related state and behavior benefit from a shared abstraction. Prefer composition when inheritance creates unnecessary coupling. Getters expose computed values. Keep validation close to the state it protects and avoid calling overridable methods from constructors unnecessarily.</p>\n<h3>Worked example</h3>\n<pre><code>class Course {\n  #done = 0;\n  constructor(title, total) { this.title = title; this.total = total; }\n  complete() { this.#done = Math.min(this.#done + 1, this.total); }\n  get progress() { return this.total &gt; 0 ? this.#done / this.total * 100 : 0; }\n}\nconst js = new Course(&#x27;JavaScript&#x27;, 4);\njs.complete(); js.complete();\nconsole.log(js.title, js.progress);</code></pre>\n<h3>Expected result</h3>\n<p>JavaScript 50.</p>\n<h3>Practice exercise</h3>\n<p>Extend Course with a class LabCourse that adds a lab title.</p>\n<details><summary>Solution / self-check</summary><p>class LabCourse extends Course { constructor(t, n, lab) { super(t, n); this.lab = lab; } }</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Private fields cannot be accessed directly by subclasses; expose intended behavior through methods.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Extend Course with a class LabCourse that adds a lab title.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "class Course {\n  #done = 0;\n  constructor(title, total) { this.title = title; this.total = total; }\n  complete() { this.#done = Math.min(this.#done + 1, this.total); }\n  get progress() { return this.total > 0 ? this.#done / this.total * 100 : 0; }\n}\nconst js = new Course('JavaScript', 4);\njs.complete(); js.complete();\nconsole.log(js.title, js.progress);"
+            },
+            "solution": "class LabCourse extends Course { constructor(t, n, lab) { super(t, n); this.lab = lab; } }",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "class Course {\n  #done = 0;\n  constructor(title, total) { this.title = title; this.total = total; }\n  complete() { this.#done = Math.min(this.#done + 1, this.total); }\n  get progress() { return this.total > 0 ? this.#done / this.total * 100 : 0; }\n}\nconst js = new Course('JavaScript', 4);\njs.complete(); js.complete();\nconsole.log(js.title, js.progress);"
+        }
+      }
+    },
+    {
+      "title": "JS Asynchronous",
+      "module": "JS Advanced",
+      "page_start": 44,
+      "page_end": 44,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Asynchronous operations let a program initiate work and respond later without blocking the main thread while waiting. A Promise represents eventual fulfillment or rejection. then transforms results, catch handles failures, and finally executes cleanup. An async function returns a promise; await pauses that function until the awaited value settles.</p>\n<p>Promise.all runs independent promise-producing operations together and rejects on a failure; allSettled reports every outcome. race settles with the first settled promise; any fulfills with the first fulfilled promise. Promise reactions run as microtasks after synchronous code, generally before the next timer task. CPU-heavy synchronous work still blocks the UI.</p>\n<h3>Worked example</h3>\n<pre><code>const wait = ms =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms));\nasync function run() {\n  console.log(&#x27;Start&#x27;);\n  await wait(100);\n  const values = await Promise.all([Promise.resolve(2), Promise.resolve(3)]);\n  console.log(values.reduce((a, b) =&gt; a + b, 0));\n}\nrun().catch(console.error);\nconsole.log(&#x27;Scheduled&#x27;);</code></pre>\n<h3>Expected result</h3>\n<p>Start, Scheduled, then 5.</p>\n<h3>Practice exercise</h3>\n<p>Run two independent waits of 100 and 200 milliseconds concurrently.</p>\n<details><summary>Solution / self-check</summary><p>Promise.all([wait(100), wait(200)]).then(() =&gt; console.log(&#x27;Both done&#x27;));</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Await or return promises and handle rejections at the appropriate boundary.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Run two independent waits of 100 and 200 milliseconds concurrently.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const wait = ms => new Promise(resolve => setTimeout(resolve, ms));\nasync function run() {\n  console.log('Start');\n  await wait(100);\n  const values = await Promise.all([Promise.resolve(2), Promise.resolve(3)]);\n  console.log(values.reduce((a, b) => a + b, 0));\n}\nrun().catch(console.error);\nconsole.log('Scheduled');"
+            },
+            "solution": "Promise.all([wait(100), wait(200)]).then(() => console.log('Both done'));",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const wait = ms => new Promise(resolve => setTimeout(resolve, ms));\nasync function run() {\n  console.log('Start');\n  await wait(100);\n  const values = await Promise.all([Promise.resolve(2), Promise.resolve(3)]);\n  console.log(values.reduce((a, b) => a + b, 0));\n}\nrun().catch(console.error);\nconsole.log('Scheduled');"
+        }
+      }
+    },
+    {
+      "title": "JS Modules",
+      "module": "JS Advanced",
+      "page_start": 45,
+      "page_end": 45,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Modules divide programs into files with explicit imports and exports. Named exports use import braces; a default export is imported without braces. Module scope prevents accidental globals and modules run in strict mode. Static imports are resolved before evaluation; dynamic import() loads a module asynchronously and returns a promise.</p>\n<p>Create the three files below in one folder and serve it over local HTTP. Browser module paths commonly use relative paths beginning with ./ or ../, and include the file extension. Node.js module resolution has different configuration rules. Keep utility functions independent from browser-specific modules where possible.</p>\n<h3>Worked example</h3>\n<pre><code>// math.js\nexport const average = (a, b) =&gt; (a + b) / 2;\n// app.js\nimport { average } from &#x27;./math.js&#x27;;\nconsole.log(average(70, 90));\n&lt;!-- index.html: place in a separate HTML file --&gt;\n&lt;script type=&quot;module&quot; src=&quot;app.js&quot;&gt;&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>80 appears in the developer console when the three files are served correctly.</p>\n<h3>Practice exercise</h3>\n<p>Add a named export square to math.js and import it in app.js.</p>\n<details><summary>Solution / self-check</summary><p>In math.js: export const square = n =&gt; n * n; In app.js: import { square } from &#x27;./math.js&#x27;;</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A bare module name needs a bundler or import map in browsers; a relative path does not.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Add a named export square to math.js and import it in app.js.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const average = (a, b) => (a + b) / 2;\nconsole.log(average(70, 90));"
+            },
+            "solution": "In math.js: export const square = n => n * n; In app.js: import { square } from './math.js';",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const average = (a, b) => (a + b) / 2;\nconsole.log(average(70, 90));"
+        },
+        "note": "Preview is a single-file adaptation. Use javascript-labs/modules for the actual import/export example."
+      }
+    },
+    {
+      "title": "JS Meta & Proxy",
+      "module": "JS Advanced",
+      "page_start": 46,
+      "page_end": 46,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A Proxy wraps an object and intercepts operations through traps such as get, set, has and deleteProperty. Reflect provides methods corresponding to many object operations and is useful for forwarding operations while respecting default behavior. A set trap must return a boolean indicating success. Proxy invariants prevent certain violations of the target&#x27;s property rules.</p>\n<p>Metaprogramming also includes symbols and property descriptors. Use proxies for controlled instrumentation or validation, not as a substitute for a clear data model. Private fields and objects with internal slots may need special care when proxied. A proxy is a distinct object from its target.</p>\n<h3>Worked example</h3>\n<pre><code>const progress = new Proxy({ done: 0 }, {\n  set(target, key, value, receiver) {\n    if (key === &#x27;done&#x27; &amp;&amp; (!Number.isInteger(value) || value &lt; 0)) {\n      throw new RangeError(&#x27;Invalid count&#x27;);\n    }\n    return Reflect.set(target, key, value, receiver);\n  }\n});\nprogress.done = 5;\nconsole.log(progress.done);</code></pre>\n<h3>Expected result</h3>\n<p>5. Assigning -1 to done throws RangeError.</p>\n<h3>Practice exercise</h3>\n<p>Add validation that done must not exceed 10.</p>\n<details><summary>Solution / self-check</summary><p>Add || value &gt; 10 inside the parenthesized validation condition.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not return arbitrary values from traps in violation of non-configurable property invariants.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Add validation that done must not exceed 10.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const progress = new Proxy({ done: 0 }, {\n  set(target, key, value, receiver) {\n    if (key === 'done' && (!Number.isInteger(value) || value < 0)) {\n      throw new RangeError('Invalid count');\n    }\n    return Reflect.set(target, key, value, receiver);\n  }\n});\nprogress.done = 5;\nconsole.log(progress.done);"
+            },
+            "solution": "Add || value > 10 inside the parenthesized validation condition.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const progress = new Proxy({ done: 0 }, {\n  set(target, key, value, receiver) {\n    if (key === 'done' && (!Number.isInteger(value) || value < 0)) {\n      throw new RangeError('Invalid count');\n    }\n    return Reflect.set(target, key, value, receiver);\n  }\n});\nprogress.done = 5;\nconsole.log(progress.done);"
+        }
+      }
+    },
+    {
+      "title": "JS Typed Arrays",
+      "module": "JS Advanced",
+      "page_start": 47,
+      "page_end": 47,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Typed arrays view binary data stored in an ArrayBuffer. Common types include Uint8Array, Int16Array, Uint32Array, Float32Array and Float64Array. Each view interprets bytes according to its element type. DataView supports explicit byte offsets and endianness, useful for binary protocols. Typed arrays have numeric indexed elements and are not ordinary growable arrays.</p>\n<p>Multiple views can share a buffer; modifying one can change the values observed by another. Use slice for a copy and subarray for a view. Integer typed arrays convert values to their fixed-width representation; Uint8ClampedArray clamps values into 0 through 255.</p>\n<h3>Worked example</h3>\n<pre><code>const bytes = new Uint8Array([10, 20, 30]);\nconst view = bytes.subarray(1);\nview[0] = 99;\nconsole.log([...bytes]);\nconst buffer = new ArrayBuffer(2);\nconst data = new DataView(buffer);\ndata.setUint16(0, 258, false);\nconsole.log([...new Uint8Array(buffer)]);</code></pre>\n<h3>Expected result</h3>\n<p>[10,99,30]; [1,2] using big-endian order.</p>\n<h3>Practice exercise</h3>\n<p>Create a separate copy of bytes and show that changing it does not change bytes.</p>\n<details><summary>Solution / self-check</summary><p>const copy = bytes.slice(); copy[0] = 0; console.log(bytes[0]); // 10</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Know whether your operation returns a shared view or a new buffer.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create a separate copy of bytes and show that changing it does not change bytes.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const bytes = new Uint8Array([10, 20, 30]);\nconst view = bytes.subarray(1);\nview[0] = 99;\nconsole.log([...bytes]);\nconst buffer = new ArrayBuffer(2);\nconst data = new DataView(buffer);\ndata.setUint16(0, 258, false);\nconsole.log([...new Uint8Array(buffer)]);"
+            },
+            "solution": "const copy = bytes.slice(); copy[0] = 0; console.log(bytes[0]); // 10",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const bytes = new Uint8Array([10, 20, 30]);\nconst view = bytes.subarray(1);\nview[0] = 99;\nconsole.log([...bytes]);\nconst buffer = new ArrayBuffer(2);\nconst data = new DataView(buffer);\ndata.setUint16(0, 258, false);\nconsole.log([...new Uint8Array(buffer)]);"
+        }
+      }
+    },
+    {
+      "title": "JS DOM Navigation",
+      "module": "JS Advanced",
+      "page_start": 48,
+      "page_end": 48,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>DOM nodes form a parent-child hierarchy. parentNode and childNodes include different node types, while parentElement and children focus on elements. firstElementChild, lastElementChild, nextElementSibling and previousElementSibling navigate between elements without whitespace text nodes. closest finds a matching ancestor or the element itself.</p>\n<p>Use querySelector for precise selection and closest for delegated interactions. NodeList may be static or live depending on how obtained; HTMLCollection is commonly live. When removing elements while iterating a live collection, first convert it to an array to avoid skipping entries.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;ul id=&quot;items&quot;&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;JS&lt;/li&gt;&lt;/ul&gt;\n&lt;script&gt;\n  const list = document.querySelector(&#x27;#items&#x27;);\n  const first = list.firstElementChild;\n  console.log(first.textContent);\n  console.log(first.nextElementSibling.textContent);\n  console.log(first.closest(&#x27;ul&#x27;).id, list.children.length);\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>HTML; CSS; items 3.</p>\n<h3>Practice exercise</h3>\n<p>Remove the last list item and print the new number of children.</p>\n<details><summary>Solution / self-check</summary><p>list.lastElementChild.remove(); console.log(list.children.length); // 2</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Check for null before accessing sibling or parent properties.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Remove the last list item and print the new number of children.",
+            "starter": {
+              "html": "<ul id=\"items\"><li>HTML</li><li>CSS</li><li>JS</li></ul>",
+              "css": "",
+              "js": "  const list = document.querySelector('#items');\n  const first = list.firstElementChild;\n  console.log(first.textContent);\n  console.log(first.nextElementSibling.textContent);\n  console.log(first.closest('ul').id, list.children.length);"
+            },
+            "solution": "list.lastElementChild.remove(); console.log(list.children.length); // 2",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<ul id=\"items\"><li>HTML</li><li>CSS</li><li>JS</li></ul>",
+          "css": "",
+          "js": "  const list = document.querySelector('#items');\n  const first = list.firstElementChild;\n  console.log(first.textContent);\n  console.log(first.nextElementSibling.textContent);\n  console.log(first.closest('ul').id, list.children.length);"
+        }
+      }
+    },
+    {
+      "title": "JS Graphics",
+      "module": "JS Advanced",
+      "page_start": 49,
+      "page_end": 49,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>JavaScript can draw with Canvas or manipulate SVG elements. Canvas is a pixel-based drawing surface suitable for dynamic charts, games and image processing. SVG uses vector elements that can be styled and accessed through the DOM. Canvas drawing commands use a context and coordinates; SVG uses shapes such as rect, circle and path.</p>\n<p>For animation, use requestAnimationFrame and calculate motion from timestamps rather than frame counts. Canvas does not automatically expose drawn shapes to assistive technology; provide equivalent text or a data table. Set canvas width and height attributes to define the drawing coordinate space.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;canvas id=&quot;chart&quot; width=&quot;240&quot; height=&quot;100&quot; aria-label=&quot;70 percent complete&quot; role=&quot;img&quot;&gt;&lt;/canvas&gt;\n&lt;p&gt;Course progress: 70%&lt;/p&gt;\n&lt;script&gt;\n  const ctx = document.querySelector(&#x27;#chart&#x27;).getContext(&#x27;2d&#x27;);\n  ctx.fillStyle = &#x27;#e5e7eb&#x27;;\n  ctx.fillRect(10, 30, 200, 24);\n  ctx.fillStyle = &#x27;#14558a&#x27;;\n  ctx.fillRect(10, 30, 140, 24);\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>A blue progress bar fills 70% of a gray track; text provides equivalent information.</p>\n<h3>Practice exercise</h3>\n<p>Change the progress to 85% and update the accessible text.</p>\n<details><summary>Solution / self-check</summary><p>Set the blue width to 200 * 0.85 = 170, and change both text labels to 85%.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Keep canvas drawing dimensions and CSS sizing coordinated to prevent distortion.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Change the progress to 85% and update the accessible text.",
+            "starter": {
+              "html": "<canvas id=\"chart\" width=\"240\" height=\"100\" aria-label=\"70 percent complete\" role=\"img\"></canvas>\n<p>Course progress: 70%</p>",
+              "css": "",
+              "js": "  const ctx = document.querySelector('#chart').getContext('2d');\n  ctx.fillStyle = '#e5e7eb';\n  ctx.fillRect(10, 30, 200, 24);\n  ctx.fillStyle = '#14558a';\n  ctx.fillRect(10, 30, 140, 24);"
+            },
+            "solution": "Set the blue width to 200 * 0.85 = 170, and change both text labels to 85%.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<canvas id=\"chart\" width=\"240\" height=\"100\" aria-label=\"70 percent complete\" role=\"img\"></canvas>\n<p>Course progress: 70%</p>",
+          "css": "",
+          "js": "  const ctx = document.querySelector('#chart').getContext('2d');\n  ctx.fillStyle = '#e5e7eb';\n  ctx.fillRect(10, 30, 200, 24);\n  ctx.fillStyle = '#14558a';\n  ctx.fillRect(10, 30, 140, 24);"
+        }
+      }
+    },
+    {
+      "title": "JS AJAX",
+      "module": "Old Technologies",
+      "page_start": 50,
+      "page_end": 50,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>AJAX describes requesting data asynchronously without a full page reload. Older applications commonly use XMLHttpRequest (XHR). Create an XHR, call open with a method and URL, attach load/error handlers and call send. The load event also occurs for HTTP error responses; inspect status. responseText contains text and responseType can request parsed JSON.</p>\n<p>Create courses.json with [{&quot;title&quot;:&quot;JavaScript&quot;}] and serve it over local HTTP. Modern applications often use fetch because of its promise-based interface, but XHR remains relevant when maintaining older applications or needing certain progress events.</p>\n<h3>Worked example</h3>\n<pre><code>const xhr = new XMLHttpRequest();\nxhr.open(&#x27;GET&#x27;, &#x27;courses.json&#x27;);\nxhr.responseType = &#x27;json&#x27;;\nxhr.onload = () =&gt; {\n  if (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) {\n    console.log(xhr.response[0].title);\n  } else console.error(`HTTP ${xhr.status}`);\n};\nxhr.onerror = () =&gt; console.error(&#x27;Network error&#x27;);\nxhr.send();</code></pre>\n<h3>Expected result</h3>\n<p>JavaScript when the file is available; otherwise an HTTP or network error message.</p>\n<h3>Practice exercise</h3>\n<p>Add a five-second timeout and a timeout handler before send.</p>\n<details><summary>Solution / self-check</summary><p>xhr.timeout = 5000; xhr.ontimeout = () =&gt; console.error(&#x27;Request timed out&#x27;);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Avoid synchronous XHR on the main browser thread; it blocks interaction.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Add a five-second timeout and a timeout handler before send.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const xhr = new XMLHttpRequest();\nxhr.open('GET', 'data:application/json,%5B%7B%22title%22%3A%22JavaScript%22%7D%5D');\nxhr.responseType = 'json';\nxhr.onload = () => {\n  if (xhr.status >= 200 && xhr.status < 300) {\n    console.log(xhr.response[0].title);\n  } else console.error(`HTTP ${xhr.status}`);\n};\nxhr.onerror = () => console.error('Network error');\nxhr.send();"
+            },
+            "solution": "xhr.timeout = 5000; xhr.ontimeout = () => console.error('Request timed out');",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const xhr = new XMLHttpRequest();\nxhr.open('GET', 'data:application/json,%5B%7B%22title%22%3A%22JavaScript%22%7D%5D');\nxhr.responseType = 'json';\nxhr.onload = () => {\n  if (xhr.status >= 200 && xhr.status < 300) {\n    console.log(xhr.response[0].title);\n  } else console.error(`HTTP ${xhr.status}`);\n};\nxhr.onerror = () => console.error('Network error');\nxhr.send();"
+        },
+        "note": "The preview uses a bundled JSON fixture as a data URL; it does not contact an external server. The original HTTP example is preserved in the notes. Use javascript-labs/ajax for the actual local HTTP exercise."
+      }
+    },
+    {
+      "title": "JS jQuery",
+      "module": "Old Technologies",
+      "page_start": 51,
+      "page_end": 51,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>jQuery is a JavaScript library that historically simplified DOM selection, events, effects and AJAX across browsers. Its $ function wraps selected elements; methods such as text, addClass and on operate on the collection. It is not built into JavaScript. Legacy projects may already bundle it, but modern DOM APIs cover many common tasks.</p>\n<p>The native equivalent below works without a library. The commented jQuery version illustrates maintenance syntax and would require a locally installed jQuery build loaded before application code. Use text rather than html when inserting untrusted strings. Avoid introducing a library only for one simple selection.</p>\n<h3>Worked example</h3>\n<pre><code>&lt;button id=&quot;show&quot;&gt;Show&lt;/button&gt;&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;\n&lt;script&gt;\n  // jQuery equivalent (requires the library):\n  // $(&#x27;#show&#x27;).on(&#x27;click&#x27;, () =&gt; $(&#x27;#message&#x27;).text(&#x27;Ready&#x27;));\n  document.querySelector(&#x27;#show&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {\n    document.querySelector(&#x27;#message&#x27;).textContent = &#x27;Ready&#x27;;\n  });\n&lt;/script&gt;</code></pre>\n<h3>Expected result</h3>\n<p>Clicking the button displays Ready without requiring jQuery.</p>\n<h3>Practice exercise</h3>\n<p>Translate $(&#x27;.card&#x27;).addClass(&#x27;active&#x27;) into native JavaScript.</p>\n<details><summary>Solution / self-check</summary><p>document.querySelectorAll(&#x27;.card&#x27;).forEach(el =&gt; el.classList.add(&#x27;active&#x27;));</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not assume $ exists in a browser that has not loaded jQuery.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Translate $('.card').addClass('active') into native JavaScript.",
+            "starter": {
+              "html": "<button id=\"show\">Show</button><p id=\"message\"></p>",
+              "css": "",
+              "js": "  // jQuery equivalent (requires the library):\n  // $('#show').on('click', () => $('#message').text('Ready'));\n  document.querySelector('#show').addEventListener('click', () => {\n    document.querySelector('#message').textContent = 'Ready';\n  });"
+            },
+            "solution": "document.querySelectorAll('.card').forEach(el => el.classList.add('active'));",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<button id=\"show\">Show</button><p id=\"message\"></p>",
+          "css": "",
+          "js": "  // jQuery equivalent (requires the library):\n  // $('#show').on('click', () => $('#message').text('Ready'));\n  document.querySelector('#show').addEventListener('click', () => {\n    document.querySelector('#message').textContent = 'Ready';\n  });"
+        }
+      }
+    },
+    {
+      "title": "JS JSONP",
+      "module": "Old Technologies",
+      "page_start": 52,
+      "page_end": 52,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>JSON with Padding (JSONP) is an older technique in which a server responds with JavaScript that calls a named callback with data. It historically bypassed restrictions on reading cross-origin XHR responses by loading the response as a script. Unlike JSON, JSONP is executable code and requires trusting the script provider.</p>\n<p>JSONP generally uses GET requests and cannot provide the same request flexibility or reliable HTTP status handling as fetch. For new applications, use a properly configured CORS endpoint or a controlled backend proxy. The example simulates a JSONP response locally without loading a third-party script.</p>\n<h3>Worked example</h3>\n<pre><code>// The client declares a callback:\nfunction receiveCourses(data) {\n  console.log(data[0].title);\n}\n// A hypothetical server&#x27;s script response, executed locally:\nreceiveCourses([{ title: &#x27;JavaScript&#x27; }]);</code></pre>\n<h3>Expected result</h3>\n<p>JavaScript. The response calls a function; it is not raw JSON.</p>\n<h3>Practice exercise</h3>\n<p>Explain how to migrate a legacy JSONP endpoint to fetch.</p>\n<details><summary>Solution / self-check</summary><p>Return raw JSON with the correct content type; configure CORS for permitted origins; fetch it and call response.json() after checking response.ok.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Never execute JSONP from an untrusted origin. It has the privileges of script running on the page.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Explain how to migrate a legacy JSONP endpoint to fetch.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "// The client declares a callback:\nfunction receiveCourses(data) {\n  console.log(data[0].title);\n}\n// A hypothetical server's script response, executed locally:\nreceiveCourses([{ title: 'JavaScript' }]);"
+            },
+            "solution": "Return raw JSON with the correct content type; configure CORS for permitted origins; fetch it and call response.json() after checking response.ok.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "// The client declares a callback:\nfunction receiveCourses(data) {\n  console.log(data[0].title);\n}\n// A hypothetical server's script response, executed locally:\nreceiveCourses([{ title: 'JavaScript' }]);"
+        }
+      }
+    },
+    {
+      "title": "JS Examples",
+      "module": "JS Examples",
+      "page_start": 53,
+      "page_end": 53,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Combine core language features and browser APIs by solving small, independent tasks. Start with a pure function and run test cases in the console. Next connect it to an interface with event listeners. Keep data, calculations and rendering separated so that you can change one part without breaking the others.</p>\n<p>Example: calculate the number of passed students and their average using an array of records. Use filter to select passing students and reduce to calculate their total. Handle the empty result explicitly. Additional labs and a capstone on the following pages apply the same techniques to a complete course dashboard.</p>\n<h3>Worked example</h3>\n<pre><code>const students = [{ name: &#x27;Asha&#x27;, score: 90 },\n  { name: &#x27;Dev&#x27;, score: 40 }, { name: &#x27;Ravi&#x27;, score: 70 }];\nconst passed = students.filter(s =&gt; s.score &gt;= 50);\nconst total = passed.reduce((sum, s) =&gt; sum + s.score, 0);\nconst avg = passed.length ? total / passed.length : 0;\nconsole.log(passed.map(s =&gt; s.name), avg);</code></pre>\n<h3>Expected result</h3>\n<p>[&#x27;Asha&#x27;,&#x27;Ravi&#x27;] and 80.</p>\n<h3>Practice exercise</h3>\n<p>Find the highest-scoring student and handle an empty array.</p>\n<details><summary>Solution / self-check</summary><p>const top = students.reduce((best, s) =&gt; best === null || s.score &gt; best.score ? s : best, null);</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Test zero students, one student, tied scores and scores exactly at the pass mark.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Find the highest-scoring student and handle an empty array.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "const students = [{ name: 'Asha', score: 90 },\n  { name: 'Dev', score: 40 }, { name: 'Ravi', score: 70 }];\nconst passed = students.filter(s => s.score >= 50);\nconst total = passed.reduce((sum, s) => sum + s.score, 0);\nconst avg = passed.length ? total / passed.length : 0;\nconsole.log(passed.map(s => s.name), avg);"
+            },
+            "solution": "const top = students.reduce((best, s) => best === null || s.score > best.score ? s : best, null);",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "const students = [{ name: 'Asha', score: 90 },\n  { name: 'Dev', score: 40 }, { name: 'Ravi', score: 70 }];\nconst passed = students.filter(s => s.score >= 50);\nconst total = passed.reduce((sum, s) => sum + s.score, 0);\nconst avg = passed.length ? total / passed.length : 0;\nconsole.log(passed.map(s => s.name), avg);"
+        }
+      }
+    },
+    {
+      "title": "Marks and grade calculator",
+      "module": "Applied Labs",
+      "page_start": 54,
+      "page_end": 54,
+      "duration": "Self-paced",
+      "content": "<h3>Goal</h3>\n<p>Build a function that validates a set of marks, calculates their average and assigns a grade. The function must handle invalid input and empty arrays without producing a misleading result.</p>\n<h3>Implementation</h3>\n<pre><code>function report(marks) {\n  if (!Array.isArray(marks) || marks.length === 0 ||\n      !marks.every(n =&gt; Number.isFinite(n) &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= 100)) {\n    return { error: &#x27;Enter valid marks&#x27; };\n  }\n  const avg = marks.reduce((sum, n) =&gt; sum + n, 0) / marks.length;\n  const grade = avg &gt;= 90 ? &#x27;A&#x27; : avg &gt;= 75 ? &#x27;B&#x27; :\n    avg &gt;= 50 ? &#x27;C&#x27; : &#x27;Fail&#x27;;\n  return { average: avg, grade };\n}\nconsole.log(report([80, 90, 70]));\nconsole.log(report([]));\nconsole.log(report([101]));</code></pre>\n<h3>Expected output</h3>\n<p>First object: average 80, grade B. The next two objects contain the error message Enter valid marks.</p>\n<h3>Practice tasks</h3>\n<p>1. Add a highest mark property. 2. Add a lowest mark property. 3. Test an average of exactly 50 and exactly 90. 4. Add tests for NaN and a string mark.</p>\n<details><summary>Solution</summary><p>After validation, calculate highest with Math.max(...marks) and lowest with Math.min(...marks), then return them along with average and grade. The grades at 50 and 90 are C and A. NaN and string inputs are rejected by Number.isFinite.</p></details>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "1. Add a highest mark property. 2. Add a lowest mark property. 3. Test an average of exactly 50 and exactly 90. 4. Add tests for NaN and a string mark.",
+            "starter": {
+              "html": "",
+              "css": "",
+              "js": "function report(marks) {\n  if (!Array.isArray(marks) || marks.length === 0 ||\n      !marks.every(n => Number.isFinite(n) && n >= 0 && n <= 100)) {\n    return { error: 'Enter valid marks' };\n  }\n  const avg = marks.reduce((sum, n) => sum + n, 0) / marks.length;\n  const grade = avg >= 90 ? 'A' : avg >= 75 ? 'B' :\n    avg >= 50 ? 'C' : 'Fail';\n  return { average: avg, grade };\n}\nconsole.log(report([80, 90, 70]));\nconsole.log(report([]));\nconsole.log(report([101]));"
+            },
+            "solution": "After validation, calculate highest with Math.max(...marks) and lowest with Math.min(...marks), then return them along with average and grade. The grades at 50 and 90 are C and A. NaN and string inputs are rejected by Number.isFinite.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "",
+          "css": "",
+          "js": "function report(marks) {\n  if (!Array.isArray(marks) || marks.length === 0 ||\n      !marks.every(n => Number.isFinite(n) && n >= 0 && n <= 100)) {\n    return { error: 'Enter valid marks' };\n  }\n  const avg = marks.reduce((sum, n) => sum + n, 0) / marks.length;\n  const grade = avg >= 90 ? 'A' : avg >= 75 ? 'B' :\n    avg >= 50 ? 'C' : 'Fail';\n  return { average: avg, grade };\n}\nconsole.log(report([80, 90, 70]));\nconsole.log(report([]));\nconsole.log(report([101]));"
+        }
+      }
+    },
+    {
+      "title": "Interactive quiz",
+      "module": "Applied Labs",
+      "page_start": 55,
+      "page_end": 55,
+      "duration": "Self-paced",
+      "content": "<h3>Goal</h3>\n<p>Use native form controls, event handling and a status region to give immediate feedback. Save the following markup in the body of a fresh HTML file. Use the same starter document metadata as the setup page.</p>\n<h3>Implementation</h3>\n<pre><code>&lt;form id=&quot;quiz&quot;&gt;\n  &lt;fieldset&gt;\n    &lt;legend&gt;Which keyword declares a block-scoped binding?&lt;/legend&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;answer&quot; value=&quot;var&quot; required&gt; var&lt;/label&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;answer&quot; value=&quot;let&quot;&gt; let&lt;/label&gt;\n  &lt;/fieldset&gt;\n  &lt;button&gt;Check answer&lt;/button&gt;\n&lt;/form&gt;\n&lt;p id=&quot;feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;\n&lt;script&gt;\n  const quiz = document.querySelector(&#x27;#quiz&#x27;);\n  quiz.addEventListener(&#x27;submit&#x27;, event =&gt; {\n    event.preventDefault();\n    const value = new FormData(quiz).get(&#x27;answer&#x27;);\n    document.querySelector(&#x27;#feedback&#x27;).textContent =\n      value === &#x27;let&#x27; ? &#x27;Correct!&#x27; : &#x27;Try again.&#x27;;\n  });\n&lt;/script&gt;</code></pre>\n<h3>Expected output</h3>\n<p>Selecting let and pressing Check answer displays Correct! Selecting var displays Try again. A selection is required by the browser.</p>\n<h3>Practice tasks</h3>\n<p>Add a second question, calculate a score out of two and include a reset button. Test submission with the keyboard only.</p>\n<details><summary>Solution outline</summary><p>Use another fieldset with a different radio name, for example answer2. Compare both FormData values and sum Number(condition1) + Number(condition2). Use a type=&quot;reset&quot; button and a reset listener to clear feedback.</p></details>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Add a second question, calculate a score out of two and include a reset button. Test submission with the keyboard only.",
+            "starter": {
+              "html": "<form id=\"quiz\">\n  <fieldset>\n    <legend>Which keyword declares a block-scoped binding?</legend>\n    <label><input type=\"radio\" name=\"answer\" value=\"var\" required> var</label>\n    <label><input type=\"radio\" name=\"answer\" value=\"let\"> let</label>\n  </fieldset>\n  <button>Check answer</button>\n</form>\n<p id=\"feedback\" role=\"status\"></p>",
+              "css": "",
+              "js": "  const quiz = document.querySelector('#quiz');\n  quiz.addEventListener('submit', event => {\n    event.preventDefault();\n    const value = new FormData(quiz).get('answer');\n    document.querySelector('#feedback').textContent =\n      value === 'let' ? 'Correct!' : 'Try again.';\n  });"
+            },
+            "solution": "Use another fieldset with a different radio name, for example answer2. Compare both FormData values and sum Number(condition1) + Number(condition2). Use a type=\"reset\" button and a reset listener to clear feedback.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<form id=\"quiz\">\n  <fieldset>\n    <legend>Which keyword declares a block-scoped binding?</legend>\n    <label><input type=\"radio\" name=\"answer\" value=\"var\" required> var</label>\n    <label><input type=\"radio\" name=\"answer\" value=\"let\"> let</label>\n  </fieldset>\n  <button>Check answer</button>\n</form>\n<p id=\"feedback\" role=\"status\"></p>",
+          "css": "",
+          "js": "  const quiz = document.querySelector('#quiz');\n  quiz.addEventListener('submit', event => {\n    event.preventDefault();\n    const value = new FormData(quiz).get('answer');\n    document.querySelector('#feedback').textContent =\n      value === 'let' ? 'Correct!' : 'Try again.';\n  });"
+        }
+      }
+    },
+    {
+      "title": "Fetch and filter a course catalog",
+      "module": "Applied Labs",
+      "page_start": 56,
+      "page_end": 56,
+      "duration": "Self-paced",
+      "content": "<h3>Goal</h3>\n<p>Load an array of records from a JSON file, filter by category and handle HTTP and parsing errors. Create courses.json and app.js separately, and serve the folder using the local server from the setup page.</p>\n<h3>courses.json</h3>\n<pre><code>[\n  {&quot;title&quot;:&quot;JavaScript&quot;,&quot;category&quot;:&quot;Web&quot;},\n  {&quot;title&quot;:&quot;SQL&quot;,&quot;category&quot;:&quot;Database&quot;},\n  {&quot;title&quot;:&quot;CSS&quot;,&quot;category&quot;:&quot;Web&quot;}\n]</code></pre>\n<h3>app.js</h3>\n<pre><code>async function listCourses(category) {\n  const response = await fetch(&#x27;courses.json&#x27;);\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const rows = await response.json();\n  if (!Array.isArray(rows)) throw new TypeError(&#x27;Invalid catalog&#x27;);\n  return rows.filter(c =&gt; c.category === category).map(c =&gt; c.title);\n}\nlistCourses(&#x27;Web&#x27;).then(console.log).catch(console.error);</code></pre>\n<h3>Expected output</h3>\n<p>An array containing JavaScript and CSS. Rename the JSON file temporarily to confirm that HTTP errors are handled.</p>\n<h3>Practice tasks</h3>\n<p>Make the category match case-insensitive, return all courses for an empty category, and create a visible list using createElement and textContent.</p>\n<details><summary>Solution outline</summary><p>Change the filter predicate to !category || c.category.toLowerCase() === category.toLowerCase(). In the success handler, create list items for each returned title and append them to an existing ul. In the rejection handler, show a clear status message.</p></details>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Make the category match case-insensitive, return all courses for an empty category, and create a visible list using createElement and textContent.",
+            "starter": {
+              "html": "<ul id=\"courses\"></ul>",
+              "css": "",
+              "js": "async function listCourses(category) {\n  const response = await fetch('data:application/json,%5B%7B%22title%22%3A%22JavaScript%22%2C%22category%22%3A%22Web%22%7D%2C%7B%22title%22%3A%22SQL%22%2C%22category%22%3A%22Database%22%7D%2C%7B%22title%22%3A%22CSS%22%2C%22category%22%3A%22Web%22%7D%5D');\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const rows = await response.json();\n  if (!Array.isArray(rows)) throw new TypeError('Invalid catalog');\n  return rows.filter(c => c.category === category).map(c => c.title);\n}\nlistCourses('Web').then(console.log).catch(console.error);"
+            },
+            "solution": "Change the filter predicate to !category || c.category.toLowerCase() === category.toLowerCase(). In the success handler, create list items for each returned title and append them to an existing ul. In the rejection handler, show a clear status message.",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<ul id=\"courses\"></ul>",
+          "css": "",
+          "js": "async function listCourses(category) {\n  const response = await fetch('data:application/json,%5B%7B%22title%22%3A%22JavaScript%22%2C%22category%22%3A%22Web%22%7D%2C%7B%22title%22%3A%22SQL%22%2C%22category%22%3A%22Database%22%7D%2C%7B%22title%22%3A%22CSS%22%2C%22category%22%3A%22Web%22%7D%5D');\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const rows = await response.json();\n  if (!Array.isArray(rows)) throw new TypeError('Invalid catalog');\n  return rows.filter(c => c.category === category).map(c => c.title);\n}\nlistCourses('Web').then(console.log).catch(console.error);"
+        },
+        "note": "The preview uses a bundled JSON fixture as a data URL; it does not contact an external server. The original HTTP example is preserved in the notes. Use javascript-labs/fetch-filter for the actual local HTTP exercise."
+      }
+    },
+    {
+      "title": "CC Learning course dashboard",
+      "module": "Capstone Project",
+      "page_start": 57,
+      "page_end": 57,
+      "duration": "Self-paced",
+      "content": "<h3>Project requirements</h3>\n<p>Create a searchable course list, show per-course progress, mark lessons complete, and save non-sensitive progress locally. Support keyboard operation. The data is a local demonstration, not a real student account database.</p>\n<h3>index.html</h3>\n<pre><code>&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;\n  &lt;title&gt;CC Learning Dashboard&lt;/title&gt;\n  &lt;style&gt;\n    body { font: 1rem system-ui; max-width: 45rem; margin: auto; padding: 1rem; }\n    li { padding: .7rem; border-bottom: 1px solid #ddd; }\n    button { margin-left: .5rem; }\n    input, button { font: inherit; }\n  &lt;/style&gt;\n  &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;main&gt;\n    &lt;h1&gt;CC Learning&lt;/h1&gt;\n    &lt;label for=&quot;search&quot;&gt;Find a course&lt;/label&gt;\n    &lt;input id=&quot;search&quot; type=&quot;search&quot;&gt;\n    &lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;\n    &lt;ul id=&quot;courses&quot;&gt;&lt;/ul&gt;\n  &lt;/main&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>\n<h3>Build steps</h3>\n<p>Create the two files in a new folder. Copy the JavaScript on the next page into app.js, then run index.html using the local server. The search field filters by course title, and each completion button updates the underlying record and rerenders the list.</p>\n<h3>Design decisions</h3>\n<p>Use textContent for titles, native buttons for actions, and a live status region for count feedback. Store only demonstration progress values; real account progress requires authenticated server-side storage and validation.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Create a searchable course list, show per-course progress, mark lessons complete, and save non-sensitive progress locally. Support keyboard operation. The data is a local demonstration, not a real student account database.",
+            "starter": {
+              "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CC Learning Dashboard</title>\n  <style>\n    body { font: 1rem system-ui; max-width: 45rem; margin: auto; padding: 1rem; }\n    li { padding: .7rem; border-bottom: 1px solid #ddd; }\n    button { margin-left: .5rem; }\n    input, button { font: inherit; }\n  </style>\n  \n</head>\n<body>\n  <main>\n    <h1>CC Learning</h1>\n    <label for=\"search\">Find a course</label>\n    <input id=\"search\" type=\"search\">\n    <p id=\"status\" role=\"status\"></p>\n    <ul id=\"courses\"></ul>\n  </main>\n</body>\n</html>",
+              "css": "",
+              "js": "const courses = [{ title: 'HTML', total: 10, done: 0 },\n  { title: 'CSS', total: 12, done: 0 },\n  { title: 'JavaScript', total: 15, done: 0 }];\ntry {\n  const saved = JSON.parse(localStorage.getItem('cc-demo') ?? '{}');\n  for (const c of courses) {\n    const n = saved?.[c.title];\n    if (Number.isInteger(n) && n >= 0 && n <= c.total) c.done = n;\n  }\n} catch { /* Continue with default data if storage fails. */ }\nconst list = document.querySelector('#courses');\nconst search = document.querySelector('#search');\nconst status = document.querySelector('#status');\nfunction render() {\n  const q = search.value.trim().toLowerCase();\n  const visible = courses.filter(c => c.title.toLowerCase().includes(q));\n  list.replaceChildren();\n  for (const c of visible) {\n    const li = document.createElement('li');\n    li.textContent = `${c.title}: ${Math.round(c.done / c.total * 100)}%`;\n    const button = document.createElement('button');\n    button.textContent = `Complete ${c.title} lesson`;\n    button.disabled = c.done >= c.total;\n    button.addEventListener('click', () => {\n      c.done = Math.min(c.done + 1, c.total);\n      try { localStorage.setItem('cc-demo', JSON.stringify(\n        Object.fromEntries(courses.map(x => [x.title, x.done])))); }\n      catch { /* Progress remains available in memory. */ }\n      render();\n      const buttons = [...list.querySelectorAll('button')];\n      const next = buttons.find(b => b.textContent === button.textContent);\n      if (next && !next.disabled) next.focus(); else search.focus();\n    });\n    li.append(button); list.append(li);\n  }\n  status.textContent = `${visible.length} courses shown`;\n}\nsearch.addEventListener('input', render);\nrender();"
+            },
+            "solution": "",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CC Learning Dashboard</title>\n  <style>\n    body { font: 1rem system-ui; max-width: 45rem; margin: auto; padding: 1rem; }\n    li { padding: .7rem; border-bottom: 1px solid #ddd; }\n    button { margin-left: .5rem; }\n    input, button { font: inherit; }\n  </style>\n  \n</head>\n<body>\n  <main>\n    <h1>CC Learning</h1>\n    <label for=\"search\">Find a course</label>\n    <input id=\"search\" type=\"search\">\n    <p id=\"status\" role=\"status\"></p>\n    <ul id=\"courses\"></ul>\n  </main>\n</body>\n</html>",
+          "css": "",
+          "js": "const courses = [{ title: 'HTML', total: 10, done: 0 },\n  { title: 'CSS', total: 12, done: 0 },\n  { title: 'JavaScript', total: 15, done: 0 }];\ntry {\n  const saved = JSON.parse(localStorage.getItem('cc-demo') ?? '{}');\n  for (const c of courses) {\n    const n = saved?.[c.title];\n    if (Number.isInteger(n) && n >= 0 && n <= c.total) c.done = n;\n  }\n} catch { /* Continue with default data if storage fails. */ }\nconst list = document.querySelector('#courses');\nconst search = document.querySelector('#search');\nconst status = document.querySelector('#status');\nfunction render() {\n  const q = search.value.trim().toLowerCase();\n  const visible = courses.filter(c => c.title.toLowerCase().includes(q));\n  list.replaceChildren();\n  for (const c of visible) {\n    const li = document.createElement('li');\n    li.textContent = `${c.title}: ${Math.round(c.done / c.total * 100)}%`;\n    const button = document.createElement('button');\n    button.textContent = `Complete ${c.title} lesson`;\n    button.disabled = c.done >= c.total;\n    button.addEventListener('click', () => {\n      c.done = Math.min(c.done + 1, c.total);\n      try { localStorage.setItem('cc-demo', JSON.stringify(\n        Object.fromEntries(courses.map(x => [x.title, x.done])))); }\n      catch { /* Progress remains available in memory. */ }\n      render();\n      const buttons = [...list.querySelectorAll('button')];\n      const next = buttons.find(b => b.textContent === button.textContent);\n      if (next && !next.disabled) next.focus(); else search.focus();\n    });\n    li.append(button); list.append(li);\n  }\n  status.textContent = `${visible.length} courses shown`;\n}\nsearch.addEventListener('input', render);\nrender();"
+        },
+        "note": "Preview combines index.html and app.js. Storage is isolated; persistence across reloads requires running the bundled dashboard on a separate local origin."
+      }
+    },
+    {
+      "title": "Dashboard application logic",
+      "module": "Capstone Project",
+      "page_start": 58,
+      "page_end": 58,
+      "duration": "Self-paced",
+      "content": "<h3>app.js</h3>\n<pre><code>const courses = [{ title: &#x27;HTML&#x27;, total: 10, done: 0 },\n  { title: &#x27;CSS&#x27;, total: 12, done: 0 },\n  { title: &#x27;JavaScript&#x27;, total: 15, done: 0 }];\ntry {\n  const saved = JSON.parse(localStorage.getItem(&#x27;cc-demo&#x27;) ?? &#x27;{}&#x27;);\n  for (const c of courses) {\n    const n = saved?.[c.title];\n    if (Number.isInteger(n) &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= c.total) c.done = n;\n  }\n} catch { /* Continue with default data if storage fails. */ }\nconst list = document.querySelector(&#x27;#courses&#x27;);\nconst search = document.querySelector(&#x27;#search&#x27;);\nconst status = document.querySelector(&#x27;#status&#x27;);\nfunction render() {\n  const q = search.value.trim().toLowerCase();\n  const visible = courses.filter(c =&gt; c.title.toLowerCase().includes(q));\n  list.replaceChildren();\n  for (const c of visible) {\n    const li = document.createElement(&#x27;li&#x27;);\n    li.textContent = `${c.title}: ${Math.round(c.done / c.total * 100)}%`;\n    const button = document.createElement(&#x27;button&#x27;);\n    button.textContent = `Complete ${c.title} lesson`;\n    button.disabled = c.done &gt;= c.total;\n    button.addEventListener(&#x27;click&#x27;, () =&gt; {\n      c.done = Math.min(c.done + 1, c.total);\n      try { localStorage.setItem(&#x27;cc-demo&#x27;, JSON.stringify(\n        Object.fromEntries(courses.map(x =&gt; [x.title, x.done])))); }\n      catch { /* Progress remains available in memory. */ }\n      render();\n      const buttons = [...list.querySelectorAll(&#x27;button&#x27;)];\n      const next = buttons.find(b =&gt; b.textContent === button.textContent);\n      if (next &amp;&amp; !next.disabled) next.focus(); else search.focus();\n    });\n    li.append(button); list.append(li);\n  }\n  status.textContent = `${visible.length} courses shown`;\n}\nsearch.addEventListener(&#x27;input&#x27;, render);\nrender();</code></pre>\n<h3>Acceptance tests</h3>\n<p>Search js: no title matches; search Java: one match. Complete HTML once: 10%. Repeated completion caps progress at 100% and disables the button. Reload: progress remains if storage is available. Test keyboard navigation and a search with no matches.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [
+          {
+            "prompt": "Search js: no title matches; search Java: one match. Complete HTML once: 10%. Repeated completion caps progress at 100% and disables the button. Reload: progress remains if storage is available. Test keyboard navigation and a search with no matches.",
+            "starter": {
+              "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CC Learning Dashboard</title>\n  <style>\n    body { font: 1rem system-ui; max-width: 45rem; margin: auto; padding: 1rem; }\n    li { padding: .7rem; border-bottom: 1px solid #ddd; }\n    button { margin-left: .5rem; }\n    input, button { font: inherit; }\n  </style>\n  \n</head>\n<body>\n  <main>\n    <h1>CC Learning</h1>\n    <label for=\"search\">Find a course</label>\n    <input id=\"search\" type=\"search\">\n    <p id=\"status\" role=\"status\"></p>\n    <ul id=\"courses\"></ul>\n  </main>\n</body>\n</html>",
+              "css": "",
+              "js": "const courses = [{ title: 'HTML', total: 10, done: 0 },\n  { title: 'CSS', total: 12, done: 0 },\n  { title: 'JavaScript', total: 15, done: 0 }];\ntry {\n  const saved = JSON.parse(localStorage.getItem('cc-demo') ?? '{}');\n  for (const c of courses) {\n    const n = saved?.[c.title];\n    if (Number.isInteger(n) && n >= 0 && n <= c.total) c.done = n;\n  }\n} catch { /* Continue with default data if storage fails. */ }\nconst list = document.querySelector('#courses');\nconst search = document.querySelector('#search');\nconst status = document.querySelector('#status');\nfunction render() {\n  const q = search.value.trim().toLowerCase();\n  const visible = courses.filter(c => c.title.toLowerCase().includes(q));\n  list.replaceChildren();\n  for (const c of visible) {\n    const li = document.createElement('li');\n    li.textContent = `${c.title}: ${Math.round(c.done / c.total * 100)}%`;\n    const button = document.createElement('button');\n    button.textContent = `Complete ${c.title} lesson`;\n    button.disabled = c.done >= c.total;\n    button.addEventListener('click', () => {\n      c.done = Math.min(c.done + 1, c.total);\n      try { localStorage.setItem('cc-demo', JSON.stringify(\n        Object.fromEntries(courses.map(x => [x.title, x.done])))); }\n      catch { /* Progress remains available in memory. */ }\n      render();\n      const buttons = [...list.querySelectorAll('button')];\n      const next = buttons.find(b => b.textContent === button.textContent);\n      if (next && !next.disabled) next.focus(); else search.focus();\n    });\n    li.append(button); list.append(li);\n  }\n  status.textContent = `${visible.length} courses shown`;\n}\nsearch.addEventListener('input', render);\nrender();"
+            },
+            "solution": "",
+            "solution_label": "handbook solution",
+            "load_solution": false
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "demo": {
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CC Learning Dashboard</title>\n  <style>\n    body { font: 1rem system-ui; max-width: 45rem; margin: auto; padding: 1rem; }\n    li { padding: .7rem; border-bottom: 1px solid #ddd; }\n    button { margin-left: .5rem; }\n    input, button { font: inherit; }\n  </style>\n  \n</head>\n<body>\n  <main>\n    <h1>CC Learning</h1>\n    <label for=\"search\">Find a course</label>\n    <input id=\"search\" type=\"search\">\n    <p id=\"status\" role=\"status\"></p>\n    <ul id=\"courses\"></ul>\n  </main>\n</body>\n</html>",
+          "css": "",
+          "js": "const courses = [{ title: 'HTML', total: 10, done: 0 },\n  { title: 'CSS', total: 12, done: 0 },\n  { title: 'JavaScript', total: 15, done: 0 }];\ntry {\n  const saved = JSON.parse(localStorage.getItem('cc-demo') ?? '{}');\n  for (const c of courses) {\n    const n = saved?.[c.title];\n    if (Number.isInteger(n) && n >= 0 && n <= c.total) c.done = n;\n  }\n} catch { /* Continue with default data if storage fails. */ }\nconst list = document.querySelector('#courses');\nconst search = document.querySelector('#search');\nconst status = document.querySelector('#status');\nfunction render() {\n  const q = search.value.trim().toLowerCase();\n  const visible = courses.filter(c => c.title.toLowerCase().includes(q));\n  list.replaceChildren();\n  for (const c of visible) {\n    const li = document.createElement('li');\n    li.textContent = `${c.title}: ${Math.round(c.done / c.total * 100)}%`;\n    const button = document.createElement('button');\n    button.textContent = `Complete ${c.title} lesson`;\n    button.disabled = c.done >= c.total;\n    button.addEventListener('click', () => {\n      c.done = Math.min(c.done + 1, c.total);\n      try { localStorage.setItem('cc-demo', JSON.stringify(\n        Object.fromEntries(courses.map(x => [x.title, x.done])))); }\n      catch { /* Progress remains available in memory. */ }\n      render();\n      const buttons = [...list.querySelectorAll('button')];\n      const next = buttons.find(b => b.textContent === button.textContent);\n      if (next && !next.disabled) next.focus(); else search.focus();\n    });\n    li.append(button); list.append(li);\n  }\n  status.textContent = `${visible.length} courses shown`;\n}\nsearch.addEventListener('input', render);\nrender();"
+        },
+        "note": "Preview combines index.html and app.js. Storage is isolated; persistence across reloads requires running the bundled dashboard on a separate local origin."
+      }
+    },
+    {
+      "title": "Knowledge check and coding test",
+      "module": "Final Assessment",
+      "page_start": 59,
+      "page_end": 59,
+      "duration": "Self-paced",
+      "content": "<p>Attempt these questions before viewing the answer key. Suggested score: 20 marks (one mark each).</p>\n<p>01. Which declaration is block-scoped and can be reassigned?</p>\n<p>02. What is the result of 2 + 3 * 4?</p>\n<p>03. What is the result of &#x27;5&#x27; === 5?</p>\n<p>04. Which operator falls back only for null or undefined?</p>\n<p>05. Which method selects elements of an array satisfying a predicate?</p>\n<p>06. What does Array.isArray([]) return?</p>\n<p>07. What is the difference between slice and splice?</p>\n<p>08. Which collection stores unique primitive values?</p>\n<p>09. What does a closure retain access to?</p>\n<p>10. What does Number.isFinite(NaN) return?</p>\n<p>11. Why should a numeric sort use a comparator?</p>\n<p>12. Which DOM property safely sets plain text?</p>\n<p>13. What does preventDefault do on a cancelable submit event?</p>\n<p>14. Does fetch reject automatically for HTTP 404?</p>\n<p>15. What is the role of JSON.parse?</p>\n<p>16. What does an async function always return?</p>\n<p>17. Which Temporal type represents a calendar date without a zone?</p>\n<p>18. What is the purpose of a Proxy set trap?</p>\n<p>19. Write an arrow function that doubles a number.</p>\n<p>20. Write a filter that keeps scores of 50 or above from [40, 75, 90].</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [],
+        "checks": [],
+        "quiz": [
+          {
+            "number": 1,
+            "prompt": "Which declaration is block-scoped and can be reassigned?",
+            "answer": "let."
+          },
+          {
+            "number": 2,
+            "prompt": "What is the result of 2 + 3 * 4?",
+            "answer": "14."
+          },
+          {
+            "number": 3,
+            "prompt": "What is the result of '5' === 5?",
+            "answer": "false."
+          },
+          {
+            "number": 4,
+            "prompt": "Which operator falls back only for null or undefined?",
+            "answer": "?? (nullish coalescing)."
+          },
+          {
+            "number": 5,
+            "prompt": "Which method selects elements of an array satisfying a predicate?",
+            "answer": "filter()."
+          },
+          {
+            "number": 6,
+            "prompt": "What does Array.isArray([]) return?",
+            "answer": "true."
+          },
+          {
+            "number": 7,
+            "prompt": "What is the difference between slice and splice?",
+            "answer": "slice copies a portion; splice changes the original array."
+          },
+          {
+            "number": 8,
+            "prompt": "Which collection stores unique primitive values?",
+            "answer": "Set."
+          },
+          {
+            "number": 9,
+            "prompt": "What does a closure retain access to?",
+            "answer": "Bindings in its enclosing lexical scope."
+          },
+          {
+            "number": 10,
+            "prompt": "What does Number.isFinite(NaN) return?",
+            "answer": "false."
+          },
+          {
+            "number": 11,
+            "prompt": "Why should a numeric sort use a comparator?",
+            "answer": "Default sort compares string representations; (a, b) => a - b sorts numbers ascending."
+          },
+          {
+            "number": 12,
+            "prompt": "Which DOM property safely sets plain text?",
+            "answer": "textContent."
+          },
+          {
+            "number": 13,
+            "prompt": "What does preventDefault do on a cancelable submit event?",
+            "answer": "Cancels the default submission action; propagation is separate."
+          },
+          {
+            "number": 14,
+            "prompt": "Does fetch reject automatically for HTTP 404?",
+            "answer": "No. Check response.ok or status."
+          },
+          {
+            "number": 15,
+            "prompt": "What is the role of JSON.parse?",
+            "answer": "Converts valid JSON text into a JavaScript value."
+          },
+          {
+            "number": 16,
+            "prompt": "What does an async function always return?",
+            "answer": "A Promise."
+          },
+          {
+            "number": 17,
+            "prompt": "Which Temporal type represents a calendar date without a zone?",
+            "answer": "Temporal.PlainDate."
+          },
+          {
+            "number": 18,
+            "prompt": "What is the purpose of a Proxy set trap?",
+            "answer": "Intercepts property assignment and returns success or failure."
+          },
+          {
+            "number": 19,
+            "prompt": "Write an arrow function that doubles a number.",
+            "answer": "const double = n => n * 2;"
+          },
+          {
+            "number": 20,
+            "prompt": "Write a filter that keeps scores of 50 or above from [40, 75, 90].",
+            "answer": "[40, 75, 90].filter(n => n >= 50); // [75, 90]"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Answer key and completion checklist",
+      "module": "Final Assessment",
+      "page_start": 60,
+      "page_end": 60,
+      "duration": "Self-paced",
+      "content": "<p>01. let.</p>\n<p>02. 14.</p>\n<p>03. false.</p>\n<p>04. ?? (nullish coalescing).</p>\n<p>05. filter().</p>\n<p>06. true.</p>\n<p>07. slice copies a portion; splice changes the original array.</p>\n<p>08. Set.</p>\n<p>09. Bindings in its enclosing lexical scope.</p>\n<p>10. false.</p>\n<p>11. Default sort compares string representations; (a, b) =&gt; a - b sorts numbers ascending.</p>\n<p>12. textContent.</p>\n<p>13. Cancels the default submission action; propagation is separate.</p>\n<p>14. No. Check response.ok or status.</p>\n<p>15. Converts valid JSON text into a JavaScript value.</p>\n<p>16. A Promise.</p>\n<p>17. Temporal.PlainDate.</p>\n<p>18. Intercepts property assignment and returns success or failure.</p>\n<p>19. const double = n =&gt; n * 2;</p>\n<p>20. [40, 75, 90].filter(n =&gt; n &gt;= 50); // [75, 90]</p>\n<h3>Completion checklist</h3>\n<p>Run the lesson examples, complete the exercises, build all three labs, demonstrate the capstone with keyboard and mouse, and explain how browser APIs differ from core JavaScript. Aim for at least 16/20 and revise the topics you missed.</p>",
+      "practice": {
+        "subject": "JavaScript",
+        "tasks": [],
+        "checks": [],
+        "quiz": []
+      }
+    }
+  ]
+}

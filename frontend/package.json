@@ -1,0 +1,29 @@
+{
+  "name": "campuscoder-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android": "npm run build && cap sync android && cap open android",
+    "prepare:react-preview": "node scripts/build-react-preview.mjs",
+    "predev": "npm run prepare:react-preview",
+    "prebuild": "npm run prepare:react-preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@babel/standalone": "7.28.5",
+    "react-router-dom": "7.9.6"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "esbuild": "0.25.12"
+  }
+}

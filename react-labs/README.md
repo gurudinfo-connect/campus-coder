@@ -1,0 +1,1 @@
+Copy any App.jsx into a separate Vite React project src/App.jsx. React Router lesson also requires npm install react-router-dom. For Next.js and CSS Modules/Sass examples use the separate instructions within the course notes.

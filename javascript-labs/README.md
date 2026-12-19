@@ -1,0 +1,3 @@
+# JavaScript multi-file examples
+
+The source files come from the supplied JavaScript handbook; simple HTML wrappers and JSON files are included to make the local examples runnable. Each folder is independent. To use a lab, open a terminal in its folder and serve it locally on a free port, for example `python -m http.server 8080` (if Python is installed) or a trusted static server. Open http://localhost:8080 and use the browser developer console. Stop the server when done. The CampusCoder backend uses port 8000. Do not enter real personal data. The dashboard uses localStorage only for demo progress. The in-app preview intentionally isolates storage and external requests.

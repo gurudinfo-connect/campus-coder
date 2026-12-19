@@ -1,0 +1,2841 @@
+{
+  "dataanalyst": {
+    "icon": "📊",
+    "title": "Data Analyst Track",
+    "tags": [
+      "6 Core Tools",
+      "50+ Lessons",
+      "Beginner → Pro",
+      "Certificate"
+    ],
+    "desc": "Master the complete Data Analyst toolkit — Excel, Power BI, SQL, NumPy, Pandas and Tableau. Built for B.Tech students targeting analytics and BI roles.",
+    "modules": [
+      {
+        "t": "Microsoft Excel for Data Analysis",
+        "s": "12 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Introduction to Excel interface and navigation",
+            "d": "10 min"
+          },
+          {
+            "i": "📄",
+            "t": "Data entry, formatting and cell references",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Essential formulas: SUM, AVERAGE, COUNT, IF",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "VLOOKUP, HLOOKUP and INDEX-MATCH",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Conditional formatting and data validation",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Pivot Tables and Pivot Charts",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "Data cleaning with Text functions",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Advanced charts: Waterfall, Funnel, Combo",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "What-If Analysis and Goal Seek",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Power Query for data transformation",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Macros and VBA automation basics",
+            "d": "30 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Sales Dashboard in Excel",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "Power BI — Business Intelligence",
+        "s": "10 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Power BI Desktop overview and installation",
+            "d": "10 min"
+          },
+          {
+            "i": "📄",
+            "t": "Connecting to CSV, Excel and SQL sources",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Data transformation with Power Query Editor",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Data modelling — relationships and schemas",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "DAX basics: calculated columns and measures",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "DAX advanced: CALCULATE, FILTER, RANKX",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "Visuals: Bar, Line, Map, Card, Slicer",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Building interactive dashboards",
+            "d": "35 min"
+          },
+          {
+            "i": "📄",
+            "t": "Publishing to Power BI Service",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Sales Analytics Dashboard",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "SQL for Data Analysts",
+        "s": "10 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Introduction to relational databases",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "SELECT, WHERE, ORDER BY, LIMIT",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Aggregate functions and GROUP BY",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "JOINs: INNER, LEFT, RIGHT, FULL OUTER",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "Subqueries and Common Table Expressions",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Window functions: ROW_NUMBER, RANK, LAG, LEAD",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "String, date and numeric functions",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Views and stored procedures",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Performance tuning and indexing",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Customer Analysis with SQL",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "NumPy — Numerical Computing",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Introduction to NumPy and ndarray",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Array creation: zeros, ones, arange, linspace",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Array indexing, slicing and reshaping",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Broadcasting and vectorized operations",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Mathematical and statistical functions",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Linear algebra with NumPy",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Random number generation and seeds",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Statistical Analysis with NumPy",
+            "d": "35 min"
+          }
+        ]
+      },
+      {
+        "t": "Pandas — Data Manipulation",
+        "s": "10 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Series and DataFrame fundamentals",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Reading CSV, Excel, JSON and SQL data",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Selecting, filtering and Boolean indexing",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Handling missing values: dropna and fillna",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "GroupBy aggregations and transformations",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Merging, joining and concatenating DataFrames",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Time series analysis in Pandas",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Pivot tables and crosstabs",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Visualization with Pandas and Matplotlib",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: EDA on Real-World Dataset",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "Tableau — Data Visualization",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Tableau Desktop interface and terminology",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Connecting to data sources",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Dimensions vs measures, discrete vs continuous",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Charts: bar, line, scatter, map, treemap",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Calculated fields and table calculations",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Filters, parameters and dashboard actions",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Dashboard design and data storytelling",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Interactive Sales Dashboard",
+            "d": "60 min"
+          }
+        ]
+      }
+    ]
+  },
+  "python": {
+    "icon": "🐍",
+    "title": "Python Complete Course",
+    "tags": [
+      "10 Modules",
+      "53 Lessons",
+      "Beginner → Advanced",
+      "Certificate"
+    ],
+    "desc": "Master Python from scratch to advanced — syntax, OOP, file handling, web frameworks. Build real projects at every stage.",
+    "modules": [
+      {
+        "t": "Python Fundamentals",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Introduction to Python and installation",
+            "d": "10 min"
+          },
+          {
+            "i": "📄",
+            "t": "Variables, data types and type casting",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Operators: arithmetic, comparison, logical",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Strings and string methods",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Lists, tuples and sets",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Dictionaries and nested structures",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Conditional statements: if, elif, else",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Loops: for, while, break, continue",
+            "d": "20 min"
+          }
+        ]
+      },
+      {
+        "t": "Functions and Modules",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Defining and calling functions",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Arguments, *args and **kwargs",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Lambda and higher-order functions",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Python standard library modules",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Creating and importing custom modules",
+            "d": "15 min"
+          }
+        ]
+      },
+      {
+        "t": "Object-Oriented Programming",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Classes and objects",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "__init__, self and instance variables",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Inheritance and method overriding",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Encapsulation and abstraction",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Polymorphism and duck typing",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Magic methods __str__, __repr__, __len__",
+            "d": "15 min"
+          }
+        ]
+      },
+      {
+        "t": "File Handling and Exceptions",
+        "s": "4 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Reading and writing text files",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Working with CSV and JSON files",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Exception handling: try, except, finally",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Custom exceptions and logging",
+            "d": "15 min"
+          }
+        ]
+      },
+      {
+        "t": "Web Development with Flask",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Flask setup and first app",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Routes, URL parameters and templates",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Forms and request handling",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Flask with SQLite database",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Blog Website with Flask",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "Django Web Framework",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Django project structure and apps",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Models, migrations and the Django ORM",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Views, URLs and templates",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Django admin panel customization",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Django forms and user authentication",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Student Management System",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "PostgreSQL for Python Developers",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "PostgreSQL setup and psql basics",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Schemas, tables and relationships",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Querying with psycopg2 and SQLAlchemy",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Migrations and connection pooling",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Indexing and query optimization",
+            "d": "20 min"
+          }
+        ]
+      },
+      {
+        "t": "Building REST APIs",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "REST principles and API design",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Building APIs with FastAPI",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Request validation with Pydantic",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "JWT authentication for APIs",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Task Manager REST API",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "React Frontend Integration",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Connecting a React frontend to a Python API",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Fetching and displaying API data",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Forms, state and API calls with Axios",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Handling auth tokens on the frontend",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Full Stack Notes App",
+            "d": "75 min"
+          }
+        ]
+      },
+      {
+        "t": "Deployment with Docker",
+        "s": "4 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Dockerizing a Python application",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Docker Compose for multi-service apps",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Environment variables and secrets",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Deploying the Full Stack App",
+            "d": "60 min"
+          }
+        ]
+      }
+    ]
+  },
+  "sql": {
+    "icon": "🗄️",
+    "title": "SQL and Databases",
+    "tags": [
+      "8 Modules",
+      "35 Lessons",
+      "All Levels",
+      "Certificate"
+    ],
+    "desc": "Master SQL from basic SELECT queries to advanced window functions, CTEs and query optimization.",
+    "modules": [
+      {
+        "t": "SQL Foundations",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "RDBMS concepts and database design",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Installing MySQL and MySQL Workbench",
+            "d": "10 min"
+          },
+          {
+            "i": "📄",
+            "t": "CREATE TABLE, data types and constraints",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "INSERT, UPDATE and DELETE operations",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "SELECT with WHERE, ORDER BY, LIMIT",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "DISTINCT, aliases and NULL handling",
+            "d": "15 min"
+          }
+        ]
+      },
+      {
+        "t": "Intermediate SQL",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Aggregate functions and GROUP BY",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "HAVING clause and group filtering",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "INNER JOIN, LEFT JOIN, RIGHT JOIN",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "FULL OUTER JOIN and CROSS JOIN",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Subqueries and nested SELECT",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "UNION, INTERSECT, EXCEPT",
+            "d": "15 min"
+          }
+        ]
+      },
+      {
+        "t": "Advanced SQL",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Common Table Expressions — CTEs",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Window functions: RANK, DENSE_RANK, ROW_NUMBER",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "LAG, LEAD, FIRST_VALUE, LAST_VALUE",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Stored procedures and functions",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Triggers and scheduled events",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: E-Commerce Database Analysis",
+            "d": "60 min"
+          }
+        ]
+      }
+    ]
+  },
+  "fullstack": {
+    "icon": "🌐",
+    "title": "Full Stack Developer Track",
+    "tags": [
+      "20+ Courses",
+      "4 Projects",
+      "Beginner → Pro",
+      "Certificate"
+    ],
+    "desc": "Complete roadmap from HTML to deploying full-stack apps on cloud. Frontend, backend, databases and DevOps.",
+    "modules": [
+      {
+        "t": "HTML5 and Web Fundamentals",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "HTML document structure and tags",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Semantic HTML5 elements",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Forms, inputs and validation",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Tables, lists and media elements",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "HTML accessibility best practices",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Personal Portfolio HTML",
+            "d": "30 min"
+          }
+        ]
+      },
+      {
+        "t": "CSS3 and Responsive Design",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Selectors, specificity and cascade",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Box model, margin, padding, borders",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Flexbox layout mastery",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "CSS Grid system",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Responsive design and media queries",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "CSS animations and transitions",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "CSS variables and custom properties",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Tailwind CSS fundamentals",
+            "d": "25 min"
+          }
+        ]
+      },
+      {
+        "t": "JavaScript and ES6+",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Variables, data types and operators",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Functions, scope and closures",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "DOM manipulation and events",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Arrow functions, destructuring, spread",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Promises and async/await",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Fetch API and REST calls",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Array methods: map, filter, reduce",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: To-Do App with JavaScript",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "React.js",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "React intro, JSX and components",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Props, state and event handling",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Hooks: useState, useEffect, useContext",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "React Router for navigation",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "State management with Redux Toolkit",
+            "d": "30 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: E-Commerce Frontend",
+            "d": "90 min"
+          }
+        ]
+      },
+      {
+        "t": "Node.js and Express Backend",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Node.js runtime and npm ecosystem",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Express setup and routing",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Middleware and REST API design",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "MongoDB with Mongoose ODM",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "JWT authentication and authorization",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Full Stack Blog with Auth",
+            "d": "90 min"
+          }
+        ]
+      }
+    ]
+  },
+  "ai": {
+    "icon": "🤖",
+    "title": "Generative AI Engineer Track",
+    "tags": [
+      "25+ Courses",
+      "5 Projects",
+      "Advanced",
+      "Certificate"
+    ],
+    "desc": "Become an AI Engineer — LLMs, LangChain, RAG pipelines, AI Agents and production deployment.",
+    "modules": [
+      {
+        "t": "AI and ML Foundations",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "What is AI, ML and Deep Learning?",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Types of ML: supervised, unsupervised, RL",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Neural networks explained visually",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Transformers and attention mechanism",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "How LLMs work: GPT, Claude, Gemini",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Setting up Python AI environment",
+            "d": "15 min"
+          }
+        ]
+      },
+      {
+        "t": "Prompt Engineering",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Zero-shot, few-shot and chain-of-thought",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "System prompts and role prompting",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "ReAct and Tree-of-Thought prompting",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Prompt templates and variables",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Evaluating and iterating prompts",
+            "d": "20 min"
+          }
+        ]
+      },
+      {
+        "t": "LangChain and RAG Systems",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "LangChain overview and setup",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Chains, prompts and output parsers",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Vector databases: Chroma, Pinecone",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Text embeddings and semantic search",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Building a RAG pipeline from scratch",
+            "d": "35 min"
+          },
+          {
+            "i": "📄",
+            "t": "Advanced RAG: hybrid search and reranking",
+            "d": "30 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: PDF Question Answering App",
+            "d": "90 min"
+          }
+        ]
+      }
+    ]
+  },
+  "dsa": {
+    "icon": "🧩",
+    "title": "DSA Masterclass",
+    "tags": [
+      "15 Modules",
+      "60 Lessons",
+      "All Levels",
+      "Interview Prep"
+    ],
+    "desc": "Complete DSA with company-wise interview questions. Arrays to graphs with Python implementations.",
+    "modules": [
+      {
+        "t": "Arrays and Strings",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Array fundamentals and time complexity",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Two pointer technique",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Sliding window problems",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Prefix sum and difference arrays",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Binary search on arrays",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Kadane's algorithm — max subarray",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "String manipulation problems",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Top array questions: Google, Amazon",
+            "d": "30 min"
+          }
+        ]
+      },
+      {
+        "t": "Linked Lists",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Singly and doubly linked lists",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Insertion, deletion and traversal",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Reverse a linked list iterative and recursive",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Detecting cycles with Floyd's algorithm",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "LRU Cache implementation",
+            "d": "25 min"
+          }
+        ]
+      },
+      {
+        "t": "Trees and Graphs",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Binary trees: BFS and DFS traversals",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Binary Search Tree operations",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Lowest Common Ancestor",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Graph BFS and DFS",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Topological sort and cycle detection",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Dijkstra's shortest path",
+            "d": "30 min"
+          },
+          {
+            "i": "📄",
+            "t": "Top tree interview questions",
+            "d": "30 min"
+          }
+        ]
+      },
+      {
+        "t": "Dynamic Programming",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Memoization vs tabulation",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "0/1 Knapsack problem",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Longest Common Subsequence",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Coin change and subset sum",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Top 10 DP interview questions",
+            "d": "35 min"
+          }
+        ]
+      }
+    ]
+  },
+  "react": {
+    "icon": "⚛️",
+    "title": "React and Next.js",
+    "tags": [
+      "10 Modules",
+      "40 Lessons",
+      "Intermediate",
+      "Certificate"
+    ],
+    "desc": "Modern frontend development with React hooks, state management and Next.js App Router.",
+    "modules": [
+      {
+        "t": "React Fundamentals",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "JSX, components and props",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "useState hook and event handling",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "useEffect and lifecycle",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Lists, keys and conditional rendering",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Component composition patterns",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "React Router navigation",
+            "d": "20 min"
+          }
+        ]
+      },
+      {
+        "t": "Advanced Hooks and Context",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "useContext and Context API",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "useReducer for complex state",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "useRef and DOM manipulation",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "useMemo and useCallback",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Custom hooks creation",
+            "d": "20 min"
+          }
+        ]
+      },
+      {
+        "t": "Next.js App Router",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "File-based routing in Next.js",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Server and Client components",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Data fetching with React Query",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Authentication with NextAuth.js",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Full Stack Next.js App",
+            "d": "90 min"
+          }
+        ]
+      }
+    ]
+  },
+  "datascience": {
+    "icon": "🔬",
+    "title": "Data Science Track",
+    "tags": [
+      "5 Modules",
+      "29 Lessons",
+      "Intermediate → Advanced",
+      "Certificate"
+    ],
+    "desc": "Python, statistics, ML, deep learning, NLP and MLOps for complete data science projects.",
+    "modules": [
+      {
+        "t": "Statistics and Probability",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Descriptive statistics: mean, median, mode",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Probability distributions",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Hypothesis testing and p-values",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Correlation and regression",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Central limit theorem",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Bayesian statistics basics",
+            "d": "25 min"
+          }
+        ]
+      },
+      {
+        "t": "Machine Learning",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Supervised vs unsupervised learning",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Linear and logistic regression",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Decision trees and random forests",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "SVM and KNN algorithms",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Model evaluation: accuracy, F1, ROC",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Cross-validation and hyperparameter tuning",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Customer Churn Prediction",
+            "d": "90 min"
+          }
+        ]
+      },
+      {
+        "t": "Deep Learning Fundamentals",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Neural networks and backpropagation",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Building models with TensorFlow/Keras",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Convolutional Neural Networks (CNNs)",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Recurrent Neural Networks (RNNs)",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Regularization and dropout",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Image Classification Model",
+            "d": "75 min"
+          }
+        ]
+      },
+      {
+        "t": "Natural Language Processing",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Text preprocessing and tokenization",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Bag of Words and TF-IDF",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Word embeddings: Word2Vec, GloVe",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Sentiment analysis with transformers",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Movie Review Sentiment Classifier",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "MLOps and Model Deployment",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Model versioning and experiment tracking",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Packaging models with Docker",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Serving models with FastAPI",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "CI/CD for ML pipelines",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Deploying a Prediction API",
+            "d": "60 min"
+          }
+        ]
+      }
+    ]
+  },
+  "java": {
+    "icon": "☕",
+    "title": "Full Stack Java Course",
+    "tags": [
+      "7 Modules",
+      "37 Lessons",
+      "Beginner → Pro",
+      "Certificate"
+    ],
+    "desc": "Core Java to Spring Boot microservices, Hibernate, MySQL and a React frontend — build enterprise apps used in banking and e-commerce.",
+    "modules": [
+      {
+        "t": "Core Java",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Java setup, JDK and Hello World",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Data types, variables and operators",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Control flow: if, switch, loops",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Arrays and ArrayList",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "OOP: classes, objects, inheritance",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Interfaces and abstract classes",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Exception handling in Java",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Collections: List, Map, Set",
+            "d": "25 min"
+          }
+        ]
+      },
+      {
+        "t": "Spring Boot",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Spring Boot setup and project structure",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "REST API with @RestController",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "JPA and Hibernate with MySQL",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Spring Security and JWT",
+            "d": "30 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Banking Application",
+            "d": "90 min"
+          }
+        ]
+      },
+      {
+        "t": "Hibernate and JPA",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "ORM concepts and Hibernate architecture",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Entity mapping and annotations",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "One-to-many and many-to-many relationships",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "HQL and Criteria API",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Caching and lazy vs eager loading",
+            "d": "20 min"
+          }
+        ]
+      },
+      {
+        "t": "REST APIs and Microservices",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Designing RESTful endpoints",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Request validation and exception handling",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Microservices with Spring Cloud",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Service discovery and API gateway",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Order Management Microservice",
+            "d": "75 min"
+          }
+        ]
+      },
+      {
+        "t": "MySQL Database Design",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Schema design and normalization",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Joins, indexes and constraints",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Transactions and stored procedures",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Connecting Spring Boot to MySQL",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Query performance tuning",
+            "d": "20 min"
+          }
+        ]
+      },
+      {
+        "t": "React Frontend Integration",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "React basics for Java developers",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Calling Spring Boot APIs from React",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "State management and forms",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Handling JWT auth on the frontend",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Full Stack E-Commerce App",
+            "d": "90 min"
+          }
+        ]
+      },
+      {
+        "t": "Deployment on AWS",
+        "s": "4 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Packaging a Spring Boot app as a JAR",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Deploying to AWS Elastic Beanstalk",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "RDS for MySQL in production",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Deploying the Full Stack App",
+            "d": "60 min"
+          }
+        ]
+      }
+    ]
+  },
+  "cloud": {
+    "icon": "☁️",
+    "title": "Cloud Engineering Track",
+    "tags": [
+      "6 Modules",
+      "31 Lessons",
+      "Intermediate",
+      "Certificate"
+    ],
+    "desc": "Linux to deploying production workloads on AWS with Docker, Kubernetes, Terraform and CI/CD.",
+    "modules": [
+      {
+        "t": "Linux and Networking",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Linux command line essentials",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "File permissions, users and processes",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Shell scripting basics",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Networking: TCP/IP, DNS, HTTP",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "SSH, firewalls and security basics",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Cron jobs and automation",
+            "d": "15 min"
+          }
+        ]
+      },
+      {
+        "t": "AWS Fundamentals",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "AWS account setup and IAM",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "EC2 instances and security groups",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "S3 storage and static hosting",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Lambda serverless functions",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Deploy a Static Site to S3",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "Docker and Containers",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Docker fundamentals and images",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Writing Dockerfiles",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Docker Compose for multi-container apps",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Container registries: Docker Hub, ECR",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Containerize a Web App",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "Kubernetes Orchestration",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Kubernetes architecture: pods, nodes, clusters",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Deployments, services and ingress",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "ConfigMaps and Secrets",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Kubernetes on EKS",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Deploy a Microservice on Kubernetes",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "Terraform and Infrastructure as Code",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "IaC concepts and Terraform basics",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Providers, resources and state",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Variables, outputs and modules",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Managing environments with workspaces",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Provision AWS Infra with Terraform",
+            "d": "60 min"
+          }
+        ]
+      },
+      {
+        "t": "CI/CD Pipelines",
+        "s": "5 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "CI/CD concepts and pipeline stages",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Building pipelines with GitHub Actions",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Automated testing and build steps",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Automated deployment to AWS",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Full Stack App Deployment to AWS",
+            "d": "90 min"
+          }
+        ]
+      }
+    ]
+  },
+  "cpp": {
+    "icon": "⚙️",
+    "title": "C++ Programming",
+    "tags": [
+      "3 Weeks",
+      "24 Lessons",
+      "Beginner → Advanced",
+      "Certificate"
+    ],
+    "desc": "Master C++ from fundamentals to OOP and STL — a core language for B.Tech CS/DSA interviews.",
+    "modules": [
+      {
+        "t": "C++ Basics",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Setting up a C++ compiler and IDE",
+            "d": "10 min"
+          },
+          {
+            "i": "📄",
+            "t": "Variables, data types and operators",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Input/output with cin and cout",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Conditionals and loops",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Functions and function overloading",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Arrays and strings",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Pointers and references",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Simple Calculator",
+            "d": "30 min"
+          }
+        ]
+      },
+      {
+        "t": "Object-Oriented Programming",
+        "s": "9 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Classes and objects",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Constructors and destructors",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Encapsulation and access specifiers",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Inheritance and its types",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Polymorphism and virtual functions",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Operator overloading",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Abstract classes and interfaces",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Exception handling",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Library Management System",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "STL and Data Structures",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Vectors, lists and deques",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Maps, sets and unordered containers",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Stacks and queues in STL",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Iterators and algorithms library",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Templates and generic programming",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "File handling in C++",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Student Record System with STL",
+            "d": "40 min"
+          }
+        ]
+      }
+    ]
+  },
+  "html": {
+    "icon": "📄",
+    "title": "HTML5 Essentials",
+    "tags": [
+      "2 Weeks",
+      "14 Lessons",
+      "Beginner",
+      "Certificate"
+    ],
+    "desc": "Learn semantic HTML5 to structure real web pages — the foundation of every web development track.",
+    "modules": [
+      {
+        "t": "HTML Fundamentals",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "HTML document structure and tags",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Headings, paragraphs and text formatting",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Links, images and lists",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Tables and their structure",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Forms and input elements",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Semantic HTML5 tags",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Personal Portfolio Page (structure)",
+            "d": "40 min"
+          }
+        ]
+      },
+      {
+        "t": "HTML5 Advanced Features",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Audio, video and embedded content",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Canvas and SVG basics",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Forms validation attributes",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Accessibility (ARIA) basics",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Meta tags and SEO essentials",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Local storage and web storage APIs",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Multi-Section Landing Page",
+            "d": "45 min"
+          }
+        ]
+      }
+    ]
+  },
+  "css": {
+    "icon": "🎨",
+    "title": "CSS3 Complete",
+    "tags": [
+      "2 Weeks",
+      "15 Lessons",
+      "Beginner → Intermediate",
+      "Certificate"
+    ],
+    "desc": "Style modern, responsive interfaces with CSS3 — box model, Flexbox, Grid and animations.",
+    "modules": [
+      {
+        "t": "CSS Fundamentals",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Selectors, specificity and the cascade",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Box model: margin, border, padding",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Colors, typography and units",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Positioning: static, relative, absolute, fixed",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Display types and float basics",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Backgrounds and gradients",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Pseudo-classes and pseudo-elements",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Styled Profile Card",
+            "d": "30 min"
+          }
+        ]
+      },
+      {
+        "t": "Responsive Design and Layouts",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Flexbox fundamentals",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "CSS Grid fundamentals",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Media queries and responsive breakpoints",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Transitions and animations",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "CSS variables (custom properties)",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Mobile-first design principles",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Fully Responsive Landing Page",
+            "d": "50 min"
+          }
+        ]
+      }
+    ]
+  },
+  "javascript": {
+    "icon": "🟨",
+    "title": "JavaScript Complete",
+    "tags": [
+      "3 Weeks",
+      "26 Lessons",
+      "Beginner → Advanced",
+      "Certificate"
+    ],
+    "desc": "From core JS syntax to the DOM, async programming and ES6+ — the language that powers the modern web.",
+    "modules": [
+      {
+        "t": "JavaScript Fundamentals",
+        "s": "9 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Variables: var, let and const",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Data types and type coercion",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Operators and expressions",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Conditionals and switch statements",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Loops: for, while, for...of, for...in",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Functions and arrow functions",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Arrays and array methods",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Objects and object methods",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Interactive To-Do List",
+            "d": "40 min"
+          }
+        ]
+      },
+      {
+        "t": "DOM and Events",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Selecting and manipulating DOM elements",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Event listeners and event objects",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Event delegation and bubbling",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Forms and form validation with JS",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Creating and removing elements dynamically",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "LocalStorage and SessionStorage",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Timers: setTimeout and setInterval",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Dynamic Quiz App",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "ES6+ and Asynchronous JS",
+        "s": "9 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Destructuring and spread/rest operators",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Template literals and modules",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Classes and inheritance in JS",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Callbacks and the event loop",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Promises and chaining",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Async/await syntax",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Fetch API and working with JSON",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Error handling with try/catch",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Weather App with Fetch API",
+            "d": "50 min"
+          }
+        ]
+      }
+    ]
+  },
+  "node": {
+    "icon": "🟢",
+    "title": "Node.js Backend",
+    "tags": [
+      "2 Weeks",
+      "16 Lessons",
+      "Intermediate",
+      "Certificate"
+    ],
+    "desc": "Build fast, scalable backend services with Node.js — the JavaScript runtime for server-side development.",
+    "modules": [
+      {
+        "t": "Node.js Fundamentals",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Node.js architecture and the event loop",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Modules: require, exports and npm",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "File system operations with fs",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Creating an HTTP server from scratch",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Working with package.json and npm scripts",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Environment variables and dotenv",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Streams and buffers basics",
+            "d": "20 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: File-Based CLI Tool",
+            "d": "35 min"
+          }
+        ]
+      },
+      {
+        "t": "Building APIs with Node.js",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "REST API design principles",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Routing and middleware concepts",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Connecting Node.js to MongoDB",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Connecting Node.js to MySQL/PostgreSQL",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Authentication with JWT",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Error handling and logging",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Testing APIs with Postman",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Task Manager REST API",
+            "d": "50 min"
+          }
+        ]
+      }
+    ]
+  },
+  "express": {
+    "icon": "🚂",
+    "title": "Express.js Framework",
+    "tags": [
+      "2 Weeks",
+      "13 Lessons",
+      "Intermediate",
+      "Certificate"
+    ],
+    "desc": "Build production-ready web servers and APIs quickly using Express.js, the most popular Node.js framework.",
+    "modules": [
+      {
+        "t": "Express Fundamentals",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Setting up an Express application",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Routing in Express",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Middleware: built-in, third-party and custom",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Handling request and response objects",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Serving static files and templating (EJS)",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Error handling middleware",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Blog Server with Express",
+            "d": "40 min"
+          }
+        ]
+      },
+      {
+        "t": "Express with Databases and Auth",
+        "s": "6 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Connecting Express to MongoDB with Mongoose",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "CRUD APIs with Express and Mongoose",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Authentication with Passport.js/JWT",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "File uploads with Multer",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "CORS and securing Express APIs",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: E-commerce REST API",
+            "d": "55 min"
+          }
+        ]
+      }
+    ]
+  },
+  "django": {
+    "icon": "🎯",
+    "title": "Django Framework",
+    "tags": [
+      "2 Weeks",
+      "15 Lessons",
+      "Intermediate",
+      "Certificate"
+    ],
+    "desc": "Build secure, scalable web applications fast with Django, Python's batteries-included web framework.",
+    "modules": [
+      {
+        "t": "Django Fundamentals",
+        "s": "8 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Django project and app structure",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "URLs, views and templates",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Django models and migrations",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Django admin panel",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Django ORM: querysets and filters",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Forms and form validation",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Static files and media handling",
+            "d": "15 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Student Portal (CRUD)",
+            "d": "45 min"
+          }
+        ]
+      },
+      {
+        "t": "Django REST and Deployment",
+        "s": "7 lessons",
+        "lessons": [
+          {
+            "i": "📄",
+            "t": "Django REST Framework basics",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Serializers and viewsets",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Authentication and permissions in DRF",
+            "d": "25 min"
+          },
+          {
+            "i": "📄",
+            "t": "Connecting Django to PostgreSQL",
+            "d": "20 min"
+          },
+          {
+            "i": "📄",
+            "t": "Django settings for production",
+            "d": "15 min"
+          },
+          {
+            "i": "📄",
+            "t": "Deploying Django with Docker",
+            "d": "25 min"
+          },
+          {
+            "i": "🏆",
+            "t": "Project: Full REST API with Django",
+            "d": "55 min"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+import React, {useState,useEffect,useContext,useRef,useReducer,useCallback,useMemo,useTransition,createContext} from "react";
+import * as ReactDOM from "react-dom";
+function App(){const [q,Q]=useState("");const [courses,C]=useState([{id:1,title:"React",done:0,total:5},{id:2,title:"SQL",done:0,total:3}]);const visible=courses.filter(c=>c.title.toLowerCase().includes(q.toLowerCase()));return <><h2>Course dashboard</h2><input aria-label="Search" value={q} onChange={e=>Q(e.target.value)}/>{!visible.length&&<p>No matches</p>}{visible.map(c=><section key={c.id}><h3>{c.title}</h3><progress value={c.done} max={c.total}/><p>{c.done}/{c.total}</p><button disabled={c.done===c.total} onClick={()=>C(old=>old.map(x=>x.id===c.id?{...x,done:Math.min(x.total,x.done+1)}:x))}>Complete lesson</button></section>)}</>;}
+export default App;

@@ -1,0 +1,739 @@
+[
+  {
+    "title": "HTML",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/html/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Document structure and semantics",
+        "content": "<h2>Understand the concept</h2><p>HTML describes the meaning and structure of a web document. A browser parses elements into a tree called the DOM. Semantic elements convey purpose to assistive technology and maintainers.</p><h2>How it works</h2><p>Use a doctype to request standards mode. The head stores metadata, while the body stores visible content. Choose headings in logical order and use main for the central content. Save the example as index.html and open it in a browser.</p><h2>Worked example</h2><pre><code>&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Campus notice&lt;/title&gt;&lt;/head&gt;\n&lt;body&gt;&lt;main&gt;&lt;h1&gt;Science club&lt;/h1&gt;&lt;p&gt;Meet on Friday.&lt;/p&gt;&lt;/main&gt;&lt;/body&gt;\n&lt;/html&gt;</code></pre><h3>Expected result</h3><p>A page headed Science club with a notice below.</p><h2>Practice exercise</h2><p>Add a second-level heading and a paragraph explaining where the club meets.</p><details><summary>Show solution and explanation</summary><pre><code>&lt;h2&gt;Location&lt;/h2&gt;\n&lt;p&gt;Room 204, science block.&lt;/p&gt;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Campus notice</title></head>\n<body><main><h1>Science club</h1><p>Meet on Friday.</p></main></body>\n</html>",
+        "example_lang": "html",
+        "try_it_html": "<main><h1>Science club</h1><p>Meet on Friday.</p></main>"
+      },
+      {
+        "module": "Forms and accessibility",
+        "title": "Accessible forms",
+        "content": "<h2>Understand the concept</h2><p>Forms collect user input. Labels connect descriptions to controls, and names identify submitted values. Browser constraints improve feedback but cannot replace server-side validation.</p><h2>How it works</h2><p>The label for attribute matches an input id. Use type=email for email addresses and required for mandatory values. A button with type=submit submits the form; a backend must still check the submitted data.</p><h2>Worked example</h2><pre><code>&lt;form&gt;\n&lt;label for=&quot;mail&quot;&gt;College email&lt;/label&gt;\n&lt;input id=&quot;mail&quot; name=&quot;email&quot; type=&quot;email&quot; required&gt;\n&lt;button type=&quot;submit&quot;&gt;Join&lt;/button&gt;\n&lt;/form&gt;</code></pre><h3>Expected result</h3><p>The browser rejects an empty or malformed email when submitting.</p><h2>Practice exercise</h2><p>Add a required full-name field with a label.</p><details><summary>Show solution and explanation</summary><pre><code>&lt;label for=&quot;full&quot;&gt;Full name&lt;/label&gt;\n&lt;input id=&quot;full&quot; name=&quot;fullName&quot; required&gt;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "<form>\n<label for=\"mail\">College email</label>\n<input id=\"mail\" name=\"email\" type=\"email\" required>\n<button type=\"submit\">Join</button>\n</form>",
+        "example_lang": "html",
+        "try_it_html": "<form><label for=\"mail\">College email</label><input id=\"mail\" name=\"email\" type=\"email\" required><button>Join</button></form>"
+      },
+      {
+        "module": "Forms and accessibility",
+        "title": "Tables, links and images",
+        "content": "<h2>Understand the concept</h2><p>A table expresses relationships between rows and columns. Links navigate, whereas buttons perform actions. Images need alternative text when they communicate information.</p><h2>How it works</h2><p>Use caption to identify a table, th with scope to describe headers, and td for values. Use meaningful link text instead of ambiguous text like click here. An empty alt is appropriate for purely decorative images.</p><h2>Worked example</h2><pre><code>&lt;table&gt;&lt;caption&gt;Lab schedule&lt;/caption&gt;\n&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Day&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Lab&lt;/th&gt;&lt;/tr&gt;\n&lt;tr&gt;&lt;td&gt;Monday&lt;/td&gt;&lt;td&gt;Python&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre><h3>Expected result</h3><p>A table with a caption, headers and one schedule row.</p><h2>Practice exercise</h2><p>Add a Tuesday row for SQL and give a link to the college timetable.</p><details><summary>Show solution and explanation</summary><pre><code>&lt;tr&gt;&lt;td&gt;Tuesday&lt;/td&gt;&lt;td&gt;SQL&lt;/td&gt;&lt;/tr&gt;\n&lt;!-- Place the link outside the table. --&gt;\n&lt;a href=&quot;timetable.html&quot;&gt;College timetable&lt;/a&gt;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "<table><caption>Lab schedule</caption>\n<tr><th scope=\"col\">Day</th><th scope=\"col\">Lab</th></tr>\n<tr><td>Monday</td><td>Python</td></tr></table>",
+        "example_lang": "html",
+        "try_it_html": "<table><caption>Lab schedule</caption><tr><th scope=\"col\">Day</th><th scope=\"col\">Lab</th></tr><tr><td>Monday</td><td>Python</td></tr></table>"
+      }
+    ]
+  },
+  {
+    "title": "CSS",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/css/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Cascade and box model",
+        "content": "<h2>Understand the concept</h2><p>CSS rules select elements and assign visual properties. When declarations compete, the cascade evaluates origin, importance, layers, specificity and order. The box model describes content, padding, border and margin.</p><h2>How it works</h2><p>A class selector is more specific than an element selector in the same origin and layer. With border-box sizing the declared width includes padding and border, making layouts easier to predict.</p><h2>Worked example</h2><pre><code>&lt;style&gt;\n* { box-sizing: border-box; }\np { color: navy; }\n.notice { color: #174ead; padding: 12px; border: 2px solid; width: 240px; }\n&lt;/style&gt;\n&lt;p class=&quot;notice&quot;&gt;Lab begins at 10.&lt;/p&gt;</code></pre><h3>Expected result</h3><p>A blue bordered box with total width 240px.</p><h2>Practice exercise</h2><p>With border-box, 12px padding and 2px border on both sides, calculate the content width.</p><details><summary>Show solution and explanation</summary><pre><code>240 - 2*12 - 2*2 = 212px</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "<style>\n* { box-sizing: border-box; }\np { color: navy; }\n.notice { color: #174ead; padding: 12px; border: 2px solid; width: 240px; }\n</style>\n<p class=\"notice\">Lab begins at 10.</p>",
+        "example_lang": "html",
+        "try_it_html": "<p class=\"notice\">Lab begins at 10.</p>",
+        "try_it_css": "* { box-sizing:border-box } p{color:navy} .notice {color:#174ead;padding:12px;border:2px solid;width:240px}"
+      },
+      {
+        "module": "Layout",
+        "title": "Flexbox and alignment",
+        "content": "<h2>Understand the concept</h2><p>Flexbox arranges items along one main axis and aligns them on a cross axis. It is useful for navigation, toolbars and card rows. Flex items may grow, shrink or wrap.</p><h2>How it works</h2><p>Set display:flex on the parent. gap separates items; justify-content aligns along the main axis and align-items aligns across it. flex-wrap permits additional rows when the available width decreases.</p><h2>Worked example</h2><pre><code>&lt;div class=&quot;row&quot;&gt;&lt;button&gt;Notes&lt;/button&gt;&lt;button&gt;Practice&lt;/button&gt;&lt;button&gt;Quiz&lt;/button&gt;&lt;/div&gt;\n&lt;style&gt;.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}&lt;/style&gt;</code></pre><h3>Expected result</h3><p>Buttons appear in a row and can wrap on a narrow display.</p><h2>Practice exercise</h2><p>Center the row horizontally and make it vertical below 500px.</p><details><summary>Show solution and explanation</summary><pre><code> .row { justify-content:center; }\n@media(max-width:500px){.row{flex-direction:column}}</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "<div class=\"row\"><button>Notes</button><button>Practice</button><button>Quiz</button></div>\n<style>.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}</style>",
+        "example_lang": "html",
+        "try_it_html": "<div class=\"row\"><button>Notes</button><button>Practice</button><button>Quiz</button></div>",
+        "try_it_css": ".row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}"
+      },
+      {
+        "module": "Layout",
+        "title": "Grid and responsive cards",
+        "content": "<h2>Understand the concept</h2><p>Grid lays out elements in rows and columns. A responsive grid can calculate how many columns fit instead of relying on many device-specific breakpoints.</p><h2>How it works</h2><p>repeat(auto-fit,minmax(...)) creates flexible tracks. A minimum of min(100%,200px) prevents cards overflowing a very narrow container. Use gap rather than margins for track spacing.</p><h2>Worked example</h2><pre><code>&lt;style&gt;.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.cards article{padding:20px;background:#e4edff}&lt;/style&gt;\n&lt;div class=&quot;cards&quot;&gt;&lt;article&gt;HTML&lt;/article&gt;&lt;article&gt;CSS&lt;/article&gt;&lt;article&gt;JavaScript&lt;/article&gt;&lt;/div&gt;</code></pre><h3>Expected result</h3><p>Cards fill available space and stack when necessary.</p><h2>Practice exercise</h2><p>Change the minimum card width to 160px and the gap to 20px.</p><details><summary>Show solution and explanation</summary><pre><code>grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));\ngap:20px;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "<style>.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.cards article{padding:20px;background:#e4edff}</style>\n<div class=\"cards\"><article>HTML</article><article>CSS</article><article>JavaScript</article></div>",
+        "example_lang": "html",
+        "try_it_html": "<div class=\"cards\"><article>HTML</article><article>CSS</article><article>JavaScript</article></div>",
+        "try_it_css": ".cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.cards article{padding:20px;background:#e4edff}"
+      }
+    ]
+  },
+  {
+    "title": "Responsive Web Design",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/css/css_rwd_intro.asp",
+    "lessons": []
+  },
+  {
+    "title": "Bootstrap 3",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/bootstrap/",
+    "lessons": []
+  },
+  {
+    "title": "Bootstrap 4",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/bootstrap4/",
+    "lessons": []
+  },
+  {
+    "title": "Bootstrap 5",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/bootstrap5/",
+    "lessons": []
+  },
+  {
+    "title": "W3.CSS",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/w3css/",
+    "lessons": []
+  },
+  {
+    "title": "Sass",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/sass/",
+    "lessons": []
+  },
+  {
+    "title": "SVG",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/graphics/svg_intro.asp",
+    "lessons": []
+  },
+  {
+    "title": "Canvas",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/graphics/canvas_intro.asp",
+    "lessons": []
+  },
+  {
+    "title": "Graphics",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/graphics/",
+    "lessons": []
+  },
+  {
+    "title": "Colors",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/colors/",
+    "lessons": []
+  },
+  {
+    "title": "Icons",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/icons/",
+    "lessons": []
+  },
+  {
+    "title": "How To",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/howto/",
+    "lessons": []
+  },
+  {
+    "title": "Intro to HTML & CSS",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/htmlcss/default.asp",
+    "lessons": []
+  },
+  {
+    "title": "Accessibility",
+    "group": "Web foundations",
+    "reference": "https://www.w3schools.com/accessibility/",
+    "lessons": []
+  },
+  {
+    "title": "JavaScript",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/js/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Variables, types and comparisons",
+        "content": "<h2>Understand the concept</h2><p>JavaScript values have types; variables are names bound to values. const prevents reassignment of a binding, while let allows reassignment. Objects referenced by const may still be mutated.</p><h2>How it works</h2><p>Use strict equality (===) when you want to compare without coercion. Number converts numeric strings, and Number.isNaN checks whether conversion failed. Validate user input before calculating.</p><h2>Worked example</h2><pre><code>const raw = &quot;72&quot;;\nconst marks = Number(raw);\nconsole.log(marks &gt;= 40 &amp;&amp; !Number.isNaN(marks));\nconsole.log(raw === marks);</code></pre><h3>Expected result</h3><p>true, then false because a string and number have different types.</p><h2>Practice exercise</h2><p>Convert &quot;85&quot; to a number and print whether it is above 80.</p><details><summary>Show solution and explanation</summary><pre><code>const score = Number(&quot;85&quot;);\nconsole.log(score &gt; 80);</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "const raw = \"72\";\nconst marks = Number(raw);\nconsole.log(marks >= 40 && !Number.isNaN(marks));\nconsole.log(raw === marks);",
+        "example_lang": "javascript",
+        "try_it_html": "<pre id=\"out\"></pre>",
+        "try_it_js": "const raw=\"72\",marks=Number(raw);document.getElementById(\"out\").textContent=[marks>=40&&!Number.isNaN(marks),raw===marks].join(\"\\n\")"
+      },
+      {
+        "module": "Data and functions",
+        "title": "Arrays, objects and higher-order functions",
+        "content": "<h2>Understand the concept</h2><p>Arrays store ordered collections; objects store named properties. map transforms each item, filter keeps matching items and reduce combines items. These methods let you express data transformations without manual indexing.</p><h2>How it works</h2><p>Represent a student as an object with name and score. Filter passing students, then map to their names. Neither filter nor map changes the original array structure.</p><h2>Worked example</h2><pre><code>const students=[{name:&quot;Asha&quot;,score:82},{name:&quot;Ravi&quot;,score:35}];\nconst passed=students.filter(s=&gt;s.score&gt;=40).map(s=&gt;s.name);\nconsole.log(passed);</code></pre><h3>Expected result</h3><p>[&quot;Asha&quot;]</p><h2>Practice exercise</h2><p>Calculate the total score using reduce.</p><details><summary>Show solution and explanation</summary><pre><code>const total=students.reduce((sum,s)=&gt;sum+s.score,0);\nconsole.log(total); // 117</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "const students=[{name:\"Asha\",score:82},{name:\"Ravi\",score:35}];\nconst passed=students.filter(s=>s.score>=40).map(s=>s.name);\nconsole.log(passed);",
+        "example_lang": "javascript",
+        "try_it_html": "<pre id=\"out\"></pre>",
+        "try_it_js": "const students=[{name:\"Asha\",score:82},{name:\"Ravi\",score:35}];document.getElementById(\"out\").textContent=JSON.stringify(students.filter(s=>s.score>=40).map(s=>s.name));"
+      },
+      {
+        "module": "Browser programming",
+        "title": "DOM events and safe output",
+        "content": "<h2>Understand the concept</h2><p>The DOM exposes document elements as objects. Event listeners respond to clicks, input and other actions. Use textContent for untrusted plain text to avoid treating it as HTML.</p><h2>How it works</h2><p>Select elements by id, attach a click listener and read the input value. trim removes surrounding whitespace. Update the result element rather than rebuilding the entire page.</p><h2>Worked example</h2><pre><code>&lt;input id=&quot;name&quot;&gt;&lt;button id=&quot;go&quot;&gt;Greet&lt;/button&gt;&lt;p id=&quot;out&quot;&gt;&lt;/p&gt;\n&lt;script&gt;document.getElementById(&quot;go&quot;).addEventListener(&quot;click&quot;,()=&gt;{const name=document.getElementById(&quot;name&quot;).value.trim();document.getElementById(&quot;out&quot;).textContent=name?`Hello, ${name}`:&quot;Enter a name&quot;;});&lt;/script&gt;</code></pre><h3>Expected result</h3><p>Typing Maya and clicking Greet displays Hello, Maya.</p><h2>Practice exercise</h2><p>Change the example to show the number of characters entered.</p><details><summary>Show solution and explanation</summary><pre><code>document.getElementById(&quot;out&quot;).textContent = name.length; // inside listener after name is defined</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "<input id=\"name\"><button id=\"go\">Greet</button><p id=\"out\"></p>\n<script>document.getElementById(\"go\").addEventListener(\"click\",()=>{const name=document.getElementById(\"name\").value.trim();document.getElementById(\"out\").textContent=name?`Hello, ${name}`:\"Enter a name\";});</script>",
+        "example_lang": "html",
+        "try_it_html": "<input id=\"name\"><button id=\"go\">Greet</button><p id=\"out\"></p>",
+        "try_it_js": "document.getElementById(\"go\").addEventListener(\"click\",()=>{const name=document.getElementById(\"name\").value.trim();document.getElementById(\"out\").textContent=name?`Hello, ${name}`:\"Enter a name\";});"
+      },
+      {
+        "module": "Asynchronous programming",
+        "title": "Promises and async/await",
+        "content": "<h2>Understand the concept</h2><p>A promise represents a value that may become available later or fail. async functions return promises; await pauses that function without blocking the entire JavaScript event loop.</p><h2>How it works</h2><p>Place awaited work inside try/catch when errors need handling. Promise.resolve creates an already fulfilled promise for this local demonstration. For fetch requests, also check response.ok because HTTP errors do not normally reject fetch.</p><h2>Worked example</h2><pre><code>async function load(){\n try { const result=await Promise.resolve([&quot;HTML&quot;,&quot;CSS&quot;]); console.log(result.length); }\n catch(err){ console.error(err.message); }\n}\nload();</code></pre><h3>Expected result</h3><p>2</p><h2>Practice exercise</h2><p>Replace the fulfilled promise with a rejection and observe the error.</p><details><summary>Show solution and explanation</summary><pre><code>const result=await Promise.reject(new Error(&quot;Unavailable&quot;)); // inside try</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "async function load(){\n try { const result=await Promise.resolve([\"HTML\",\"CSS\"]); console.log(result.length); }\n catch(err){ console.error(err.message); }\n}\nload();",
+        "example_lang": "javascript"
+      }
+    ]
+  },
+  {
+    "title": "React",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/react/",
+    "lessons": [
+      {
+        "module": "Components",
+        "title": "Components, props and composition",
+        "content": "<h2>Understand the concept</h2><p>React components are functions that describe UI. Props are inputs supplied by a parent; a component should treat them as read-only. JSX combines markup with JavaScript expressions.</p><h2>How it works</h2><p>Create a CourseCard component and pass the title and lesson count from a parent. Use capitalization for custom component names. In a Vite React project, export App from App.jsx.</p><h2>Worked example</h2><pre><code>function CourseCard({title,count}){return &lt;article&gt;&lt;h2&gt;{title}&lt;/h2&gt;&lt;p&gt;{count} lessons&lt;/p&gt;&lt;/article&gt;;}\nexport default function App(){return &lt;CourseCard title=&quot;SQL&quot; count={12}/&gt;;}</code></pre><h3>Expected result</h3><p>A card showing SQL and 12 lessons.</p><h2>Practice exercise</h2><p>Render a second card for Python with 20 lessons.</p><details><summary>Show solution and explanation</summary><pre><code>export default function App(){return &lt;&gt;&lt;CourseCard title=&quot;SQL&quot; count={12}/&gt;&lt;CourseCard title=&quot;Python&quot; count={20}/&gt;&lt;/&gt;;}</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "function CourseCard({title,count}){return <article><h2>{title}</h2><p>{count} lessons</p></article>;}\nexport default function App(){return <CourseCard title=\"SQL\" count={12}/>;}",
+        "example_lang": "jsx"
+      },
+      {
+        "module": "Interactive state",
+        "title": "State and controlled inputs",
+        "content": "<h2>Understand the concept</h2><p>State holds data that changes during interaction. useState returns a value and setter; calling the setter schedules an update. Controlled inputs use state as their source of truth.</p><h2>How it works</h2><p>Import useState. Bind input value to state and update from onChange. Derive the character count directly during render rather than storing a second value that could become inconsistent.</p><h2>Worked example</h2><pre><code>import {useState} from &quot;react&quot;;\nexport default function App(){\n const [name,setName]=useState(&quot;&quot;);\n return &lt;&gt;&lt;input value={name} onChange={e=&gt;setName(e.target.value)}/&gt;&lt;p&gt;{name.length} characters&lt;/p&gt;&lt;/&gt;;\n}</code></pre><h3>Expected result</h3><p>The displayed count updates on every keystroke.</p><h2>Practice exercise</h2><p>Add a button to clear the input.</p><details><summary>Show solution and explanation</summary><pre><code>&lt;button onClick={()=&gt;setName(&quot;&quot;)}&gt;Clear&lt;/button&gt;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "import {useState} from \"react\";\nexport default function App(){\n const [name,setName]=useState(\"\");\n return <><input value={name} onChange={e=>setName(e.target.value)}/><p>{name.length} characters</p></>;\n}",
+        "example_lang": "jsx"
+      },
+      {
+        "module": "Data and effects",
+        "title": "Loading and error states",
+        "content": "<h2>Understand the concept</h2><p>An effect synchronizes a component with external systems such as an API. Dependencies determine when an effect runs. Handle loading, success and error explicitly.</p><h2>How it works</h2><p>For a real API, use fetch with AbortController so an obsolete request can be canceled. This local example uses a timer to demonstrate cleanup. A cleanup prevents delayed work after the component unmounts.</p><h2>Worked example</h2><pre><code>import {useEffect,useState} from &quot;react&quot;;\nexport default function App(){\n const [data,setData]=useState(null);\n useEffect(()=&gt;{const id=setTimeout(()=&gt;setData([&quot;SQL&quot;,&quot;Python&quot;]),500);return ()=&gt;clearTimeout(id);},[]);\n return data?&lt;ul&gt;{data.map(x=&gt;&lt;li key={x}&gt;{x}&lt;/li&gt;)}&lt;/ul&gt;:&lt;p&gt;Loading…&lt;/p&gt;;\n}</code></pre><h3>Expected result</h3><p>Loading appears briefly, then a list of two courses.</p><h2>Practice exercise</h2><p>Change the delay to one second and add a third course.</p><details><summary>Show solution and explanation</summary><pre><code>const id=setTimeout(()=&gt;setData([&quot;SQL&quot;,&quot;Python&quot;,&quot;React&quot;]),1000); // inside effect</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "import {useEffect,useState} from \"react\";\nexport default function App(){\n const [data,setData]=useState(null);\n useEffect(()=>{const id=setTimeout(()=>setData([\"SQL\",\"Python\"]),500);return ()=>clearTimeout(id);},[]);\n return data?<ul>{data.map(x=><li key={x}>{x}</li>)}</ul>:<p>Loading…</p>;\n}",
+        "example_lang": "jsx"
+      }
+    ]
+  },
+  {
+    "title": "Angular",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/angular/",
+    "lessons": []
+  },
+  {
+    "title": "jQuery",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/jquery/",
+    "lessons": []
+  },
+  {
+    "title": "Playwright",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/playwright/",
+    "lessons": []
+  },
+  {
+    "title": "Vue",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/vue/",
+    "lessons": []
+  },
+  {
+    "title": "AngularJS",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/angularjs/",
+    "lessons": []
+  },
+  {
+    "title": "JSON",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/js/js_json_intro.asp",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Serialization and parsing",
+        "content": "<h2>Understand the concept</h2><p>JSON represents data as text using objects, arrays, strings, numbers, booleans and null. Object names must be double-quoted. JSON is not executable JavaScript and does not support comments or undefined.</p><h2>How it works</h2><p>JSON.stringify converts a JavaScript value to JSON text. JSON.parse reads valid JSON text and may throw on malformed input. Check the parsed structure before using it in an application.</p><h2>Worked example</h2><pre><code>const text=JSON.stringify({course:&quot;SQL&quot;,lessons:12});\nconst data=JSON.parse(text);\nconsole.log(data.course);</code></pre><h3>Expected result</h3><p>SQL</p><h2>Practice exercise</h2><p>Serialize an array of two course objects and read the second title.</p><details><summary>Show solution and explanation</summary><pre><code>const text=JSON.stringify([{title:&quot;SQL&quot;},{title:&quot;Python&quot;}]);\nconsole.log(JSON.parse(text)[1].title);</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "const text=JSON.stringify({course:\"SQL\",lessons:12});\nconst data=JSON.parse(text);\nconsole.log(data.course);",
+        "example_lang": "javascript"
+      }
+    ]
+  },
+  {
+    "title": "AJAX",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/js/js_ajax_intro.asp",
+    "lessons": []
+  },
+  {
+    "title": "AppML",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/appml/",
+    "lessons": []
+  },
+  {
+    "title": "W3.JS",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/w3js/",
+    "lessons": []
+  },
+  {
+    "title": "TypeScript",
+    "group": "JavaScript and frontend",
+    "reference": "https://www.w3schools.com/typescript/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Types, unions and narrowing",
+        "content": "<h2>Understand the concept</h2><p>TypeScript adds compile-time checking to JavaScript. A union allows several possible types, and narrowing uses runtime tests to refine the type. Type annotations do not validate external JSON at runtime.</p><h2>How it works</h2><p>Use typeof to determine whether the input is a number or string. Return a formatted value from both branches. Compile with strict checking for better feedback.</p><h2>Worked example</h2><pre><code>function format(value: number | string): string {\n if(typeof value === &quot;number&quot;) return value.toFixed(1);\n return value.trim();\n}\nconsole.log(format(82),format(&quot; SQL &quot;));</code></pre><h3>Expected result</h3><p>82.0 SQL</p><h2>Practice exercise</h2><p>Extend the union to include null and return Not available for null.</p><details><summary>Show solution and explanation</summary><pre><code>function format(value:number|string|null):string {\n if(value===null)return &quot;Not available&quot;;\n return typeof value===&quot;number&quot;?value.toFixed(1):value.trim();\n}</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "function format(value: number | string): string {\n if(typeof value === \"number\") return value.toFixed(1);\n return value.trim();\n}\nconsole.log(format(82),format(\" SQL \"));",
+        "example_lang": "typescript"
+      }
+    ]
+  },
+  {
+    "title": "Python",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/python/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Variables and input conversion",
+        "content": "<h2>Understand the concept</h2><p>Python variables refer to objects. int represents whole numbers, float represents floating-point numbers, and str represents text. input returns a string even when the user types digits.</p><h2>How it works</h2><p>Convert input before performing arithmetic. Use try/except to handle invalid conversions. Avoid eval on user input. print displays values and f-strings interpolate expressions.</p><h2>Worked example</h2><pre><code>raw=&quot;85&quot;\ntry:\n    marks=int(raw)\n    print(f&quot;Marks: {marks}; pass: {marks&gt;=40}&quot;)\nexcept ValueError:\n    print(&quot;Enter a whole number&quot;)</code></pre><h3>Expected result</h3><p>Marks: 85; pass: True</p><h2>Practice exercise</h2><p>Change raw to &quot;abc&quot;, then to &quot;39&quot;. Explain both outputs.</p><details><summary>Show solution and explanation</summary><pre><code>&quot;abc&quot; triggers ValueError; &quot;39&quot; prints Marks: 39; pass: False.</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "raw=\"85\"\ntry:\n    marks=int(raw)\n    print(f\"Marks: {marks}; pass: {marks>=40}\")\nexcept ValueError:\n    print(\"Enter a whole number\")",
+        "example_lang": "python"
+      },
+      {
+        "module": "Control flow",
+        "title": "Conditions and loops",
+        "content": "<h2>Understand the concept</h2><p>A conditional selects a branch based on a Boolean test. A for loop iterates over items, and a while loop repeats while its condition is true. Python indentation defines blocks.</p><h2>How it works</h2><p>range(1,6) produces 1 through 5, excluding the stop value. The accumulator starts at zero and is updated each iteration. An if condition can filter the numbers counted.</p><h2>Worked example</h2><pre><code>total=0\nfor n in range(1,6):\n    if n%2==0:\n        total+=n\nprint(total)</code></pre><h3>Expected result</h3><p>6 (2 + 4)</p><h2>Practice exercise</h2><p>Calculate the sum of odd integers from 1 through 9.</p><details><summary>Show solution and explanation</summary><pre><code>total=0\nfor n in range(1,10,2):\n    total+=n\nprint(total) # 25</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "total=0\nfor n in range(1,6):\n    if n%2==0:\n        total+=n\nprint(total)",
+        "example_lang": "python"
+      },
+      {
+        "module": "Data structures",
+        "title": "Lists, dictionaries and sets",
+        "content": "<h2>Understand the concept</h2><p>Lists retain ordered items and permit duplicates. Dictionaries map unique hashable keys to values. Sets represent unique hashable items and support membership and set operations.</p><h2>How it works</h2><p>Use a list for the original scores, a dictionary for named scores and a set for unique course choices. get retrieves a key with an optional fallback.</p><h2>Worked example</h2><pre><code>scores={&quot;Asha&quot;:82,&quot;Ravi&quot;:35}\nchoices=[&quot;SQL&quot;,&quot;Python&quot;,&quot;SQL&quot;]\nprint(scores.get(&quot;Maya&quot;,0))\nprint(len(set(choices)))</code></pre><h3>Expected result</h3><p>0 then 2</p><h2>Practice exercise</h2><p>Add Maya with score 91 and calculate the average of all three scores.</p><details><summary>Show solution and explanation</summary><pre><code>scores[&quot;Maya&quot;]=91\nprint(sum(scores.values())/len(scores))</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "scores={\"Asha\":82,\"Ravi\":35}\nchoices=[\"SQL\",\"Python\",\"SQL\"]\nprint(scores.get(\"Maya\",0))\nprint(len(set(choices)))",
+        "example_lang": "python"
+      },
+      {
+        "module": "Functions and errors",
+        "title": "Reusable functions and validation",
+        "content": "<h2>Understand the concept</h2><p>Functions separate reusable logic from input/output. Parameters describe inputs, return provides a result, and exceptions report invalid operations. Small pure functions are easier to test.</p><h2>How it works</h2><p>Validate the score range before classifying it. Raise ValueError if the caller passes an impossible score. Use assertions in a local test script, not as security validation.</p><h2>Worked example</h2><pre><code>def result(score):\n    if not 0&lt;=score&lt;=100:\n        raise ValueError(&quot;Score outside range&quot;)\n    return &quot;Pass&quot; if score&gt;=40 else &quot;Fail&quot;\nassert result(40)==&quot;Pass&quot;\nprint(result(39))</code></pre><h3>Expected result</h3><p>Fail; the assertion succeeds.</p><h2>Practice exercise</h2><p>Extend result so scores at least 75 are Distinction, while scores below 40 fail.</p><details><summary>Show solution and explanation</summary><pre><code>def result(score):\n    if not 0&lt;=score&lt;=100: raise ValueError(&quot;Invalid score&quot;)\n    if score&gt;=75: return &quot;Distinction&quot;\n    return &quot;Pass&quot; if score&gt;=40 else &quot;Fail&quot;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "def result(score):\n    if not 0<=score<=100:\n        raise ValueError(\"Score outside range\")\n    return \"Pass\" if score>=40 else \"Fail\"\nassert result(40)==\"Pass\"\nprint(result(39))",
+        "example_lang": "python"
+      },
+      {
+        "module": "Objects and files",
+        "title": "Classes and instance state",
+        "content": "<h2>Understand the concept</h2><p>Classes define a reusable type with attributes and methods. Each instance can maintain its own state. self refers to the current instance; __init__ initializes it.</p><h2>How it works</h2><p>Store a student name and an empty list of marks in each instance. Define a method to append a mark and another method to calculate an average, handling an empty collection.</p><h2>Worked example</h2><pre><code>class Student:\n    def __init__(self,name):\n        self.name=name\n        self.marks=[]\n    def add(self,score): self.marks.append(score)\n    def average(self):\n        return sum(self.marks)/len(self.marks) if self.marks else 0\ns=Student(&quot;Maya&quot;)\ns.add(80)\ns.add(90)\nprint(s.average())</code></pre><h3>Expected result</h3><p>85.0</p><h2>Practice exercise</h2><p>Create a second student and prove their marks are independent.</p><details><summary>Show solution and explanation</summary><pre><code>t=Student(&quot;Ravi&quot;)\nt.add(50)\nassert t.average()==50 and s.average()==85</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "class Student:\n    def __init__(self,name):\n        self.name=name\n        self.marks=[]\n    def add(self,score): self.marks.append(score)\n    def average(self):\n        return sum(self.marks)/len(self.marks) if self.marks else 0\ns=Student(\"Maya\")\ns.add(80)\ns.add(90)\nprint(s.average())",
+        "example_lang": "python"
+      }
+    ]
+  },
+  {
+    "title": "Java",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/java/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Types, methods and classes",
+        "content": "<h2>Understand the concept</h2><p>Java uses static types and compiles source code to bytecode for the JVM. Classes group behavior and state. Static methods belong to a class rather than a particular instance.</p><h2>How it works</h2><p>Save this file as Main.java. Compile with javac Main.java and run java Main. The main method is the entry point. int arithmetic uses integer types unless a floating-point operand is introduced.</p><h2>Worked example</h2><pre><code>public class Main {\n static boolean passed(int score){return score&gt;=40;}\n public static void main(String[] args){\n  System.out.println(passed(85));\n }\n}</code></pre><h3>Expected result</h3><p>true</p><h2>Practice exercise</h2><p>Add a method that returns the average of two integer scores as double.</p><details><summary>Show solution and explanation</summary><pre><code>static double average(int a,int b){return (a+(double)b)/2;}</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "public class Main {\n static boolean passed(int score){return score>=40;}\n public static void main(String[] args){\n  System.out.println(passed(85));\n }\n}",
+        "example_lang": "java"
+      }
+    ]
+  },
+  {
+    "title": "C",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/c/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Arrays and bounds",
+        "content": "<h2>Understand the concept</h2><p>C provides direct control over memory. An array stores a fixed number of elements of the same type. Accessing outside its bounds causes undefined behavior.</p><h2>How it works</h2><p>Use sizeof on the actual array to determine its element count. In a function parameter an array usually becomes a pointer, so pass the count separately. Compile with warnings enabled.</p><h2>Worked example</h2><pre><code>#include &lt;stdio.h&gt;\nint main(void){\n int scores[]={50,70,90};\n size_t n=sizeof scores/sizeof scores[0];\n int total=0;\n for(size_t i=0;i&lt;n;i++) total+=scores[i];\n printf(&quot;%d\\n&quot;,total);\n return 0;\n}</code></pre><h3>Expected result</h3><p>210</p><h2>Practice exercise</h2><p>Compute the floating-point average without integer truncation.</p><details><summary>Show solution and explanation</summary><pre><code>printf(&quot;%.2f\\n&quot;, (double)total/n);</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "#include <stdio.h>\nint main(void){\n int scores[]={50,70,90};\n size_t n=sizeof scores/sizeof scores[0];\n int total=0;\n for(size_t i=0;i<n;i++) total+=scores[i];\n printf(\"%d\\n\",total);\n return 0;\n}",
+        "example_lang": "c"
+      }
+    ]
+  },
+  {
+    "title": "C++",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/cpp/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Vectors and range-based loops",
+        "content": "<h2>Understand the concept</h2><p>C++ vectors are dynamic sequences that manage their own storage. They can grow as elements are appended. Range-based loops reduce the chance of indexing mistakes.</p><h2>How it works</h2><p>Include vector and iostream. push_back appends a value. Iterate with a range-based for loop and use size for the number of elements. Do not hold invalidated references across operations that reallocate storage.</p><h2>Worked example</h2><pre><code>#include &lt;iostream&gt;\n#include &lt;vector&gt;\nint main(){\n std::vector&lt;int&gt; scores{50,70};\n scores.push_back(90);\n int total=0;\n for(int x:scores) total+=x;\n std::cout&lt;&lt;total&lt;&lt;&quot;\\n&quot;;\n}</code></pre><h3>Expected result</h3><p>210</p><h2>Practice exercise</h2><p>Print the average as a floating-point number.</p><details><summary>Show solution and explanation</summary><pre><code>std::cout&lt;&lt;static_cast&lt;double&gt;(total)/scores.size()&lt;&lt;&quot;\\n&quot;;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "#include <iostream>\n#include <vector>\nint main(){\n std::vector<int> scores{50,70};\n scores.push_back(90);\n int total=0;\n for(int x:scores) total+=x;\n std::cout<<total<<\"\\n\";\n}",
+        "example_lang": "cpp"
+      }
+    ]
+  },
+  {
+    "title": "C#",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/cs/",
+    "lessons": []
+  },
+  {
+    "title": "PHP",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/php/",
+    "lessons": []
+  },
+  {
+    "title": "R",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/r/",
+    "lessons": []
+  },
+  {
+    "title": "Go",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/go/",
+    "lessons": []
+  },
+  {
+    "title": "Kotlin",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/kotlin/",
+    "lessons": []
+  },
+  {
+    "title": "Rust",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/rust/",
+    "lessons": []
+  },
+  {
+    "title": "Dart",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/dart/",
+    "lessons": []
+  },
+  {
+    "title": "Django",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/django/",
+    "lessons": []
+  },
+  {
+    "title": "ASP",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/asp/",
+    "lessons": []
+  },
+  {
+    "title": "Node.js",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/nodejs/",
+    "lessons": [
+      {
+        "module": "Backend foundations",
+        "title": "HTTP requests and JSON responses",
+        "content": "<h2>Understand the concept</h2><p>Node.js runs JavaScript outside the browser. An HTTP server receives a request and writes a response. An API endpoint uses a method, path, status code and body to communicate with clients.</p><h2>How it works</h2><p>Save as server.mjs, run node server.mjs, and open the local endpoint. Use application/json for JSON responses. Return 404 for unknown paths rather than treating every request as successful.</p><h2>Worked example</h2><pre><code>import http from &quot;node:http&quot;;\nhttp.createServer((req,res)=&gt;{\n res.setHeader(&quot;Content-Type&quot;,&quot;application/json&quot;);\n if(req.method===&quot;GET&quot;&amp;&amp;req.url===&quot;/courses&quot;){res.end(JSON.stringify([&quot;SQL&quot;,&quot;HTML&quot;]));}\n else{res.statusCode=404;res.end(JSON.stringify({error:&quot;Not found&quot;}));}\n}).listen(8081,&quot;127.0.0.1&quot;);</code></pre><h3>Expected result</h3><p>GET http://127.0.0.1:8081/courses returns a JSON array.</p><h2>Practice exercise</h2><p>Add GET /health returning {ok:true}.</p><details><summary>Show solution and explanation</summary><pre><code>// Before the fallback branch:\nelse if(req.method===&quot;GET&quot;&amp;&amp;req.url===&quot;/health&quot;){res.end(JSON.stringify({ok:true}));}</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "import http from \"node:http\";\nhttp.createServer((req,res)=>{\n res.setHeader(\"Content-Type\",\"application/json\");\n if(req.method===\"GET\"&&req.url===\"/courses\"){res.end(JSON.stringify([\"SQL\",\"HTML\"]));}\n else{res.statusCode=404;res.end(JSON.stringify({error:\"Not found\"}));}\n}).listen(8081,\"127.0.0.1\");",
+        "example_lang": "javascript"
+      },
+      {
+        "module": "Backend foundations",
+        "title": "Async files and error handling",
+        "content": "<h2>Understand the concept</h2><p>Node supports asynchronous I/O so the event loop can process other work while operations wait. Promise-based file APIs make it natural to use async/await.</p><h2>How it works</h2><p>Use readFile with utf8 to get text. Parse JSON inside the try block because file reading and parsing may fail. Do not expose internal file paths in public API errors.</p><h2>Worked example</h2><pre><code>import {readFile} from &quot;node:fs/promises&quot;;\ntry{const text=await readFile(new URL(&quot;./courses.json&quot;,import.meta.url),&quot;utf8&quot;);console.log(JSON.parse(text));}\ncatch(err){console.error(&quot;Unable to load courses:&quot;,err.code||err.name);}</code></pre><h3>Expected result</h3><p>If courses.json exists with [&quot;HTML&quot;], the array is printed; otherwise a controlled error appears.</p><h2>Practice exercise</h2><p>Create courses.json containing two course strings and rerun.</p><details><summary>Show solution and explanation</summary><pre><code>[&quot;Python&quot;,&quot;SQL&quot;]</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "import {readFile} from \"node:fs/promises\";\ntry{const text=await readFile(new URL(\"./courses.json\",import.meta.url),\"utf8\");console.log(JSON.parse(text));}\ncatch(err){console.error(\"Unable to load courses:\",err.code||err.name);}",
+        "example_lang": "javascript"
+      },
+      {
+        "module": "Security and persistence",
+        "title": "Passwords and parameterized data",
+        "content": "<h2>Understand the concept</h2><p>Authentication verifies a user; authorization checks permissions after identity is established. Passwords should be salted and hashed with a slow password hashing algorithm, never saved in plain text.</p><h2>How it works</h2><p>Node provides scrypt and secure random bytes. Store the salt and derived hash, not the original password. A real login uses constant-time comparison, request limits and HTTPS. Database statements should bind parameters rather than interpolate input.</p><h2>Worked example</h2><pre><code>import {randomBytes,scryptSync} from &quot;node:crypto&quot;;\nconst salt=randomBytes(16).toString(&quot;hex&quot;);\nconst hash=scryptSync(&quot;local-example-password&quot;,salt,64).toString(&quot;hex&quot;);\nconsole.log(salt.length,hash.length);</code></pre><h3>Expected result</h3><p>32 and 128; actual values differ each run.</p><h2>Practice exercise</h2><p>Explain why using a new salt for each password matters.</p><details><summary>Show solution and explanation</summary><pre><code>It prevents identical passwords from producing identical stored hashes and makes precomputed hash attacks less useful.</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "import {randomBytes,scryptSync} from \"node:crypto\";\nconst salt=randomBytes(16).toString(\"hex\");\nconst hash=scryptSync(\"local-example-password\",salt,64).toString(\"hex\");\nconsole.log(salt.length,hash.length);",
+        "example_lang": "javascript"
+      }
+    ]
+  },
+  {
+    "title": "Swift",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/swift/",
+    "lessons": []
+  },
+  {
+    "title": "Intro to Programming",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/programming/index.php",
+    "lessons": []
+  },
+  {
+    "title": "Bash",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/bash/",
+    "lessons": []
+  },
+  {
+    "title": "Git",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/git/",
+    "lessons": [
+      {
+        "module": "Version control",
+        "title": "Commits, branches and safe merges",
+        "content": "<h2>Understand the concept</h2><p>Git stores snapshots of a project. The working tree contains current files, staging selects changes, and commits record snapshots. Branches point to histories and support parallel development.</p><h2>How it works</h2><p>Run these commands inside a new empty folder. Create README.md before adding it. Commit identity must be configured. Use status to inspect pending changes before committing.</p><h2>Worked example</h2><pre><code>git init -b main\ngit add README.md\ngit commit -m &quot;Start project&quot;\ngit switch -c feature/lesson\ngit status</code></pre><h3>Expected result</h3><p>A new branch named feature/lesson is checked out.</p><h2>Practice exercise</h2><p>After editing and committing a lesson, merge the feature branch back into main.</p><details><summary>Show solution and explanation</summary><pre><code>git add .\ngit commit -m &quot;Add lesson&quot;\ngit switch main\ngit merge feature/lesson</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "git init -b main\ngit add README.md\ngit commit -m \"Start project\"\ngit switch -c feature/lesson\ngit status",
+        "example_lang": "bash"
+      }
+    ]
+  },
+  {
+    "title": "XML",
+    "group": "Programming and backend",
+    "reference": "https://www.w3schools.com/xml/",
+    "lessons": []
+  },
+  {
+    "title": "SQL",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/sql/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Create tables and query rows",
+        "content": "<h2>Understand the concept</h2><p>A relational database organizes records into tables with columns and constraints. A primary key uniquely identifies each row. SELECT reads rows; WHERE filters them.</p><h2>How it works</h2><p>Run these statements in a fresh SQLite database. INTEGER PRIMARY KEY identifies each student. NOT NULL makes name mandatory. ORDER BY controls output ordering; do not assume insertion order.</p><h2>Worked example</h2><pre><code>CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT NOT NULL, marks INTEGER);\nINSERT INTO students VALUES (1,&#x27;Asha&#x27;,82),(2,&#x27;Ravi&#x27;,35),(3,&#x27;Maya&#x27;,91);\nSELECT name,marks FROM students WHERE marks&gt;=40 ORDER BY marks DESC;</code></pre><h3>Expected result</h3><p>Maya 91, then Asha 82.</p><h2>Practice exercise</h2><p>Select only students who have marks below 40.</p><details><summary>Show solution and explanation</summary><pre><code>SELECT name,marks FROM students WHERE marks&lt;40;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT NOT NULL, marks INTEGER);\nINSERT INTO students VALUES (1,'Asha',82),(2,'Ravi',35),(3,'Maya',91);\nSELECT name,marks FROM students WHERE marks>=40 ORDER BY marks DESC;",
+        "example_lang": "sql"
+      },
+      {
+        "module": "Queries",
+        "title": "Aggregation and grouping",
+        "content": "<h2>Understand the concept</h2><p>Aggregate functions summarize multiple rows. GROUP BY creates groups, WHERE filters input rows and HAVING filters groups after aggregation. COUNT(*) counts rows, while COUNT(column) excludes NULL values.</p><h2>How it works</h2><p>Group enrollments by course and count the rows. HAVING allows selection of courses with at least two enrollments. Run this example independently.</p><h2>Worked example</h2><pre><code>CREATE TABLE enrollment(student TEXT,course TEXT);\nINSERT INTO enrollment VALUES (&#x27;Asha&#x27;,&#x27;SQL&#x27;),(&#x27;Ravi&#x27;,&#x27;SQL&#x27;),(&#x27;Maya&#x27;,&#x27;Python&#x27;);\nSELECT course,COUNT(*) AS n FROM enrollment GROUP BY course HAVING COUNT(*)&gt;=2;</code></pre><h3>Expected result</h3><p>SQL | 2</p><h2>Practice exercise</h2><p>Show all courses with their counts in descending order.</p><details><summary>Show solution and explanation</summary><pre><code>SELECT course,COUNT(*) AS n FROM enrollment GROUP BY course ORDER BY n DESC;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "CREATE TABLE enrollment(student TEXT,course TEXT);\nINSERT INTO enrollment VALUES ('Asha','SQL'),('Ravi','SQL'),('Maya','Python');\nSELECT course,COUNT(*) AS n FROM enrollment GROUP BY course HAVING COUNT(*)>=2;",
+        "example_lang": "sql"
+      },
+      {
+        "module": "Relationships",
+        "title": "Joins and missing records",
+        "content": "<h2>Understand the concept</h2><p>A join combines rows using related columns. INNER JOIN returns matching rows. LEFT JOIN retains all rows from the left table and fills unmatched right-hand columns with NULL.</p><h2>How it works</h2><p>Create departments and students with a department id. Join using the ids, not the display names. A left join makes it possible to find departments with no students.</p><h2>Worked example</h2><pre><code>CREATE TABLE departments(id INTEGER PRIMARY KEY,name TEXT);\nCREATE TABLE learners(id INTEGER PRIMARY KEY,department_id INTEGER);\nINSERT INTO departments VALUES (1,&#x27;Computing&#x27;),(2,&#x27;Math&#x27;);\nINSERT INTO learners VALUES(10,1);\nSELECT d.name,COUNT(l.id) AS n FROM departments d LEFT JOIN learners l ON d.id=l.department_id GROUP BY d.id,d.name;</code></pre><h3>Expected result</h3><p>Computing 1; Math 0 (row order unspecified).</p><h2>Practice exercise</h2><p>Return only departments with no learners.</p><details><summary>Show solution and explanation</summary><pre><code>SELECT d.name FROM departments d LEFT JOIN learners l ON d.id=l.department_id WHERE l.id IS NULL;</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "CREATE TABLE departments(id INTEGER PRIMARY KEY,name TEXT);\nCREATE TABLE learners(id INTEGER PRIMARY KEY,department_id INTEGER);\nINSERT INTO departments VALUES (1,'Computing'),(2,'Math');\nINSERT INTO learners VALUES(10,1);\nSELECT d.name,COUNT(l.id) AS n FROM departments d LEFT JOIN learners l ON d.id=l.department_id GROUP BY d.id,d.name;",
+        "example_lang": "sql"
+      },
+      {
+        "module": "Reliability",
+        "title": "Transactions and constraints",
+        "content": "<h2>Understand the concept</h2><p>A transaction groups database changes so that they can commit together or roll back. Constraints help enforce data rules. Parameterized queries separate SQL from data and reduce injection risk.</p><h2>How it works</h2><p>In SQLite, begin a transaction, make a change, inspect it and roll back if it is not wanted. A CHECK constraint rejects negative balances. Use parameter placeholders in application code rather than string concatenation.</p><h2>Worked example</h2><pre><code>CREATE TABLE wallet(id INTEGER PRIMARY KEY,balance INTEGER CHECK(balance&gt;=0));\nINSERT INTO wallet VALUES(1,100);\nBEGIN;\nUPDATE wallet SET balance=balance-20 WHERE id=1;\nROLLBACK;\nSELECT balance FROM wallet WHERE id=1;</code></pre><h3>Expected result</h3><p>100, because the update was rolled back.</p><h2>Practice exercise</h2><p>Repeat the transaction and commit instead.</p><details><summary>Show solution and explanation</summary><pre><code>BEGIN;\nUPDATE wallet SET balance=balance-20 WHERE id=1;\nCOMMIT;\nSELECT balance FROM wallet WHERE id=1; -- 80</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "CREATE TABLE wallet(id INTEGER PRIMARY KEY,balance INTEGER CHECK(balance>=0));\nINSERT INTO wallet VALUES(1,100);\nBEGIN;\nUPDATE wallet SET balance=balance-20 WHERE id=1;\nROLLBACK;\nSELECT balance FROM wallet WHERE id=1;",
+        "example_lang": "sql"
+      }
+    ]
+  },
+  {
+    "title": "MySQL",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/mysql/",
+    "lessons": []
+  },
+  {
+    "title": "PostgreSQL",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/postgresql/",
+    "lessons": []
+  },
+  {
+    "title": "SQLite",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/sqlite/default.asp",
+    "lessons": []
+  },
+  {
+    "title": "MongoDB",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/mongodb/",
+    "lessons": []
+  },
+  {
+    "title": "AWS Cloud",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/aws/",
+    "lessons": []
+  },
+  {
+    "title": "Cyber Security",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/cybersecurity/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Authentication and least privilege",
+        "content": "<h2>Understand the concept</h2><p>Authentication establishes identity; authorization determines permitted actions. Least privilege grants only what a person or service needs. Defense in depth combines multiple controls rather than relying on one.</p><h2>How it works</h2><p>On a learning platform, a student can read lessons and update their own progress. Faculty can publish lessons. Only administrators may change account roles. Enforce checks on the server, not solely by hiding a button.</p><h2>Worked example</h2><pre><code>function canPublish(user){return user?.active===true &amp;&amp; [&quot;faculty&quot;,&quot;admin&quot;].includes(user.role);}\nconsole.log(canPublish({active:true,role:&quot;student&quot;}));</code></pre><h3>Expected result</h3><p>false</p><h2>Practice exercise</h2><p>Test an inactive administrator and an active faculty member.</p><details><summary>Show solution and explanation</summary><pre><code>canPublish({active:false,role:&quot;admin&quot;}); // false\ncanPublish({active:true,role:&quot;faculty&quot;}); // true</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "function canPublish(user){return user?.active===true && [\"faculty\",\"admin\"].includes(user.role);}\nconsole.log(canPublish({active:true,role:\"student\"}));",
+        "example_lang": "javascript"
+      }
+    ]
+  },
+  {
+    "title": "Raspberry Pi",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/nodejs/nodejs_raspberrypi.asp",
+    "lessons": []
+  },
+  {
+    "title": "Tools",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/tools/index.php",
+    "lessons": []
+  },
+  {
+    "title": "UTF-8 / Emojis",
+    "group": "Databases and cloud",
+    "reference": "https://www.w3schools.com/charsets/",
+    "lessons": []
+  },
+  {
+    "title": "AI",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/ai/",
+    "lessons": []
+  },
+  {
+    "title": "Generative AI",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/gen_ai/",
+    "lessons": []
+  },
+  {
+    "title": "ChatGPT-3.5",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/gen_ai/chatgpt-3-5/index.php",
+    "lessons": []
+  },
+  {
+    "title": "ChatGPT-4",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/gen_ai/chatgpt-4/index.php",
+    "lessons": []
+  },
+  {
+    "title": "Google Bard",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/gen_ai/bard/index.php",
+    "lessons": []
+  },
+  {
+    "title": "Machine Learning",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/python/python_ml_getting_started.asp",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Train/test separation",
+        "content": "<h2>Understand the concept</h2><p>Machine learning models identify patterns in observations. Training adjusts a model to data; testing estimates performance on unseen examples. Using test data to tune a model can create misleading scores.</p><h2>How it works</h2><p>For this small demonstration, keep a fixed test set apart from the training set. Fit a simple average predictor on training values only. Compare predictions against test observations using mean absolute error.</p><h2>Worked example</h2><pre><code>train=[50,60,70]\ntest=[55,80]\npred=sum(train)/len(train)\nmae=sum(abs(y-pred) for y in test)/len(test)\nprint(pred,mae)</code></pre><h3>Expected result</h3><p>60.0 12.5</p><h2>Practice exercise</h2><p>Change test to [60,70] without changing the training set. Compute MAE.</p><details><summary>Show solution and explanation</summary><pre><code>(abs(60-60)+abs(70-60))/2 = 5.0</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "train=[50,60,70]\ntest=[55,80]\npred=sum(train)/len(train)\nmae=sum(abs(y-pred) for y in test)/len(test)\nprint(pred,mae)",
+        "example_lang": "python"
+      }
+    ]
+  },
+  {
+    "title": "DSA",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/dsa/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Linear search and binary search",
+        "content": "<h2>Understand the concept</h2><p>An algorithm is a finite procedure to solve a problem. Linear search scans items and works on unsorted data; binary search repeatedly halves a sorted search range. Their worst-case costs are O(n) and O(log n).</p><h2>How it works</h2><p>Maintain inclusive low and high indices. Compare the middle value and eliminate the half that cannot contain the target. Return -1 if the interval becomes empty.</p><h2>Worked example</h2><pre><code>def search(a,target):\n    lo,hi=0,len(a)-1\n    while lo&lt;=hi:\n        mid=(lo+hi)//2\n        if a[mid]==target: return mid\n        if a[mid]&lt;target: lo=mid+1\n        else: hi=mid-1\n    return -1\nprint(search([2,5,8,12,19],12))</code></pre><h3>Expected result</h3><p>3 (zero-based index).</p><h2>Practice exercise</h2><p>Find the result when searching for 9 and explain why sorting is required.</p><details><summary>Show solution and explanation</summary><pre><code>-1. Without sorted order, discarding either half could discard the target.</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "def search(a,target):\n    lo,hi=0,len(a)-1\n    while lo<=hi:\n        mid=(lo+hi)//2\n        if a[mid]==target: return mid\n        if a[mid]<target: lo=mid+1\n        else: hi=mid-1\n    return -1\nprint(search([2,5,8,12,19],12))",
+        "example_lang": "python"
+      }
+    ]
+  },
+  {
+    "title": "Data Science",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/datascience/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Cleaning and summarizing data",
+        "content": "<h2>Understand the concept</h2><p>Data analysis begins with a clear question and trustworthy observations. Missing values, duplicates and inconsistent units can distort summaries. Record the cleaning decisions before calculating metrics.</p><h2>How it works</h2><p>Represent missing scores as None, not zero. Filter them out if the aim is to average recorded scores, and report how many were missing. Do not silently change the denominator.</p><h2>Worked example</h2><pre><code>scores=[80,None,60,90]\nvalid=[x for x in scores if x is not None]\nprint(sum(valid)/len(valid),len(scores)-len(valid))</code></pre><h3>Expected result</h3><p>76.66666666666667 and 1 missing value.</p><h2>Practice exercise</h2><p>What is the average if the missing score is intentionally treated as zero? Why is this a different assumption?</p><details><summary>Show solution and explanation</summary><pre><code>(80+0+60+90)/4 = 57.5. Treating missing as zero changes the meaning of the data.</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "scores=[80,None,60,90]\nvalid=[x for x in scores if x is not None]\nprint(sum(valid)/len(valid),len(scores)-len(valid))",
+        "example_lang": "python"
+      }
+    ]
+  },
+  {
+    "title": "NumPy",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/python/numpy/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "Arrays and vectorized calculations",
+        "content": "<h2>Understand the concept</h2><p>NumPy arrays store homogeneous numeric values efficiently. Vectorized operations work on arrays without writing a Python loop for every element. Broadcasting combines compatible shapes.</p><h2>How it works</h2><p>Install numpy in your Python learning environment. Create an array and multiply every element by a scalar. mean returns the arithmetic mean. Check shapes when operations fail.</p><h2>Worked example</h2><pre><code>import numpy as np\na=np.array([40,60,80])\nprint(a+5)\nprint(a.mean())</code></pre><h3>Expected result</h3><p>[45 65 85] and 60.0</p><h2>Practice exercise</h2><p>Select only values greater than 50 using a Boolean mask.</p><details><summary>Show solution and explanation</summary><pre><code>print(a[a&gt;50]) # [60 80]</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "import numpy as np\na=np.array([40,60,80])\nprint(a+5)\nprint(a.mean())",
+        "example_lang": "python"
+      }
+    ]
+  },
+  {
+    "title": "Pandas",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/python/pandas/",
+    "lessons": [
+      {
+        "module": "Foundations",
+        "title": "DataFrames and filtering",
+        "content": "<h2>Understand the concept</h2><p>A DataFrame is a labeled two-dimensional table. Each column may use a different data type. Boolean filtering selects rows based on a condition.</p><h2>How it works</h2><p>Install pandas in your Python learning environment. Create a table from a dictionary of lists. Select rows whose marks are at least 40 and display the name column.</p><h2>Worked example</h2><pre><code>import pandas as pd\ndf=pd.DataFrame({&quot;name&quot;:[&quot;Asha&quot;,&quot;Ravi&quot;],&quot;marks&quot;:[82,35]})\nprint(df.loc[df[&quot;marks&quot;]&gt;=40,&quot;name&quot;].tolist())</code></pre><h3>Expected result</h3><p>[&quot;Asha&quot;]</p><h2>Practice exercise</h2><p>Calculate the mean of the marks column.</p><details><summary>Show solution and explanation</summary><pre><code>print(df[&quot;marks&quot;].mean()) # 58.5</code></pre></details><p class=\"note\">Before moving on, explain why the example works and test your own variation.</p>",
+        "example_code": "import pandas as pd\ndf=pd.DataFrame({\"name\":[\"Asha\",\"Ravi\"],\"marks\":[82,35]})\nprint(df.loc[df[\"marks\"]>=40,\"name\"].tolist())",
+        "example_lang": "python"
+      }
+    ]
+  },
+  {
+    "title": "SciPy",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/python/scipy/",
+    "lessons": []
+  },
+  {
+    "title": "Matplotlib",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/python/matplotlib_intro.asp",
+    "lessons": []
+  },
+  {
+    "title": "Statistics",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/statistics/",
+    "lessons": []
+  },
+  {
+    "title": "Math",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/math/",
+    "lessons": []
+  },
+  {
+    "title": "Excel",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/excel/",
+    "lessons": []
+  },
+  {
+    "title": "Power BI",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/powerbi/",
+    "lessons": []
+  },
+  {
+    "title": "Google Sheets",
+    "group": "Data, AI and analytics",
+    "reference": "https://www.w3schools.com/googlesheets/",
+    "lessons": []
+  }
+]

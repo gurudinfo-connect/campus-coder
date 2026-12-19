@@ -1,0 +1,2486 @@
+{
+  "overview": "<h2>React and Next.js</h2><p>Original CampusCoder course covering React fundamentals, ES6, JSX, forms, hooks, projects and a Next.js introduction. Prerequisites: HTML, CSS and JavaScript.</p><p>Practice using the editor and complete each code task before revealing its solution. Next.js server features need a separate local project.</p>",
+  "lessons": [
+    {
+      "title": "React Home",
+      "module": "React Tutorial",
+      "page_start": 1,
+      "page_end": 1,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>React is a library for building interfaces from reusable components. Each component describes what the screen should look like for its current inputs.</p><p>Before starting, understand HTML elements, CSS selectors, JavaScript functions, arrays and objects. Use JSX to express markup and keep component names capitalized.</p><h2>Worked example</h2><pre><code>function App(){ return &lt;h1&gt;CampusCoder learning dashboard&lt;/h1&gt;; }</code></pre><h3>Expected result</h3><p>A heading appears in the preview.</p><h2>Practice exercise</h2><p>Display your department below the heading.</p><details><summary>Solution / self-check</summary><pre><code>Return &lt;section&gt;&lt;h1&gt;CampusCoder&lt;/h1&gt;&lt;p&gt;Computer Science&lt;/p&gt;&lt;/section&gt;.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){ return <h1>CampusCoder learning dashboard</h1>; }"
+        },
+        "tasks": [
+          {
+            "prompt": "Display your department below the heading.",
+            "starter": {
+              "jsx": "function App(){ return <h1>CampusCoder learning dashboard</h1>; }"
+            },
+            "solution": "Return <section><h1>CampusCoder</h1><p>Computer Science</p></section>.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "function App(){ return <___>CampusCoder</h1>; }",
+            "answer": "h1"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Intro",
+      "module": "React Tutorial",
+      "page_start": 2,
+      "page_end": 2,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>React uses declarative rendering: describe the output and React updates the DOM as data changes. Components can be composed to form larger screens.</p><p>Rendering should be pure; do not change external data while rendering. An event handler is the right place for a user-triggered update.</p><h2>Worked example</h2><pre><code>function Badge({name}){return &lt;strong&gt;{name}&lt;/strong&gt;;}\nfunction App(){return &lt;p&gt;Subject: &lt;Badge name=&quot;React&quot; /&gt;&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>Subject: React, with the subject in bold.</p><h2>Practice exercise</h2><p>Render two badges for HTML and CSS.</p><details><summary>Solution / self-check</summary><pre><code>&lt;&gt;&lt;Badge name=&quot;HTML&quot; /&gt;&lt;Badge name=&quot;CSS&quot; /&gt;&lt;/&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function Badge({name}){return <strong>{name}</strong>;}\nfunction App(){return <p>Subject: <Badge name=\"React\" /></p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Render two badges for HTML and CSS.",
+            "starter": {
+              "jsx": "function Badge({name}){return <strong>{name}</strong>;}\nfunction App(){return <p>Subject: <Badge name=\"React\" /></p>;}"
+            },
+            "solution": "<><Badge name=\"HTML\" /><Badge name=\"CSS\" /></>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<Badge ___=\"React\" />",
+            "answer": "name"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Get Started",
+      "module": "React Tutorial",
+      "page_start": 3,
+      "page_end": 3,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A normal React project needs Node.js and a package manager. Vite supplies the development server and compiles JSX.</p><p>The editor here provides React automatically; a standalone project instead imports React APIs from packages. Keep package versions compatible and do not install dependencies from untrusted sources.</p><h2>Worked example</h2><pre><code>function App(){return &lt;p&gt;My first React project is ready.&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>The readiness message appears.</p><h2>Practice exercise</h2><p>Create a local Vite React project and change its welcome heading.</p><details><summary>Solution / self-check</summary><pre><code>Use the react template, then edit src/App.jsx.</code></pre></details><h2>Local project practice</h2><pre><code>npm create vite@latest cc-react -- --template react\ncd cc-react\nnpm install\nnpm run dev -- --port 5176</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <p>My first React project is ready.</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Create a local Vite React project and change its welcome heading.",
+            "starter": {
+              "jsx": "function App(){return <p>My first React project is ready.</p>;}"
+            },
+            "solution": "Use the react template, then edit src/App.jsx.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "npm create vite@latest cc-react -- --template ___",
+            "answer": "react"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React First App",
+      "module": "React Tutorial",
+      "page_start": 4,
+      "page_end": 4,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Split the interface into small components with a single responsibility. A root component can assemble a header, content and footer.</p><p>Pass data via props instead of reading global variables from each component. A component returns JSX, not an HTML string.</p><h2>Worked example</h2><pre><code>function Header(){return &lt;header&gt;&lt;h1&gt;CC Courses&lt;/h1&gt;&lt;/header&gt;;}\nfunction App(){return &lt;&gt;&lt;Header/&gt;&lt;main&gt;Choose a lesson&lt;/main&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>A heading followed by the main content.</p><h2>Practice exercise</h2><p>Add a Footer component that displays a copyright notice.</p><details><summary>Solution / self-check</summary><pre><code>function Footer(){return &lt;footer&gt;CampusCoder&lt;/footer&gt;;} Render &lt;Footer/&gt; inside App.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function Header(){return <header><h1>CC Courses</h1></header>;}\nfunction App(){return <><Header/><main>Choose a lesson</main></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a Footer component that displays a copyright notice.",
+            "starter": {
+              "jsx": "function Header(){return <header><h1>CC Courses</h1></header>;}\nfunction App(){return <><Header/><main>Choose a lesson</main></>;}"
+            },
+            "solution": "function Footer(){return <footer>CampusCoder</footer>;} Render <Footer/> inside App.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<Header___",
+            "answer": "/>"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Render HTML",
+      "module": "React Tutorial",
+      "page_start": 5,
+      "page_end": 5,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A browser DOM node serves as the root of a React application. createRoot from react-dom/client creates a root; render receives a React element.</p><p>Use a single root for a typical application and let React manage its children. The CampusCoder preview performs this step automatically.</p><h2>Worked example</h2><pre><code>function App(){return &lt;main&gt;&lt;h2&gt;Available courses&lt;/h2&gt;&lt;p&gt;HTML, CSS, React&lt;/p&gt;&lt;/main&gt;;}</code></pre><h3>Expected result</h3><p>A heading and course list text.</p><h2>Practice exercise</h2><p>Change the main element into a section with an accessible heading.</p><details><summary>Solution / self-check</summary><pre><code>&lt;section&gt;&lt;h2&gt;Available courses&lt;/h2&gt;&lt;p&gt;HTML, CSS, React&lt;/p&gt;&lt;/section&gt;</code></pre></details><h2>Local project practice</h2><pre><code>import { createRoot } from &quot;react-dom/client&quot;;\nimport App from &quot;./App.jsx&quot;;\ncreateRoot(document.getElementById(&quot;root&quot;)).render(&lt;App /&gt;);</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <main><h2>Available courses</h2><p>HTML, CSS, React</p></main>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change the main element into a section with an accessible heading.",
+            "starter": {
+              "jsx": "function App(){return <main><h2>Available courses</h2><p>HTML, CSS, React</p></main>;}"
+            },
+            "solution": "<section><h2>Available courses</h2><p>HTML, CSS, React</p></section>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "root.___(<App />);",
+            "answer": "render"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Upgrade",
+      "module": "React Tutorial",
+      "page_start": 6,
+      "page_end": 6,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Upgrade React and ReactDOM together and check dependent libraries. React 19 favors passing ref as a prop for function components; older code may use forwardRef.</p><p>Test rendering, forms and effects after upgrading. Never blindly change dependency versions in a working college demonstration.</p><h2>Worked example</h2><pre><code>function App(){return &lt;p&gt;React version: {React.version}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>The version of the bundled React runtime.</p><h2>Practice exercise</h2><p>Inspect package.json and compare its version range with the installed version.</p><details><summary>Solution / self-check</summary><pre><code>npm ls react react-dom</code></pre></details><h2>Local project practice</h2><pre><code>npm ls react react-dom\nnpm run build</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <p>React version: {React.version}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Inspect package.json and compare its version range with the installed version.",
+            "starter": {
+              "jsx": "function App(){return <p>React version: {React.version}</p>;}"
+            },
+            "solution": "npm ls react react-dom",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "npm ls react ___",
+            "answer": "react-dom"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React ES6",
+      "module": "React Tutorial",
+      "page_start": 7,
+      "page_end": 7,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Modern JavaScript features make React code concise. Use const, let, arrow functions, destructuring, spread, array transformations and modules.</p><p>These are JavaScript features, not special React syntax. Prefer immutable updates when working with state.</p><h2>Worked example</h2><pre><code>function App(){const course={title:&quot;React&quot;,hours:12};const {title,hours}=course;return &lt;p&gt;{title}: {hours} hours&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>React: 12 hours.</p><h2>Practice exercise</h2><p>Add a level property and display it.</p><details><summary>Solution / self-check</summary><pre><code>const {title,hours,level}=course;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const course={title:\"React\",hours:12};const {title,hours}=course;return <p>{title}: {hours} hours</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a level property and display it.",
+            "starter": {
+              "jsx": "function App(){const course={title:\"React\",hours:12};const {title,hours}=course;return <p>{title}: {hours} hours</p>;}"
+            },
+            "solution": "const {title,hours,level}=course;",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const {title, hours} = ___;",
+            "answer": "course"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Classes",
+      "module": "React ES6",
+      "page_start": 8,
+      "page_end": 8,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A class defines a constructor and methods shared through its prototype. extends creates a derived class and super invokes base behavior.</p><p>React class components use this.props and render, but function components with hooks are generally preferred for new code.</p><h2>Worked example</h2><pre><code>class Course{constructor(title){this.title=title;} label(){return this.title.toUpperCase();}}\nfunction App(){return &lt;p&gt;{new Course(&quot;React&quot;).label()}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>REACT.</p><h2>Practice exercise</h2><p>Add a duration field and a method that returns it.</p><details><summary>Solution / self-check</summary><pre><code>constructor(title,duration){this.title=title;this.duration=duration;}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "class Course{constructor(title){this.title=title;} label(){return this.title.toUpperCase();}}\nfunction App(){return <p>{new Course(\"React\").label()}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a duration field and a method that returns it.",
+            "starter": {
+              "jsx": "class Course{constructor(title){this.title=title;} label(){return this.title.toUpperCase();}}\nfunction App(){return <p>{new Course(\"React\").label()}</p>;}"
+            },
+            "solution": "constructor(title,duration){this.title=title;this.duration=duration;}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "class Course { ___(title){this.title=title;} }",
+            "answer": "constructor"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Arrow Functions",
+      "module": "React ES6",
+      "page_start": 9,
+      "page_end": 9,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Arrow functions provide a compact function syntax and lexical this. An expression body returns its value implicitly; braces require a return statement.</p><p>In JSX event handlers, pass a function instead of calling it during render.</p><h2>Worked example</h2><pre><code>const double=n=&gt;n*2;\nfunction App(){return &lt;p&gt;{double(6)}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>12.</p><h2>Practice exercise</h2><p>Write an arrow function that squares a number.</p><details><summary>Solution / self-check</summary><pre><code>const square=n=&gt;n*n;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "const double=n=>n*2;\nfunction App(){return <p>{double(6)}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Write an arrow function that squares a number.",
+            "starter": {
+              "jsx": "const double=n=>n*2;\nfunction App(){return <p>{double(6)}</p>;}"
+            },
+            "solution": "const square=n=>n*n;",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const square = n ___ n*n;",
+            "answer": "=>"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Variables",
+      "module": "React ES6",
+      "page_start": 10,
+      "page_end": 10,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>const prevents rebinding, let permits reassignment, and var has function scope. Both const and let have block scope.</p><p>A const array or object can still be mutated; create a new array or object when updating React state.</p><h2>Worked example</h2><pre><code>function App(){const title=&quot;React&quot;;let hours=8;hours+=2;return &lt;p&gt;{title}: {hours}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>React: 10.</p><h2>Practice exercise</h2><p>Use const for a course title and let for a counter.</p><details><summary>Solution / self-check</summary><pre><code>const title=&quot;React&quot;; let count=0;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const title=\"React\";let hours=8;hours+=2;return <p>{title}: {hours}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Use const for a course title and let for a counter.",
+            "starter": {
+              "jsx": "function App(){const title=\"React\";let hours=8;hours+=2;return <p>{title}: {hours}</p>;}"
+            },
+            "solution": "const title=\"React\"; let count=0;",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "___ title = \"React\";",
+            "answer": "const"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Array map()",
+      "module": "React ES6",
+      "page_start": 11,
+      "page_end": 11,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>map calls a function for each array item and returns a new array. React renders arrays of elements; use stable keys for siblings.</p><p>map is not a replacement for filter, which selects items. Avoid using a changing array index as a key when items can be reordered.</p><h2>Worked example</h2><pre><code>function App(){const courses=[{id:1,name:&quot;HTML&quot;},{id:2,name:&quot;React&quot;}];return &lt;ul&gt;{courses.map(c=&gt;&lt;li key={c.id}&gt;{c.name}&lt;/li&gt;)}&lt;/ul&gt;;}</code></pre><h3>Expected result</h3><p>Two list items.</p><h2>Practice exercise</h2><p>Add a third course with a distinct ID.</p><details><summary>Solution / self-check</summary><pre><code>{id:3,name:&quot;SQL&quot;}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const courses=[{id:1,name:\"HTML\"},{id:2,name:\"React\"}];return <ul>{courses.map(c=><li key={c.id}>{c.name}</li>)}</ul>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a third course with a distinct ID.",
+            "starter": {
+              "jsx": "function App(){const courses=[{id:1,name:\"HTML\"},{id:2,name:\"React\"}];return <ul>{courses.map(c=><li key={c.id}>{c.name}</li>)}</ul>;}"
+            },
+            "solution": "{id:3,name:\"SQL\"}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "courses.___(c => <li key={c.id}>{c.name}</li>)",
+            "answer": "map"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Destructuring",
+      "module": "React ES6",
+      "page_start": 12,
+      "page_end": 12,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Destructuring extracts object fields or array positions into bindings. Default values apply to undefined, not null.</p><p>Props are commonly destructured in function parameters; use names matching the original keys or rename them explicitly.</p><h2>Worked example</h2><pre><code>function Card({title=&quot;Untitled&quot;,hours}){return &lt;p&gt;{title} · {hours} hours&lt;/p&gt;;}\nfunction App(){return &lt;Card title=&quot;React&quot; hours={8}/&gt;;}</code></pre><h3>Expected result</h3><p>React · 8 hours.</p><h2>Practice exercise</h2><p>Rename title to courseTitle while destructuring.</p><details><summary>Solution / self-check</summary><pre><code>function Card({title:courseTitle,hours}){return &lt;p&gt;{courseTitle} · {hours}&lt;/p&gt;;}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function Card({title=\"Untitled\",hours}){return <p>{title} · {hours} hours</p>;}\nfunction App(){return <Card title=\"React\" hours={8}/>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Rename title to courseTitle while destructuring.",
+            "starter": {
+              "jsx": "function Card({title=\"Untitled\",hours}){return <p>{title} · {hours} hours</p>;}\nfunction App(){return <Card title=\"React\" hours={8}/>;}"
+            },
+            "solution": "function Card({title:courseTitle,hours}){return <p>{courseTitle} · {hours}</p>;}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const {title: ___} = course;",
+            "answer": "courseTitle"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Spread Operator",
+      "module": "React ES6",
+      "page_start": 13,
+      "page_end": 13,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Spread expands iterable elements or own enumerable object properties. It creates shallow copies, not recursively independent objects.</p><p>When updating React state, copy every nested level that changes; later properties override earlier ones.</p><h2>Worked example</h2><pre><code>function App(){const old={name:&quot;React&quot;,done:2};const next={...old,done:3};return &lt;p&gt;{old.done} → {next.done}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>2 → 3.</p><h2>Practice exercise</h2><p>Create a new array with SQL appended without mutating the old one.</p><details><summary>Solution / self-check</summary><pre><code>const next=[...courses,&quot;SQL&quot;];</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const old={name:\"React\",done:2};const next={...old,done:3};return <p>{old.done} → {next.done}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Create a new array with SQL appended without mutating the old one.",
+            "starter": {
+              "jsx": "function App(){const old={name:\"React\",done:2};const next={...old,done:3};return <p>{old.done} → {next.done}</p>;}"
+            },
+            "solution": "const next=[...courses,\"SQL\"];",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const next = [___courses, \"SQL\"];",
+            "answer": "..."
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Modules",
+      "module": "React ES6",
+      "page_start": 14,
+      "page_end": 14,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Named exports and default exports allow code to be split across files. Import specifiers must match exported names and file paths.</p><p>Vite resolves package imports and bundles modules. This preview uses a single source file; use a local project for multi-file imports.</p><h2>Worked example</h2><pre><code>function Course(){return &lt;p&gt;Reusable course component&lt;/p&gt;;}\nfunction App(){return &lt;Course/&gt;;}</code></pre><h3>Expected result</h3><p>Reusable course component.</p><h2>Practice exercise</h2><p>Create Course.jsx and import its default export into App.jsx.</p><details><summary>Solution / self-check</summary><pre><code>export default function Course(){return &lt;p&gt;React&lt;/p&gt;;}</code></pre></details><h2>Local project practice</h2><pre><code>// Course.jsx\nexport default function Course(){return &lt;p&gt;React&lt;/p&gt;;}\n// App.jsx\nimport Course from &quot;./Course.jsx&quot;;\nexport default function App(){return &lt;Course/&gt;;}</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function Course(){return <p>Reusable course component</p>;}\nfunction App(){return <Course/>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Create Course.jsx and import its default export into App.jsx.",
+            "starter": {
+              "jsx": "function Course(){return <p>Reusable course component</p>;}\nfunction App(){return <Course/>;}"
+            },
+            "solution": "export default function Course(){return <p>React</p>;}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "___ Course from \"./Course.jsx\";",
+            "answer": "import"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Ternary Operator",
+      "module": "React ES6",
+      "page_start": 15,
+      "page_end": 15,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A ternary expression selects one of two values. It is useful for brief conditional JSX.</p><p>Use if statements before return for complex branches. Avoid deeply nested ternaries because they are difficult to read.</p><h2>Worked example</h2><pre><code>function App(){const done=3;return &lt;p&gt;{done&gt;=3?&quot;Complete&quot;:&quot;Continue&quot;}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>Complete.</p><h2>Practice exercise</h2><p>Change done to 1 and predict the result.</p><details><summary>Solution / self-check</summary><pre><code>Set done=1; expected Continue.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const done=3;return <p>{done>=3?\"Complete\":\"Continue\"}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change done to 1 and predict the result.",
+            "starter": {
+              "jsx": "function App(){const done=3;return <p>{done>=3?\"Complete\":\"Continue\"}</p>;}"
+            },
+            "solution": "Set done=1; expected Continue.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "done >= 3 ___ \"Complete\" : \"Continue\"",
+            "answer": "?"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "ES6 Template Strings",
+      "module": "React ES6",
+      "page_start": 16,
+      "page_end": 16,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Template literals use backticks and interpolate expressions with ${}. They support multiline strings.</p><p>JSX uses braces for JavaScript expressions; template literals can be used inside those braces for labels or class names.</p><h2>Worked example</h2><pre><code>function App(){const name=&quot;Anu&quot;;return &lt;p&gt;{`Welcome, ${name}!`}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>Welcome, Anu!</p><h2>Practice exercise</h2><p>Include the course name in the greeting.</p><details><summary>Solution / self-check</summary><pre><code>`Welcome, ${name}! Learn React.`</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const name=\"Anu\";return <p>{`Welcome, ${name}!`}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Include the course name in the greeting.",
+            "starter": {
+              "jsx": "function App(){const name=\"Anu\";return <p>{`Welcome, ${name}!`}</p>;}"
+            },
+            "solution": "`Welcome, ${name}! Learn React.`",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "`Welcome, ___{name}!`",
+            "answer": "$"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React JSX Intro",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 17,
+      "page_end": 17,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>JSX is syntax compiled into React element creation calls. Return a single enclosing element or a Fragment.</p><p>Close all tags, including void elements, and use camelCase for most DOM properties such as className and htmlFor.</p><h2>Worked example</h2><pre><code>function App(){return &lt;&gt;&lt;h2&gt;Student profile&lt;/h2&gt;&lt;p&gt;Ready to learn&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Two sibling elements, without an extra wrapper.</p><h2>Practice exercise</h2><p>Add a line break and a second paragraph.</p><details><summary>Solution / self-check</summary><pre><code>return &lt;&gt;&lt;h2&gt;Student profile&lt;/h2&gt;&lt;br/&gt;&lt;p&gt;Ready&lt;/p&gt;&lt;p&gt;Semester 2&lt;/p&gt;&lt;/&gt;;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <><h2>Student profile</h2><p>Ready to learn</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a line break and a second paragraph.",
+            "starter": {
+              "jsx": "function App(){return <><h2>Student profile</h2><p>Ready to learn</p></>;}"
+            },
+            "solution": "return <><h2>Student profile</h2><br/><p>Ready</p><p>Semester 2</p></>;",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "return <___><h2>Profile</h2></React.Fragment>;",
+            "answer": "React.Fragment"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React JSX Expressions",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 18,
+      "page_end": 18,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Use braces to insert a JavaScript expression into JSX. Statements such as if and for cannot appear directly in an expression slot.</p><p>Strings and numbers render as text; booleans, null and undefined do not render visible content. Render arrays of keyed elements instead of raw objects.</p><h2>Worked example</h2><pre><code>function App(){const completed=4,total=10;return &lt;p&gt;Progress: {Math.round(completed/total*100)}%&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>Progress: 40%.</p><h2>Practice exercise</h2><p>Display the remaining number of lessons.</p><details><summary>Solution / self-check</summary><pre><code>&lt;p&gt;Remaining: {total-completed}&lt;/p&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const completed=4,total=10;return <p>Progress: {Math.round(completed/total*100)}%</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Display the remaining number of lessons.",
+            "starter": {
+              "jsx": "function App(){const completed=4,total=10;return <p>Progress: {Math.round(completed/total*100)}%</p>;}"
+            },
+            "solution": "<p>Remaining: {total-completed}</p>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<p>Remaining: ___total-completed}</p>",
+            "answer": "{"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React JSX Attributes",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 19,
+      "page_end": 19,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Use className for CSS classes and htmlFor for label association. Literal attribute values use quotes; dynamic values use braces.</p><p>Inline style accepts an object with camelCase property names. Keep styles reusable instead of duplicating them.</p><h2>Worked example</h2><pre><code>function App(){const color=&quot;#2359d1&quot;;return &lt;label htmlFor=&quot;course&quot; style={{color}}&gt;Course &lt;input id=&quot;course&quot; defaultValue=&quot;React&quot;/&gt;&lt;/label&gt;;}</code></pre><h3>Expected result</h3><p>A blue label and an editable field.</p><h2>Practice exercise</h2><p>Add a placeholder to an empty input.</p><details><summary>Solution / self-check</summary><pre><code>&lt;input id=&quot;course&quot; placeholder=&quot;Enter course&quot;/&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const color=\"#2359d1\";return <label htmlFor=\"course\" style={{color}}>Course <input id=\"course\" defaultValue=\"React\"/></label>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a placeholder to an empty input.",
+            "starter": {
+              "jsx": "function App(){const color=\"#2359d1\";return <label htmlFor=\"course\" style={{color}}>Course <input id=\"course\" defaultValue=\"React\"/></label>;}"
+            },
+            "solution": "<input id=\"course\" placeholder=\"Enter course\"/>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<label ___=\"course\">Course</label>",
+            "answer": "htmlFor"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React JSX If Statements",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 20,
+      "page_end": 20,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>JavaScript conditions determine which elements are returned. Use early returns, ternaries or logical &amp;&amp;.</p><p>Be careful with numeric values on the left of &amp;&amp;: zero can appear as text. Convert the condition explicitly to a boolean when needed.</p><h2>Worked example</h2><pre><code>function App(){const count=0;return &lt;&gt;{count&gt;0?&lt;p&gt;{count} courses&lt;/p&gt;:&lt;p&gt;No courses yet&lt;/p&gt;}&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>No courses yet.</p><h2>Practice exercise</h2><p>Change count to 3 and show the number.</p><details><summary>Solution / self-check</summary><pre><code>Set count=3; display 3 courses.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const count=0;return <>{count>0?<p>{count} courses</p>:<p>No courses yet</p>}</>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change count to 3 and show the number.",
+            "starter": {
+              "jsx": "function App(){const count=0;return <>{count>0?<p>{count} courses</p>:<p>No courses yet</p>}</>;}"
+            },
+            "solution": "Set count=3; display 3 courses.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "count > 0 ___ <p>Courses</p>",
+            "answer": "&&"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Components",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 21,
+      "page_end": 21,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A component is a function returning elements. Capitalize its name so JSX recognizes it as a component.</p><p>Define components at module scope to preserve their identity. Keep rendering pure and compose focused building blocks.</p><h2>Worked example</h2><pre><code>function CourseCard({title}){return &lt;article&gt;&lt;h3&gt;{title}&lt;/h3&gt;&lt;p&gt;Start learning&lt;/p&gt;&lt;/article&gt;;}\nfunction App(){return &lt;&gt;&lt;CourseCard title=&quot;HTML&quot;/&gt;&lt;CourseCard title=&quot;React&quot;/&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Two course cards.</p><h2>Practice exercise</h2><p>Add a description prop.</p><details><summary>Solution / self-check</summary><pre><code>function CourseCard({title,description}){return &lt;article&gt;&lt;h3&gt;{title}&lt;/h3&gt;&lt;p&gt;{description}&lt;/p&gt;&lt;/article&gt;;}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function CourseCard({title}){return <article><h3>{title}</h3><p>Start learning</p></article>;}\nfunction App(){return <><CourseCard title=\"HTML\"/><CourseCard title=\"React\"/></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a description prop.",
+            "starter": {
+              "jsx": "function CourseCard({title}){return <article><h3>{title}</h3><p>Start learning</p></article>;}\nfunction App(){return <><CourseCard title=\"HTML\"/><CourseCard title=\"React\"/></>;}"
+            },
+            "solution": "function CourseCard({title,description}){return <article><h3>{title}</h3><p>{description}</p></article>;}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "function ___({title}) {return <h3>{title}</h3>;}",
+            "answer": "CourseCard"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Class",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 22,
+      "page_end": 22,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A class component extends React.Component and implements render. State is stored in this.state and updated through this.setState.</p><p>Class lifecycle methods are useful when maintaining older applications. Hooks cannot be called in a class component.</p><h2>Worked example</h2><pre><code>class Counter extends React.Component{state={n:0};render(){return &lt;button onClick={()=&gt;this.setState(s=&gt;({n:s.n+1}))}&gt;Count: {this.state.n}&lt;/button&gt;;}}\nfunction App(){return &lt;Counter/&gt;;}</code></pre><h3>Expected result</h3><p>Clicking increments the count.</p><h2>Practice exercise</h2><p>Change the increment to 2.</p><details><summary>Solution / self-check</summary><pre><code>this.setState(s=&gt;({n:s.n+2}))</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "class Counter extends React.Component{state={n:0};render(){return <button onClick={()=>this.setState(s=>({n:s.n+1}))}>Count: {this.state.n}</button>;}}\nfunction App(){return <Counter/>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change the increment to 2.",
+            "starter": {
+              "jsx": "class Counter extends React.Component{state={n:0};render(){return <button onClick={()=>this.setState(s=>({n:s.n+1}))}>Count: {this.state.n}</button>;}}\nfunction App(){return <Counter/>;}"
+            },
+            "solution": "this.setState(s=>({n:s.n+2}))",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "this.___(s => ({n:s.n+1}));",
+            "answer": "setState"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Props",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 23,
+      "page_end": 23,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Props pass information from a parent to a child. Treat them as read-only; the parent owns the data.</p><p>A child can request changes by calling a callback passed as a prop. Use sensible defaults for optional values.</p><h2>Worked example</h2><pre><code>function Course({title,level=&quot;Beginner&quot;}){return &lt;p&gt;{title} — {level}&lt;/p&gt;;}\nfunction App(){return &lt;Course title=&quot;React&quot; level=&quot;Intermediate&quot;/&gt;;}</code></pre><h3>Expected result</h3><p>React — Intermediate.</p><h2>Practice exercise</h2><p>Render another course with the default level.</p><details><summary>Solution / self-check</summary><pre><code>&lt;Course title=&quot;HTML&quot;/&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function Course({title,level=\"Beginner\"}){return <p>{title} — {level}</p>;}\nfunction App(){return <Course title=\"React\" level=\"Intermediate\"/>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Render another course with the default level.",
+            "starter": {
+              "jsx": "function Course({title,level=\"Beginner\"}){return <p>{title} — {level}</p>;}\nfunction App(){return <Course title=\"React\" level=\"Intermediate\"/>;}"
+            },
+            "solution": "<Course title=\"HTML\"/>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<Course ___=\"React\" />",
+            "answer": "title"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Props Destructuring",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 24,
+      "page_end": 24,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Destructure props at the parameter list to extract values directly. Rest syntax captures unused properties.</p><p>Avoid spreading arbitrary props onto DOM nodes unless you intend to forward them. Choose explicit inputs for clear component contracts.</p><h2>Worked example</h2><pre><code>function Status({name,done=false}){return &lt;p&gt;{name}: {done?&quot;Done&quot;:&quot;Pending&quot;}&lt;/p&gt;;}\nfunction App(){return &lt;Status name=&quot;CSS&quot; done/&gt;;}</code></pre><h3>Expected result</h3><p>CSS: Done.</p><h2>Practice exercise</h2><p>Set done to false.</p><details><summary>Solution / self-check</summary><pre><code>&lt;Status name=&quot;CSS&quot; done={false}/&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function Status({name,done=false}){return <p>{name}: {done?\"Done\":\"Pending\"}</p>;}\nfunction App(){return <Status name=\"CSS\" done/>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Set done to false.",
+            "starter": {
+              "jsx": "function Status({name,done=false}){return <p>{name}: {done?\"Done\":\"Pending\"}</p>;}\nfunction App(){return <Status name=\"CSS\" done/>;}"
+            },
+            "solution": "<Status name=\"CSS\" done={false}/>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "function Status({name,done=___})",
+            "answer": "false"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Props Children",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 25,
+      "page_end": 25,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Nested JSX is passed to a component through its children prop. This allows reusable layouts that do not dictate their content.</p><p>children may contain text, elements, arrays or no value; do not assume it is always an array.</p><h2>Worked example</h2><pre><code>function Panel({children}){return &lt;section style={{border:&quot;1px solid #2359d1&quot;,padding:12}}&gt;{children}&lt;/section&gt;;}\nfunction App(){return &lt;Panel&gt;&lt;h2&gt;Notes&lt;/h2&gt;&lt;p&gt;Read first.&lt;/p&gt;&lt;/Panel&gt;;}</code></pre><h3>Expected result</h3><p>A bordered panel containing heading and text.</p><h2>Practice exercise</h2><p>Place a button inside Panel.</p><details><summary>Solution / self-check</summary><pre><code>&lt;Panel&gt;&lt;button&gt;Continue&lt;/button&gt;&lt;/Panel&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function Panel({children}){return <section style={{border:\"1px solid #2359d1\",padding:12}}>{children}</section>;}\nfunction App(){return <Panel><h2>Notes</h2><p>Read first.</p></Panel>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Place a button inside Panel.",
+            "starter": {
+              "jsx": "function Panel({children}){return <section style={{border:\"1px solid #2359d1\",padding:12}}>{children}</section>;}\nfunction App(){return <Panel><h2>Notes</h2><p>Read first.</p></Panel>;}"
+            },
+            "solution": "<Panel><button>Continue</button></Panel>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "function Panel({___}) {return <section>{children}</section>;}",
+            "answer": "children"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Events",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 26,
+      "page_end": 26,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>React uses camelCase event props such as onClick. Pass a callback, not the result of invoking it.</p><p>Event handlers receive an event object. preventDefault prevents an applicable default browser action; stopPropagation affects propagation separately.</p><h2>Worked example</h2><pre><code>function App(){const [msg,setMsg]=useState(&quot;Ready&quot;);return &lt;&gt;&lt;button onClick={()=&gt;setMsg(&quot;Started&quot;)}&gt;Start&lt;/button&gt;&lt;p&gt;{msg}&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Click Start to change Ready to Started.</p><h2>Practice exercise</h2><p>Add a Reset button.</p><details><summary>Solution / self-check</summary><pre><code>&lt;button onClick={()=&gt;setMsg(&quot;Ready&quot;)}&gt;Reset&lt;/button&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [msg,setMsg]=useState(\"Ready\");return <><button onClick={()=>setMsg(\"Started\")}>Start</button><p>{msg}</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a Reset button.",
+            "starter": {
+              "jsx": "function App(){const [msg,setMsg]=useState(\"Ready\");return <><button onClick={()=>setMsg(\"Started\")}>Start</button><p>{msg}</p></>;}"
+            },
+            "solution": "<button onClick={()=>setMsg(\"Ready\")}>Reset</button>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<button ___={()=>setMsg(\"Started\")}>Start</button>",
+            "answer": "onClick"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Conditionals",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 27,
+      "page_end": 27,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Use a boolean flag to choose a view. Conditional rendering can unmount a component and discard its local state.</p><p>If state needs to survive hiding a view, lift it to a stable parent or hide the view without removing it when appropriate.</p><h2>Worked example</h2><pre><code>function App(){const [open,setOpen]=useState(false);return &lt;&gt;&lt;button onClick={()=&gt;setOpen(v=&gt;!v)}&gt;Toggle notes&lt;/button&gt;{open&amp;&amp;&lt;p&gt;Practice every day.&lt;/p&gt;}&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>The button shows and hides notes.</p><h2>Practice exercise</h2><p>Show a different label when notes are visible.</p><details><summary>Solution / self-check</summary><pre><code>{open?&quot;Hide notes&quot;:&quot;Show notes&quot;}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [open,setOpen]=useState(false);return <><button onClick={()=>setOpen(v=>!v)}>Toggle notes</button>{open&&<p>Practice every day.</p>}</>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Show a different label when notes are visible.",
+            "starter": {
+              "jsx": "function App(){const [open,setOpen]=useState(false);return <><button onClick={()=>setOpen(v=>!v)}>Toggle notes</button>{open&&<p>Practice every day.</p>}</>;}"
+            },
+            "solution": "{open?\"Hide notes\":\"Show notes\"}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "{open ___ <p>Notes</p>}",
+            "answer": "&&"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Lists",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 28,
+      "page_end": 28,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Render a collection using map and attach a stable key to every sibling element. Keys help React match elements across insertions or reordering.</p><p>Keys are not received as normal props. Use an explicit id prop if the child needs the identifier.</p><h2>Worked example</h2><pre><code>function App(){const courses=[{id:101,title:&quot;React&quot;},{id:102,title:&quot;SQL&quot;}];return &lt;ul&gt;{courses.map(c=&gt;&lt;li key={c.id}&gt;{c.title}&lt;/li&gt;)}&lt;/ul&gt;;}</code></pre><h3>Expected result</h3><p>React and SQL appear as list items.</p><h2>Practice exercise</h2><p>Filter the list to SQL before mapping.</p><details><summary>Solution / self-check</summary><pre><code>courses.filter(c=&gt;c.title===&quot;SQL&quot;).map(c=&gt;&lt;li key={c.id}&gt;{c.title}&lt;/li&gt;)</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const courses=[{id:101,title:\"React\"},{id:102,title:\"SQL\"}];return <ul>{courses.map(c=><li key={c.id}>{c.title}</li>)}</ul>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Filter the list to SQL before mapping.",
+            "starter": {
+              "jsx": "function App(){const courses=[{id:101,title:\"React\"},{id:102,title:\"SQL\"}];return <ul>{courses.map(c=><li key={c.id}>{c.title}</li>)}</ul>;}"
+            },
+            "solution": "courses.filter(c=>c.title===\"SQL\").map(c=><li key={c.id}>{c.title}</li>)",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<li ___={c.id}>{c.title}</li>",
+            "answer": "key"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Forms",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 29,
+      "page_end": 29,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Controlled inputs receive a value from state and report changes through onChange. An uncontrolled input uses defaultValue and lets the DOM maintain its current value.</p><p>Keep controlled inputs consistently controlled throughout their lifetime. Associate each control with a label.</p><h2>Worked example</h2><pre><code>function App(){const [name,setName]=useState(&quot;&quot;);return &lt;&gt;&lt;label&gt;Name &lt;input value={name} onChange={e=&gt;setName(e.target.value)}/&gt;&lt;/label&gt;&lt;p&gt;Hello {name||&quot;student&quot;}&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Typing updates the greeting.</p><h2>Practice exercise</h2><p>Add a maximum length of 30.</p><details><summary>Solution / self-check</summary><pre><code>&lt;input maxLength={30} value={name} onChange={e=&gt;setName(e.target.value)}/&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [name,setName]=useState(\"\");return <><label>Name <input value={name} onChange={e=>setName(e.target.value)}/></label><p>Hello {name||\"student\"}</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a maximum length of 30.",
+            "starter": {
+              "jsx": "function App(){const [name,setName]=useState(\"\");return <><label>Name <input value={name} onChange={e=>setName(e.target.value)}/></label><p>Hello {name||\"student\"}</p></>;}"
+            },
+            "solution": "<input maxLength={30} value={name} onChange={e=>setName(e.target.value)}/>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<input value={name} ___={e=>setName(e.target.value)}/>",
+            "answer": "onChange"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Forms Submit",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 30,
+      "page_end": 30,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Handle form submission on the form element so keyboard submission works. Prevent the browser navigation for a client-side demonstration.</p><p>In real applications validate input on the server and handle pending, success and error states. Do not store credentials in client-side code.</p><h2>Worked example</h2><pre><code>function App(){const [saved,setSaved]=useState(&quot;&quot;);return &lt;&gt;&lt;form onSubmit={e=&gt;{e.preventDefault();setSaved(new FormData(e.currentTarget).get(&quot;course&quot;));}}&gt;&lt;label&gt;Course &lt;input name=&quot;course&quot; required/&gt;&lt;/label&gt;&lt;button&gt;Save&lt;/button&gt;&lt;/form&gt;&lt;p role=&quot;status&quot;&gt;{saved}&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Submitting a course displays it below.</p><h2>Practice exercise</h2><p>Trim the submitted course title.</p><details><summary>Solution / self-check</summary><pre><code>setSaved(String(new FormData(e.currentTarget).get(&quot;course&quot;)).trim());</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [saved,setSaved]=useState(\"\");return <><form onSubmit={e=>{e.preventDefault();setSaved(new FormData(e.currentTarget).get(\"course\"));}}><label>Course <input name=\"course\" required/></label><button>Save</button></form><p role=\"status\">{saved}</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Trim the submitted course title.",
+            "starter": {
+              "jsx": "function App(){const [saved,setSaved]=useState(\"\");return <><form onSubmit={e=>{e.preventDefault();setSaved(new FormData(e.currentTarget).get(\"course\"));}}><label>Course <input name=\"course\" required/></label><button>Save</button></form><p role=\"status\">{saved}</p></>;}"
+            },
+            "solution": "setSaved(String(new FormData(e.currentTarget).get(\"course\")).trim());",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "e.___();",
+            "answer": "preventDefault"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Textarea",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 31,
+      "page_end": 31,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>React textarea uses value or defaultValue, rather than children, to set text. Use onChange for controlled editing.</p><p>A multiline input is appropriate for feedback and notes. Length limits improve usability but server-side validation remains necessary.</p><h2>Worked example</h2><pre><code>function App(){const [text,setText]=useState(&quot;&quot;);return &lt;&gt;&lt;label&gt;Notes &lt;textarea value={text} onChange={e=&gt;setText(e.target.value)}/&gt;&lt;/label&gt;&lt;p&gt;{text.length} characters&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Character count updates as you type.</p><h2>Practice exercise</h2><p>Limit the notes to 100 characters.</p><details><summary>Solution / self-check</summary><pre><code>&lt;textarea maxLength={100} value={text} onChange={e=&gt;setText(e.target.value)}/&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [text,setText]=useState(\"\");return <><label>Notes <textarea value={text} onChange={e=>setText(e.target.value)}/></label><p>{text.length} characters</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Limit the notes to 100 characters.",
+            "starter": {
+              "jsx": "function App(){const [text,setText]=useState(\"\");return <><label>Notes <textarea value={text} onChange={e=>setText(e.target.value)}/></label><p>{text.length} characters</p></>;}"
+            },
+            "solution": "<textarea maxLength={100} value={text} onChange={e=>setText(e.target.value)}/>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<textarea ___={text} onChange={e=>setText(e.target.value)}/>",
+            "answer": "value"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Select",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 32,
+      "page_end": 32,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A controlled select receives value and onChange. Each option has a value; the selected value belongs on select, not individual options.</p><p>For multiple selection, use an array of selected values and read selectedOptions.</p><h2>Worked example</h2><pre><code>function App(){const [course,setCourse]=useState(&quot;HTML&quot;);return &lt;&gt;&lt;label&gt;Course &lt;select value={course} onChange={e=&gt;setCourse(e.target.value)}&gt;&lt;option&gt;HTML&lt;/option&gt;&lt;option&gt;React&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;p&gt;Selected: {course}&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Selecting React changes the displayed value.</p><h2>Practice exercise</h2><p>Add a SQL option.</p><details><summary>Solution / self-check</summary><pre><code>&lt;option value=&quot;SQL&quot;&gt;SQL&lt;/option&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [course,setCourse]=useState(\"HTML\");return <><label>Course <select value={course} onChange={e=>setCourse(e.target.value)}><option>HTML</option><option>React</option></select></label><p>Selected: {course}</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a SQL option.",
+            "starter": {
+              "jsx": "function App(){const [course,setCourse]=useState(\"HTML\");return <><label>Course <select value={course} onChange={e=>setCourse(e.target.value)}><option>HTML</option><option>React</option></select></label><p>Selected: {course}</p></>;}"
+            },
+            "solution": "<option value=\"SQL\">SQL</option>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<option ___=\"SQL\">SQL</option>",
+            "answer": "value"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Multiple Inputs",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 33,
+      "page_end": 33,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Use an object to manage related form fields and a shared change handler keyed by input name.</p><p>Copy the existing object before updating one field so other values are preserved. A checkbox uses checked rather than value for its boolean state.</p><h2>Worked example</h2><pre><code>function App(){const [form,setForm]=useState({name:&quot;&quot;,course:&quot;&quot;});const change=e=&gt;{const {name,value}=e.target;setForm(f=&gt;({...f,[name]:value}));};return &lt;&gt;&lt;input aria-label=&quot;Name&quot; name=&quot;name&quot; value={form.name} onChange={change}/&gt;&lt;input aria-label=&quot;Course&quot; name=&quot;course&quot; value={form.course} onChange={change}/&gt;&lt;p&gt;{form.name} — {form.course}&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Both inputs update independently.</p><h2>Practice exercise</h2><p>Add a semester field.</p><details><summary>Solution / self-check</summary><pre><code>Add semester:&quot;&quot; to state and an input named semester.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [form,setForm]=useState({name:\"\",course:\"\"});const change=e=>{const {name,value}=e.target;setForm(f=>({...f,[name]:value}));};return <><input aria-label=\"Name\" name=\"name\" value={form.name} onChange={change}/><input aria-label=\"Course\" name=\"course\" value={form.course} onChange={change}/><p>{form.name} — {form.course}</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a semester field.",
+            "starter": {
+              "jsx": "function App(){const [form,setForm]=useState({name:\"\",course:\"\"});const change=e=>{const {name,value}=e.target;setForm(f=>({...f,[name]:value}));};return <><input aria-label=\"Name\" name=\"name\" value={form.name} onChange={change}/><input aria-label=\"Course\" name=\"course\" value={form.course} onChange={change}/><p>{form.name} — {form.course}</p></>;}"
+            },
+            "solution": "Add semester:\"\" to state and an input named semester.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "setForm(f=>({...f, [___]:value}));",
+            "answer": "name"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Checkbox",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 34,
+      "page_end": 34,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Use checked to control a checkbox and read event.target.checked. The value attribute is not the checked boolean.</p><p>Group related checkboxes with fieldset and legend where appropriate; each individual control needs an accessible label.</p><h2>Worked example</h2><pre><code>function App(){const [done,setDone]=useState(false);return &lt;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; checked={done} onChange={e=&gt;setDone(e.target.checked)}/&gt; Completed&lt;/label&gt;&lt;p&gt;{done?&quot;Done&quot;:&quot;Pending&quot;}&lt;/p&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Checking changes Pending to Done.</p><h2>Practice exercise</h2><p>Add a second independent checkbox for notes reviewed.</p><details><summary>Solution / self-check</summary><pre><code>const [reviewed,setReviewed]=useState(false);</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [done,setDone]=useState(false);return <><label><input type=\"checkbox\" checked={done} onChange={e=>setDone(e.target.checked)}/> Completed</label><p>{done?\"Done\":\"Pending\"}</p></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a second independent checkbox for notes reviewed.",
+            "starter": {
+              "jsx": "function App(){const [done,setDone]=useState(false);return <><label><input type=\"checkbox\" checked={done} onChange={e=>setDone(e.target.checked)}/> Completed</label><p>{done?\"Done\":\"Pending\"}</p></>;}"
+            },
+            "solution": "const [reviewed,setReviewed]=useState(false);",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "setDone(e.target.___);",
+            "answer": "checked"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Radio",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 35,
+      "page_end": 35,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Radio controls with a shared name represent one choice. Use a single state value and compare it to each option to set checked.</p><p>Give each option a label and group with a fieldset and legend for context.</p><h2>Worked example</h2><pre><code>function App(){const [level,setLevel]=useState(&quot;Beginner&quot;);return &lt;fieldset&gt;&lt;legend&gt;Level&lt;/legend&gt;{[&quot;Beginner&quot;,&quot;Advanced&quot;].map(v=&gt;&lt;label key={v}&gt;&lt;input type=&quot;radio&quot; name=&quot;level&quot; checked={level===v} onChange={()=&gt;setLevel(v)}/&gt;{v}&lt;/label&gt;)}&lt;p&gt;{level}&lt;/p&gt;&lt;/fieldset&gt;;}</code></pre><h3>Expected result</h3><p>Exactly one option is selected.</p><h2>Practice exercise</h2><p>Add Intermediate between the options.</p><details><summary>Solution / self-check</summary><pre><code>[&quot;Beginner&quot;,&quot;Intermediate&quot;,&quot;Advanced&quot;]</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [level,setLevel]=useState(\"Beginner\");return <fieldset><legend>Level</legend>{[\"Beginner\",\"Advanced\"].map(v=><label key={v}><input type=\"radio\" name=\"level\" checked={level===v} onChange={()=>setLevel(v)}/>{v}</label>)}<p>{level}</p></fieldset>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add Intermediate between the options.",
+            "starter": {
+              "jsx": "function App(){const [level,setLevel]=useState(\"Beginner\");return <fieldset><legend>Level</legend>{[\"Beginner\",\"Advanced\"].map(v=><label key={v}><input type=\"radio\" name=\"level\" checked={level===v} onChange={()=>setLevel(v)}/>{v}</label>)}<p>{level}</p></fieldset>;}"
+            },
+            "solution": "[\"Beginner\",\"Intermediate\",\"Advanced\"]",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "checked={level ___ v}",
+            "answer": "==="
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Portals",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 36,
+      "page_end": 36,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A portal renders children into a different DOM container while preserving their position in the React tree. Context and React event propagation follow the React tree.</p><p>Portals are useful for dialogs and overlays. Manage focus, keyboard dismissal and accessibility in production modals.</p><h2>Worked example</h2><pre><code>function App(){const [open,setOpen]=useState(false);return &lt;&gt;&lt;button onClick={()=&gt;setOpen(true)}&gt;Open notice&lt;/button&gt;{open&amp;&amp;ReactDOM.createPortal(&lt;div role=&quot;dialog&quot; aria-label=&quot;Notice&quot; style={{border:&quot;2px solid blue&quot;,padding:12}}&gt;&lt;p&gt;Lesson reminder&lt;/p&gt;&lt;button onClick={()=&gt;setOpen(false)}&gt;Close&lt;/button&gt;&lt;/div&gt;,document.body)}&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>A notice is rendered outside the root container.</p><h2>Practice exercise</h2><p>Change the notice text and add a heading.</p><details><summary>Solution / self-check</summary><pre><code>&lt;h2&gt;Study reminder&lt;/h2&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [open,setOpen]=useState(false);return <><button onClick={()=>setOpen(true)}>Open notice</button>{open&&ReactDOM.createPortal(<div role=\"dialog\" aria-label=\"Notice\" style={{border:\"2px solid blue\",padding:12}}><p>Lesson reminder</p><button onClick={()=>setOpen(false)}>Close</button></div>,document.body)}</>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change the notice text and add a heading.",
+            "starter": {
+              "jsx": "function App(){const [open,setOpen]=useState(false);return <><button onClick={()=>setOpen(true)}>Open notice</button>{open&&ReactDOM.createPortal(<div role=\"dialog\" aria-label=\"Notice\" style={{border:\"2px solid blue\",padding:12}}><p>Lesson reminder</p><button onClick={()=>setOpen(false)}>Close</button></div>,document.body)}</>;}"
+            },
+            "solution": "<h2>Study reminder</h2>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "ReactDOM.___(<p>Notice</p>,document.body)",
+            "answer": "createPortal"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Suspense",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 37,
+      "page_end": 37,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Suspense displays fallback content while a child suspends, for example while a lazy component loads. lazy returns a component whose module is loaded on demand.</p><p>Suspense does not automatically detect ordinary fetch calls in an effect. Place boundaries around meaningful regions and handle errors separately.</p><h2>Worked example</h2><pre><code>const LazyCard=React.lazy(()=&gt;new Promise(resolve=&gt;setTimeout(()=&gt;resolve({default:()=&gt; &lt;p&gt;Course loaded&lt;/p&gt;}),700)));\nfunction App(){return &lt;React.Suspense fallback={&lt;p&gt;Loading course…&lt;/p&gt;}&gt;&lt;LazyCard/&gt;&lt;/React.Suspense&gt;;}</code></pre><h3>Expected result</h3><p>Loading appears briefly, then Course loaded.</p><h2>Practice exercise</h2><p>Change the fallback message.</p><details><summary>Solution / self-check</summary><pre><code>fallback={&lt;p&gt;Preparing lesson…&lt;/p&gt;}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "const LazyCard=React.lazy(()=>new Promise(resolve=>setTimeout(()=>resolve({default:()=> <p>Course loaded</p>}),700)));\nfunction App(){return <React.Suspense fallback={<p>Loading course…</p>}><LazyCard/></React.Suspense>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change the fallback message.",
+            "starter": {
+              "jsx": "const LazyCard=React.lazy(()=>new Promise(resolve=>setTimeout(()=>resolve({default:()=> <p>Course loaded</p>}),700)));\nfunction App(){return <React.Suspense fallback={<p>Loading course…</p>}><LazyCard/></React.Suspense>;}"
+            },
+            "solution": "fallback={<p>Preparing lesson…</p>}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<React.Suspense ___={<p>Loading</p>}>",
+            "answer": "fallback"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React CSS Styling",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 38,
+      "page_end": 38,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>React supports normal stylesheet classes and inline style objects. Use className instead of class and camelCase property names in inline objects.</p><p>Use stylesheets for shared rules, responsive layouts and pseudo-classes; inline styles are useful for computed values.</p><h2>Worked example</h2><pre><code>function App(){return &lt;div style={{backgroundColor:&quot;#fff1bc&quot;,padding:16,borderRadius:8}}&gt;&lt;h2 style={{color:&quot;#2359d1&quot;}}&gt;React course&lt;/h2&gt;&lt;/div&gt;;}</code></pre><h3>Expected result</h3><p>A yellow panel with blue heading.</p><h2>Practice exercise</h2><p>Change the padding to 24 and add a border.</p><details><summary>Solution / self-check</summary><pre><code>style={{backgroundColor:&quot;#fff1bc&quot;,padding:24,border:&quot;1px solid #2359d1&quot;}}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <div style={{backgroundColor:\"#fff1bc\",padding:16,borderRadius:8}}><h2 style={{color:\"#2359d1\"}}>React course</h2></div>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change the padding to 24 and add a border.",
+            "starter": {
+              "jsx": "function App(){return <div style={{backgroundColor:\"#fff1bc\",padding:16,borderRadius:8}}><h2 style={{color:\"#2359d1\"}}>React course</h2></div>;}"
+            },
+            "solution": "style={{backgroundColor:\"#fff1bc\",padding:24,border:\"1px solid #2359d1\"}}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "style={{___:\"#fff1bc\"}}",
+            "answer": "backgroundColor"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React CSS Modules",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 39,
+      "page_end": 39,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>CSS Modules generate scoped class names at build time. Import a .module.css file and use properties of the imported object as className.</p><p>They reduce accidental style collisions; global selectors still need deliberate handling. The preview shows the visual equivalent with inline CSS; compile the real module locally.</p><h2>Worked example</h2><pre><code>function App(){return &lt;article style={{border:&quot;1px solid #2359d1&quot;,padding:12}}&gt;&lt;h2&gt;Scoped card example&lt;/h2&gt;&lt;/article&gt;;}</code></pre><h3>Expected result</h3><p>A bordered card.</p><h2>Practice exercise</h2><p>Implement the same card using Card.module.css in Vite.</p><details><summary>Solution / self-check</summary><pre><code>import styles from &quot;./Card.module.css&quot;; then use className={styles.card}.</code></pre></details><h2>Local project practice</h2><pre><code>// Card.module.css\n.card { border: 1px solid #2359d1; padding: 12px; }\n// App.jsx\nimport styles from &quot;./Card.module.css&quot;;\nexport default function App(){return &lt;article className={styles.card}&gt;Course&lt;/article&gt;;}</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <article style={{border:\"1px solid #2359d1\",padding:12}}><h2>Scoped card example</h2></article>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Implement the same card using Card.module.css in Vite.",
+            "starter": {
+              "jsx": "function App(){return <article style={{border:\"1px solid #2359d1\",padding:12}}><h2>Scoped card example</h2></article>;}"
+            },
+            "solution": "import styles from \"./Card.module.css\"; then use className={styles.card}.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "className={styles.___}",
+            "answer": "card"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React CSS-in-JS",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 40,
+      "page_end": 40,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>CSS-in-JS describes styles using JavaScript. React inline style objects are a simple built-in example; additional libraries may generate stylesheet rules.</p><p>Prefer a stable styling strategy, account for server rendering and avoid expensive generation on every render when using a library.</p><h2>Worked example</h2><pre><code>function App(){const [active,setActive]=useState(false);return &lt;button style={{backgroundColor:active?&quot;#2359d1&quot;:&quot;#fff1bc&quot;,color:active?&quot;white&quot;:&quot;#14264a&quot;}} onClick={()=&gt;setActive(v=&gt;!v)}&gt;Toggle style&lt;/button&gt;;}</code></pre><h3>Expected result</h3><p>Click to switch colors.</p><h2>Practice exercise</h2><p>Add borderRadius to the style.</p><details><summary>Solution / self-check</summary><pre><code>Add borderRadius:8 to the style object.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [active,setActive]=useState(false);return <button style={{backgroundColor:active?\"#2359d1\":\"#fff1bc\",color:active?\"white\":\"#14264a\"}} onClick={()=>setActive(v=>!v)}>Toggle style</button>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add borderRadius to the style.",
+            "starter": {
+              "jsx": "function App(){const [active,setActive]=useState(false);return <button style={{backgroundColor:active?\"#2359d1\":\"#fff1bc\",color:active?\"white\":\"#14264a\"}} onClick={()=>setActive(v=>!v)}>Toggle style</button>;}"
+            },
+            "solution": "Add borderRadius:8 to the style object.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "style={{borderRadius:___}}",
+            "answer": "8"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Router",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 41,
+      "page_end": 41,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Routing maps paths to components. React Router supplies routers, links and route matching; a BrowserRouter uses browser history and needs a server fallback.</p><p>MemoryRouter keeps navigation in memory and works inside this practice preview. Use Link rather than a full-page reload for internal navigation.</p><h2>Worked example</h2><pre><code>const {MemoryRouter,Routes,Route,Link}=ReactRouterDOM;\nfunction App(){return &lt;MemoryRouter&gt;&lt;nav&gt;&lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; | &lt;Link to=&quot;/courses&quot;&gt;Courses&lt;/Link&gt;&lt;/nav&gt;&lt;Routes&gt;&lt;Route path=&quot;/&quot; element={&lt;h2&gt;Home&lt;/h2&gt;}/&gt;&lt;Route path=&quot;/courses&quot; element={&lt;h2&gt;Course library&lt;/h2&gt;}/&gt;&lt;/Routes&gt;&lt;/MemoryRouter&gt;;}</code></pre><h3>Expected result</h3><p>Click the links to switch views.</p><h2>Practice exercise</h2><p>Add a /progress route and link.</p><details><summary>Solution / self-check</summary><pre><code>&lt;Route path=&quot;/progress&quot; element={&lt;h2&gt;Progress&lt;/h2&gt;}/&gt;</code></pre></details><h2>Local project practice</h2><pre><code>npm install react-router-dom\n// import { BrowserRouter, Routes, Route, Link } from &quot;react-router-dom&quot;;</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "const {MemoryRouter,Routes,Route,Link}=ReactRouterDOM;\nfunction App(){return <MemoryRouter><nav><Link to=\"/\">Home</Link> | <Link to=\"/courses\">Courses</Link></nav><Routes><Route path=\"/\" element={<h2>Home</h2>}/><Route path=\"/courses\" element={<h2>Course library</h2>}/></Routes></MemoryRouter>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a /progress route and link.",
+            "starter": {
+              "jsx": "const {MemoryRouter,Routes,Route,Link}=ReactRouterDOM;\nfunction App(){return <MemoryRouter><nav><Link to=\"/\">Home</Link> | <Link to=\"/courses\">Courses</Link></nav><Routes><Route path=\"/\" element={<h2>Home</h2>}/><Route path=\"/courses\" element={<h2>Course library</h2>}/></Routes></MemoryRouter>;}"
+            },
+            "solution": "<Route path=\"/progress\" element={<h2>Progress</h2>}/>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<Route path=\"/courses\" ___={<h2>Courses</h2>}/>",
+            "answer": "element"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Transitions",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 42,
+      "page_end": 42,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>useTransition marks selected updates as non-urgent so React can prioritize urgent interactions. It returns isPending and startTransition.</p><p>Do not use a transition to control the immediate value of a text input. Keep urgent input state separate from slower result rendering.</p><h2>Worked example</h2><pre><code>function App(){const [query,Q]=useState(&quot;&quot;);const [filter,F]=useState(&quot;&quot;);const [pending,startTransition]=useTransition();const names=[&quot;HTML&quot;,&quot;CSS&quot;,&quot;React&quot;,&quot;SQL&quot;];return &lt;&gt;&lt;input aria-label=&quot;Search&quot; value={query} onChange={e=&gt;{const v=e.target.value;Q(v);startTransition(()=&gt;F(v));}}/&gt;{pending&amp;&amp;&lt;p&gt;Updating…&lt;/p&gt;}&lt;ul&gt;{names.filter(n=&gt;n.toLowerCase().includes(filter.toLowerCase())).map(n=&gt;&lt;li key={n}&gt;{n}&lt;/li&gt;)}&lt;/ul&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Typing filters courses; pending may be too brief to notice for this small list.</p><h2>Practice exercise</h2><p>Add Python to the list.</p><details><summary>Solution / self-check</summary><pre><code>Add &quot;Python&quot; to names.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [query,Q]=useState(\"\");const [filter,F]=useState(\"\");const [pending,startTransition]=useTransition();const names=[\"HTML\",\"CSS\",\"React\",\"SQL\"];return <><input aria-label=\"Search\" value={query} onChange={e=>{const v=e.target.value;Q(v);startTransition(()=>F(v));}}/>{pending&&<p>Updating…</p>}<ul>{names.filter(n=>n.toLowerCase().includes(filter.toLowerCase())).map(n=><li key={n}>{n}</li>)}</ul></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add Python to the list.",
+            "starter": {
+              "jsx": "function App(){const [query,Q]=useState(\"\");const [filter,F]=useState(\"\");const [pending,startTransition]=useTransition();const names=[\"HTML\",\"CSS\",\"React\",\"SQL\"];return <><input aria-label=\"Search\" value={query} onChange={e=>{const v=e.target.value;Q(v);startTransition(()=>F(v));}}/>{pending&&<p>Updating…</p>}<ul>{names.filter(n=>n.toLowerCase().includes(filter.toLowerCase())).map(n=><li key={n}>{n}</li>)}</ul></>;}"
+            },
+            "solution": "Add \"Python\" to names.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const [pending,startTransition]=___();",
+            "answer": "useTransition"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Forward Ref",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 43,
+      "page_end": 43,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Refs allow imperative access to DOM nodes, such as focusing an input. In React 19 a function component can accept ref as a prop; forwardRef remains useful for maintaining older React code.</p><p>Avoid using refs to bypass normal state-driven rendering. Expose only the required imperative behavior.</p><h2>Worked example</h2><pre><code>const Field=React.forwardRef(function Field(props,ref){return &lt;input aria-label=&quot;Course&quot; ref={ref}/&gt;;});\nfunction App(){const ref=useRef(null);return &lt;&gt;&lt;Field ref={ref}/&gt;&lt;button onClick={()=&gt;ref.current.focus()}&gt;Focus&lt;/button&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Click Focus to focus the input.</p><h2>Practice exercise</h2><p>Change Field to accept ref directly in React 19.</p><details><summary>Solution / self-check</summary><pre><code>function Field({ref}){return &lt;input ref={ref} aria-label=&quot;Course&quot;/&gt;;}</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "const Field=React.forwardRef(function Field(props,ref){return <input aria-label=\"Course\" ref={ref}/>;});\nfunction App(){const ref=useRef(null);return <><Field ref={ref}/><button onClick={()=>ref.current.focus()}>Focus</button></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change Field to accept ref directly in React 19.",
+            "starter": {
+              "jsx": "const Field=React.forwardRef(function Field(props,ref){return <input aria-label=\"Course\" ref={ref}/>;});\nfunction App(){const ref=useRef(null);return <><Field ref={ref}/><button onClick={()=>ref.current.focus()}>Focus</button></>;}"
+            },
+            "solution": "function Field({ref}){return <input ref={ref} aria-label=\"Course\"/>;}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "ref.current.___();",
+            "answer": "focus"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React HOC",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 44,
+      "page_end": 44,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A higher-order component is a function taking a component and returning an enhanced component. It can share presentation or behavior across existing components.</p><p>Do not create the HOC inside render because the resulting component identity changes. Hooks are often simpler for shared stateful logic.</p><h2>Worked example</h2><pre><code>function withHeading(Component){return function Enhanced(props){return &lt;&gt;&lt;h2&gt;CampusCoder&lt;/h2&gt;&lt;Component {...props}/&gt;&lt;/&gt;;};}\nfunction Course({title}){return &lt;p&gt;{title}&lt;/p&gt;;}\nconst EnhancedCourse=withHeading(Course);\nfunction App(){return &lt;EnhancedCourse title=&quot;React&quot;/&gt;;}</code></pre><h3>Expected result</h3><p>The heading and React are shown.</p><h2>Practice exercise</h2><p>Add a second enhanced component for progress.</p><details><summary>Solution / self-check</summary><pre><code>const EnhancedProgress=withHeading(Progress);</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function withHeading(Component){return function Enhanced(props){return <><h2>CampusCoder</h2><Component {...props}/></>;};}\nfunction Course({title}){return <p>{title}</p>;}\nconst EnhancedCourse=withHeading(Course);\nfunction App(){return <EnhancedCourse title=\"React\"/>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a second enhanced component for progress.",
+            "starter": {
+              "jsx": "function withHeading(Component){return function Enhanced(props){return <><h2>CampusCoder</h2><Component {...props}/></>;};}\nfunction Course({title}){return <p>{title}</p>;}\nconst EnhancedCourse=withHeading(Course);\nfunction App(){return <EnhancedCourse title=\"React\"/>;}"
+            },
+            "solution": "const EnhancedProgress=withHeading(Progress);",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<Component ___props}/>",
+            "answer": "{..."
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Sass",
+      "module": "React Tutorial — JSX and Components",
+      "page_start": 45,
+      "page_end": 45,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Sass adds features such as variables, nesting and mixins to stylesheets, compiling to ordinary CSS. Vite supports Sass after installing a Sass implementation.</p><p>Keep nesting shallow and prefer plain CSS when preprocessing adds no benefit. This preview demonstrates the resulting CSS, not Sass compilation.</p><h2>Worked example</h2><pre><code>function App(){return &lt;div style={{color:&quot;#2359d1&quot;,padding:16}}&gt;&lt;h2&gt;Sass-style course card&lt;/h2&gt;&lt;p&gt;Reusable theme values&lt;/p&gt;&lt;/div&gt;;}</code></pre><h3>Expected result</h3><p>A blue heading and text.</p><h2>Practice exercise</h2><p>Create a Sass variable for the accent color and apply it to a card.</p><details><summary>Solution / self-check</summary><pre><code>$accent: #2359d1; .card {color: $accent;}</code></pre></details><h2>Local project practice</h2><pre><code>npm install -D sass\n// theme.scss\n$accent: #2359d1;\n.card { color: $accent; padding: 1rem; }\n// App.jsx: import &quot;./theme.scss&quot;;</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <div style={{color:\"#2359d1\",padding:16}}><h2>Sass-style course card</h2><p>Reusable theme values</p></div>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Create a Sass variable for the accent color and apply it to a card.",
+            "starter": {
+              "jsx": "function App(){return <div style={{color:\"#2359d1\",padding:16}}><h2>Sass-style course card</h2><p>Reusable theme values</p></div>;}"
+            },
+            "solution": "$accent: #2359d1; .card {color: $accent;}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "___accent: #2359d1;",
+            "answer": "$"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "What is Hooks?",
+      "module": "React Hooks",
+      "page_start": 46,
+      "page_end": 46,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Hooks are functions that let function components use React state and other features. Call hooks at the top level of a component or custom hook, not in ordinary functions, conditions or loops.</p><p>Hook names begin with use. React relies on consistent call order to associate state with the right hook.</p><h2>Worked example</h2><pre><code>function App(){const [count,setCount]=useState(0);return &lt;button onClick={()=&gt;setCount(c=&gt;c+1)}&gt;Lessons: {count}&lt;/button&gt;;}</code></pre><h3>Expected result</h3><p>Each click increases the count.</p><h2>Practice exercise</h2><p>Add a second state value for a course title.</p><details><summary>Solution / self-check</summary><pre><code>const [title,setTitle]=useState(&quot;React&quot;);</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [count,setCount]=useState(0);return <button onClick={()=>setCount(c=>c+1)}>Lessons: {count}</button>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a second state value for a course title.",
+            "starter": {
+              "jsx": "function App(){const [count,setCount]=useState(0);return <button onClick={()=>setCount(c=>c+1)}>Lessons: {count}</button>;}"
+            },
+            "solution": "const [title,setTitle]=useState(\"React\");",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const [count,setCount]=___(0);",
+            "answer": "useState"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React useState",
+      "module": "React Hooks",
+      "page_start": 47,
+      "page_end": 47,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>useState returns a state snapshot and a setter that schedules another render. When the next value depends on the previous value, use a functional update.</p><p>Setting state does not immediately change the current render snapshot. Do not mutate arrays or objects held in state; replace them with updated copies.</p><h2>Worked example</h2><pre><code>function App(){const [n,setN]=useState(0);return &lt;&gt;&lt;p&gt;Completed: {n}&lt;/p&gt;&lt;button onClick={()=&gt;setN(v=&gt;v+1)}&gt;Add&lt;/button&gt;&lt;button onClick={()=&gt;setN(0)}&gt;Reset&lt;/button&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Add increments the count and Reset clears it.</p><h2>Practice exercise</h2><p>Limit completed lessons to five.</p><details><summary>Solution / self-check</summary><pre><code>setN(v=&gt;Math.min(5,v+1));</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [n,setN]=useState(0);return <><p>Completed: {n}</p><button onClick={()=>setN(v=>v+1)}>Add</button><button onClick={()=>setN(0)}>Reset</button></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Limit completed lessons to five.",
+            "starter": {
+              "jsx": "function App(){const [n,setN]=useState(0);return <><p>Completed: {n}</p><button onClick={()=>setN(v=>v+1)}>Add</button><button onClick={()=>setN(0)}>Reset</button></>;}"
+            },
+            "solution": "setN(v=>Math.min(5,v+1));",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "setN(v=>Math.___(5,v+1));",
+            "answer": "min"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React useEffect",
+      "module": "React Hooks",
+      "page_start": 48,
+      "page_end": 48,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Effects synchronize React with external systems after rendering, such as timers or subscriptions. Dependencies describe the reactive values read by the effect.</p><p>Return a cleanup function to remove timers or subscriptions. Do not use effects for values that can be computed directly during rendering.</p><h2>Worked example</h2><pre><code>function App(){const [n,setN]=useState(0);useEffect(()=&gt;{const id=setInterval(()=&gt;setN(v=&gt;v+1),1000);return ()=&gt;clearInterval(id);},[]);return &lt;p&gt;Elapsed seconds: {n}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>The seconds increase until the preview is stopped.</p><h2>Practice exercise</h2><p>Change the timer interval to two seconds.</p><details><summary>Solution / self-check</summary><pre><code>setInterval(()=&gt;setN(v=&gt;v+1),2000);</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [n,setN]=useState(0);useEffect(()=>{const id=setInterval(()=>setN(v=>v+1),1000);return ()=>clearInterval(id);},[]);return <p>Elapsed seconds: {n}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change the timer interval to two seconds.",
+            "starter": {
+              "jsx": "function App(){const [n,setN]=useState(0);useEffect(()=>{const id=setInterval(()=>setN(v=>v+1),1000);return ()=>clearInterval(id);},[]);return <p>Elapsed seconds: {n}</p>;}"
+            },
+            "solution": "setInterval(()=>setN(v=>v+1),2000);",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "return ()=>___(id);",
+            "answer": "clearInterval"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React useContext",
+      "module": "React Hooks",
+      "page_start": 49,
+      "page_end": 49,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Context makes a value available to descendant components without passing it through every intermediate prop. The nearest provider determines the value read by useContext.</p><p>Context consumers render again when their context value changes. Keep unrelated data separate when frequent updates would affect many consumers.</p><h2>Worked example</h2><pre><code>const Theme=createContext(&quot;light&quot;);\nfunction Label(){const theme=useContext(Theme);return &lt;p&gt;Theme: {theme}&lt;/p&gt;;}\nfunction App(){return &lt;Theme.Provider value=&quot;blue&quot;&gt;&lt;Label/&gt;&lt;/Theme.Provider&gt;;}</code></pre><h3>Expected result</h3><p>Theme: blue.</p><h2>Practice exercise</h2><p>Set the provider value to yellow.</p><details><summary>Solution / self-check</summary><pre><code>&lt;Theme.Provider value=&quot;yellow&quot;&gt;&lt;Label/&gt;&lt;/Theme.Provider&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "const Theme=createContext(\"light\");\nfunction Label(){const theme=useContext(Theme);return <p>Theme: {theme}</p>;}\nfunction App(){return <Theme.Provider value=\"blue\"><Label/></Theme.Provider>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Set the provider value to yellow.",
+            "starter": {
+              "jsx": "const Theme=createContext(\"light\");\nfunction Label(){const theme=useContext(Theme);return <p>Theme: {theme}</p>;}\nfunction App(){return <Theme.Provider value=\"blue\"><Label/></Theme.Provider>;}"
+            },
+            "solution": "<Theme.Provider value=\"yellow\"><Label/></Theme.Provider>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const theme=___(Theme);",
+            "answer": "useContext"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React useRef",
+      "module": "React Hooks",
+      "page_start": 50,
+      "page_end": 50,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>useRef returns a stable object with a mutable current property. Changes to current do not schedule a render.</p><p>Refs are appropriate for DOM handles and values that do not affect visible output. Use state for values displayed in the interface.</p><h2>Worked example</h2><pre><code>function App(){const field=useRef(null);return &lt;&gt;&lt;input ref={field} aria-label=&quot;Course title&quot;/&gt;&lt;button onClick={()=&gt;field.current.focus()}&gt;Focus field&lt;/button&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Click Focus field to move keyboard focus to the input.</p><h2>Practice exercise</h2><p>Add a button that selects the input text.</p><details><summary>Solution / self-check</summary><pre><code>&lt;button onClick={()=&gt;field.current.select()}&gt;Select text&lt;/button&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const field=useRef(null);return <><input ref={field} aria-label=\"Course title\"/><button onClick={()=>field.current.focus()}>Focus field</button></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a button that selects the input text.",
+            "starter": {
+              "jsx": "function App(){const field=useRef(null);return <><input ref={field} aria-label=\"Course title\"/><button onClick={()=>field.current.focus()}>Focus field</button></>;}"
+            },
+            "solution": "<button onClick={()=>field.current.select()}>Select text</button>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const field=___(null);",
+            "answer": "useRef"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React useReducer",
+      "module": "React Hooks",
+      "page_start": 51,
+      "page_end": 51,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>useReducer stores state and dispatches actions to a reducer. The reducer must be pure and return the next state, rather than mutating the previous state.</p><p>It is useful for related operations or complex state transitions. Keep action names descriptive and handle unknown actions deliberately.</p><h2>Worked example</h2><pre><code>function reducer(n,action){if(action.type===&quot;add&quot;)return Math.min(5,n+1);if(action.type===&quot;reset&quot;)return 0;return n;}\nfunction App(){const [n,dispatch]=useReducer(reducer,0);return &lt;&gt;&lt;p&gt;{n}/5 lessons&lt;/p&gt;&lt;button onClick={()=&gt;dispatch({type:&quot;add&quot;})}&gt;Add&lt;/button&gt;&lt;button onClick={()=&gt;dispatch({type:&quot;reset&quot;})}&gt;Reset&lt;/button&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>The counter caps at five and can reset.</p><h2>Practice exercise</h2><p>Add a subtract action that cannot go below zero.</p><details><summary>Solution / self-check</summary><pre><code>if(action.type===&quot;subtract&quot;)return Math.max(0,n-1);</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function reducer(n,action){if(action.type===\"add\")return Math.min(5,n+1);if(action.type===\"reset\")return 0;return n;}\nfunction App(){const [n,dispatch]=useReducer(reducer,0);return <><p>{n}/5 lessons</p><button onClick={()=>dispatch({type:\"add\"})}>Add</button><button onClick={()=>dispatch({type:\"reset\"})}>Reset</button></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a subtract action that cannot go below zero.",
+            "starter": {
+              "jsx": "function reducer(n,action){if(action.type===\"add\")return Math.min(5,n+1);if(action.type===\"reset\")return 0;return n;}\nfunction App(){const [n,dispatch]=useReducer(reducer,0);return <><p>{n}/5 lessons</p><button onClick={()=>dispatch({type:\"add\"})}>Add</button><button onClick={()=>dispatch({type:\"reset\"})}>Reset</button></>;}"
+            },
+            "solution": "if(action.type===\"subtract\")return Math.max(0,n-1);",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "dispatch({type:___});",
+            "answer": "\"add\""
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React useCallback",
+      "module": "React Hooks",
+      "page_start": 52,
+      "page_end": 52,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>useCallback preserves a function identity between renders while its dependencies remain unchanged. It does not prevent the parent component from rendering.</p><p>It can help memoized children or dependencies that require stable callbacks. Avoid using it everywhere without a reason.</p><h2>Worked example</h2><pre><code>const Child=React.memo(function Child({onAdd}){return &lt;button onClick={onAdd}&gt;Add lesson&lt;/button&gt;;});\nfunction App(){const [n,setN]=useState(0);const add=useCallback(()=&gt;setN(v=&gt;v+1),[]);return &lt;&gt;&lt;p&gt;{n}&lt;/p&gt;&lt;Child onAdd={add}/&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>The button increments the count.</p><h2>Practice exercise</h2><p>Add a stable reset callback.</p><details><summary>Solution / self-check</summary><pre><code>const reset=useCallback(()=&gt;setN(0),[]);</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "const Child=React.memo(function Child({onAdd}){return <button onClick={onAdd}>Add lesson</button>;});\nfunction App(){const [n,setN]=useState(0);const add=useCallback(()=>setN(v=>v+1),[]);return <><p>{n}</p><Child onAdd={add}/></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a stable reset callback.",
+            "starter": {
+              "jsx": "const Child=React.memo(function Child({onAdd}){return <button onClick={onAdd}>Add lesson</button>;});\nfunction App(){const [n,setN]=useState(0);const add=useCallback(()=>setN(v=>v+1),[]);return <><p>{n}</p><Child onAdd={add}/></>;}"
+            },
+            "solution": "const reset=useCallback(()=>setN(0),[]);",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const add=___(()=>setN(v=>v+1),[]);",
+            "answer": "useCallback"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React useMemo",
+      "module": "React Hooks",
+      "page_start": 53,
+      "page_end": 53,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>useMemo caches a calculation result while dependencies remain unchanged. Its calculation must be pure.</p><p>Use it for genuinely expensive derived computations or stable references when necessary. Do not rely on memoization for program correctness.</p><h2>Worked example</h2><pre><code>const courses=[&quot;HTML&quot;,&quot;React&quot;,&quot;SQL&quot;,&quot;React Native&quot;];\nfunction App(){const [query,Q]=useState(&quot;React&quot;);const filtered=useMemo(()=&gt;courses.filter(c=&gt;c.toLowerCase().includes(query.toLowerCase())),[query]);return &lt;&gt;&lt;input aria-label=&quot;Filter&quot; value={query} onChange={e=&gt;Q(e.target.value)}/&gt;&lt;ul&gt;{filtered.map(c=&gt;&lt;li key={c}&gt;{c}&lt;/li&gt;)}&lt;/ul&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>React and React Native match initially.</p><h2>Practice exercise</h2><p>Change the filter to match prefixes only.</p><details><summary>Solution / self-check</summary><pre><code>courses.filter(c=&gt;c.toLowerCase().startsWith(query.toLowerCase()))</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "const courses=[\"HTML\",\"React\",\"SQL\",\"React Native\"];\nfunction App(){const [query,Q]=useState(\"React\");const filtered=useMemo(()=>courses.filter(c=>c.toLowerCase().includes(query.toLowerCase())),[query]);return <><input aria-label=\"Filter\" value={query} onChange={e=>Q(e.target.value)}/><ul>{filtered.map(c=><li key={c}>{c}</li>)}</ul></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Change the filter to match prefixes only.",
+            "starter": {
+              "jsx": "const courses=[\"HTML\",\"React\",\"SQL\",\"React Native\"];\nfunction App(){const [query,Q]=useState(\"React\");const filtered=useMemo(()=>courses.filter(c=>c.toLowerCase().includes(query.toLowerCase())),[query]);return <><input aria-label=\"Filter\" value={query} onChange={e=>Q(e.target.value)}/><ul>{filtered.map(c=><li key={c}>{c}</li>)}</ul></>;}"
+            },
+            "solution": "courses.filter(c=>c.toLowerCase().startsWith(query.toLowerCase()))",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const filtered=___(()=>courses.filter(c=>c.includes(query)),[query]);",
+            "answer": "useMemo"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Custom Hooks",
+      "module": "React Hooks",
+      "page_start": 54,
+      "page_end": 54,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A custom hook extracts reusable stateful logic into a function whose name begins with use. Each call gets independent state unless it deliberately shares an external store or context.</p><p>Return values and functions forming a small, clear API. Apply the same top-level hook rules within custom hooks.</p><h2>Worked example</h2><pre><code>function useCounter(){const [n,setN]=useState(0);return {n,add:()=&gt;setN(v=&gt;v+1),reset:()=&gt;setN(0)};}\nfunction App(){const a=useCounter(),b=useCounter();return &lt;&gt;&lt;button onClick={a.add}&gt;HTML: {a.n}&lt;/button&gt;&lt;button onClick={b.add}&gt;React: {b.n}&lt;/button&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>The two buttons maintain independent counts.</p><h2>Practice exercise</h2><p>Add a reset button for React.</p><details><summary>Solution / self-check</summary><pre><code>&lt;button onClick={b.reset}&gt;Reset React&lt;/button&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function useCounter(){const [n,setN]=useState(0);return {n,add:()=>setN(v=>v+1),reset:()=>setN(0)};}\nfunction App(){const a=useCounter(),b=useCounter();return <><button onClick={a.add}>HTML: {a.n}</button><button onClick={b.add}>React: {b.n}</button></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a reset button for React.",
+            "starter": {
+              "jsx": "function useCounter(){const [n,setN]=useState(0);return {n,add:()=>setN(v=>v+1),reset:()=>setN(0)};}\nfunction App(){const a=useCounter(),b=useCounter();return <><button onClick={a.add}>HTML: {a.n}</button><button onClick={b.add}>React: {b.n}</button></>;}"
+            },
+            "solution": "<button onClick={b.reset}>Reset React</button>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "const a=___();",
+            "answer": "useCounter"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Certificate",
+      "module": "React Certification",
+      "page_start": 55,
+      "page_end": 55,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Course completion is evidence of practice, not proof of professional accreditation. Review concepts, solve tasks independently and complete a capstone before requesting an instructor evaluation.</p><p>CampusCoder progress is stored in your account. This lesson does not issue an accredited third-party certificate.</p><h2>Worked example</h2><pre><code>function App(){const total=10,done=10;return &lt;p&gt;{done===total?&quot;Ready for instructor review&quot;:&quot;Continue studying&quot;}&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>Ready for instructor review.</p><h2>Practice exercise</h2><p>Show progress when fewer than all lessons are complete.</p><details><summary>Solution / self-check</summary><pre><code>Show `${done}/${total} lessons complete` when not complete.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const total=10,done=10;return <p>{done===total?\"Ready for instructor review\":\"Continue studying\"}</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Show progress when fewer than all lessons are complete.",
+            "starter": {
+              "jsx": "function App(){const total=10,done=10;return <p>{done===total?\"Ready for instructor review\":\"Continue studying\"}</p>;}"
+            },
+            "solution": "Show `${done}/${total} lessons complete` when not complete.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "done ___ total",
+            "answer": "==="
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Compiler",
+      "module": "React Exercises",
+      "page_start": 56,
+      "page_end": 56,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>JSX must be transformed into JavaScript before execution. A JSX transpiler and a React runtime are distinct: the first translates syntax; the second renders the component tree.</p><p>This preview transforms JSX in the browser and supplies React automatically. Vite compiles your normal multi-file project. React Compiler is a separate optimization tool, not the JSX parser.</p><h2>Worked example</h2><pre><code>function App(){return &lt;h2&gt;Compiled JSX example&lt;/h2&gt;;}</code></pre><h3>Expected result</h3><p>Compiled JSX example appears.</p><h2>Practice exercise</h2><p>Introduce a missing closing tag, run and then correct the compiler error.</p><details><summary>Solution / self-check</summary><pre><code>return &lt;h2&gt;Example&lt;/h2&gt;;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <h2>Compiled JSX example</h2>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Introduce a missing closing tag, run and then correct the compiler error.",
+            "starter": {
+              "jsx": "function App(){return <h2>Compiled JSX example</h2>;}"
+            },
+            "solution": "return <h2>Example</h2>;",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "return <h2>Example___",
+            "answer": "</h2>"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Quiz",
+      "module": "React Exercises",
+      "page_start": 57,
+      "page_end": 57,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Test understanding of components, props, state, events, JSX, lists and hooks. Explain why the answer is correct rather than memorizing syntax.</p><p>Complete the knowledge check before reading the answer key.</p><h2>Worked example</h2><pre><code>function App(){const [done,setDone]=useState(false);return &lt;button onClick={()=&gt;setDone(v=&gt;!v)}&gt;{done?&quot;Done&quot;:&quot;Attempt quiz&quot;}&lt;/button&gt;;}</code></pre><h3>Expected result</h3><p>The label toggles when clicked.</p><h2>Practice exercise</h2><p>Explain why the functional setter is appropriate.</p><details><summary>Solution / self-check</summary><pre><code>It computes the next value from the previous value.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [done,setDone]=useState(false);return <button onClick={()=>setDone(v=>!v)}>{done?\"Done\":\"Attempt quiz\"}</button>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Explain why the functional setter is appropriate.",
+            "starter": {
+              "jsx": "function App(){const [done,setDone]=useState(false);return <button onClick={()=>setDone(v=>!v)}>{done?\"Done\":\"Attempt quiz\"}</button>;}"
+            },
+            "solution": "It computes the next value from the previous value.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [
+          {
+            "number": 1,
+            "prompt": "What library renders React elements into the browser DOM?",
+            "answer": "ReactDOM"
+          },
+          {
+            "number": 2,
+            "prompt": "What syntax describes markup inside JavaScript?",
+            "answer": "JSX"
+          },
+          {
+            "number": 3,
+            "prompt": "Which prop associates a label with an input?",
+            "answer": "htmlFor"
+          },
+          {
+            "number": 4,
+            "prompt": "Which hook manages a simple state value?",
+            "answer": "useState"
+          },
+          {
+            "number": 5,
+            "prompt": "Are props writable by the receiving component?",
+            "answer": "No"
+          },
+          {
+            "number": 6,
+            "prompt": "Which array method transforms items into elements?",
+            "answer": "map"
+          },
+          {
+            "number": 7,
+            "prompt": "What identifies sibling elements across renders?",
+            "answer": "key"
+          },
+          {
+            "number": 8,
+            "prompt": "Which event method prevents form navigation?",
+            "answer": "preventDefault"
+          },
+          {
+            "number": 9,
+            "prompt": "Which hook reads context?",
+            "answer": "useContext"
+          },
+          {
+            "number": 10,
+            "prompt": "Which hook stores a mutable value without triggering rendering?",
+            "answer": "useRef"
+          },
+          {
+            "number": 11,
+            "prompt": "Which hook accepts a reducer and initial state?",
+            "answer": "useReducer"
+          },
+          {
+            "number": 12,
+            "prompt": "Which hook synchronizes external systems?",
+            "answer": "useEffect"
+          },
+          {
+            "number": 13,
+            "prompt": "What should a timer effect return?",
+            "answer": "A cleanup function"
+          },
+          {
+            "number": 14,
+            "prompt": "Which hook caches a calculation?",
+            "answer": "useMemo"
+          },
+          {
+            "number": 15,
+            "prompt": "Which hook caches a function identity?",
+            "answer": "useCallback"
+          },
+          {
+            "number": 16,
+            "prompt": "Which React feature renders into a separate DOM container?",
+            "answer": "Portal"
+          },
+          {
+            "number": 17,
+            "prompt": "Which boundary shows fallback while a child suspends?",
+            "answer": "Suspense"
+          },
+          {
+            "number": 18,
+            "prompt": "Which hook marks an update as non-urgent?",
+            "answer": "useTransition"
+          },
+          {
+            "number": 19,
+            "prompt": "What prefix do custom hook names use?",
+            "answer": "use"
+          },
+          {
+            "number": 20,
+            "prompt": "What should replace direct mutation of a state array?",
+            "answer": "An updated copy"
+          }
+        ],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "setDone(v=>___v);",
+            "answer": "!"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Exercises",
+      "module": "React Exercises",
+      "page_start": 58,
+      "page_end": 58,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Use small tasks to practice without copying the worked example. Verify expected behavior and test empty inputs or boundary values.</p><p>Build a counter, a filtered list and a controlled form. Practice changing one feature at a time and compare the result.</p><h2>Worked example</h2><pre><code>function App(){const [n,setN]=useState(0);return &lt;&gt;&lt;p&gt;{n}&lt;/p&gt;&lt;button onClick={()=&gt;setN(v=&gt;v+1)}&gt;Increment&lt;/button&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Increment updates the value.</p><h2>Practice exercise</h2><p>Add decrement, reset and a minimum of zero.</p><details><summary>Solution / self-check</summary><pre><code>&lt;button onClick={()=&gt;setN(v=&gt;Math.max(0,v-1))}&gt;Decrement&lt;/button&gt;&lt;button onClick={()=&gt;setN(0)}&gt;Reset&lt;/button&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [n,setN]=useState(0);return <><p>{n}</p><button onClick={()=>setN(v=>v+1)}>Increment</button></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add decrement, reset and a minimum of zero.",
+            "starter": {
+              "jsx": "function App(){const [n,setN]=useState(0);return <><p>{n}</p><button onClick={()=>setN(v=>v+1)}>Increment</button></>;}"
+            },
+            "solution": "<button onClick={()=>setN(v=>Math.max(0,v-1))}>Decrement</button><button onClick={()=>setN(0)}>Reset</button>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "setN(v=>Math.max(0,v___1));",
+            "answer": "-"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Syllabus",
+      "module": "React Exercises",
+      "page_start": 59,
+      "page_end": 59,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Begin with components and JSX, then practice JavaScript expressions, props, conditional views and lists. Learn controlled inputs, routing and styling before advanced hooks.</p><p>Finish by combining the features in a course dashboard. The Next.js extension introduces routing and server/client boundaries separately.</p><h2>Worked example</h2><pre><code>function App(){return &lt;ol&gt;{[&quot;JSX and components&quot;,&quot;State and forms&quot;,&quot;Routing and hooks&quot;,&quot;Capstone&quot;].map(x=&gt;&lt;li key={x}&gt;{x}&lt;/li&gt;)}&lt;/ol&gt;;}</code></pre><h3>Expected result</h3><p>Four stages of study.</p><h2>Practice exercise</h2><p>Add a testing and accessibility stage.</p><details><summary>Solution / self-check</summary><pre><code>Add &quot;Testing and accessibility&quot; to the array.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <ol>{[\"JSX and components\",\"State and forms\",\"Routing and hooks\",\"Capstone\"].map(x=><li key={x}>{x}</li>)}</ol>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a testing and accessibility stage.",
+            "starter": {
+              "jsx": "function App(){return <ol>{[\"JSX and components\",\"State and forms\",\"Routing and hooks\",\"Capstone\"].map(x=><li key={x}>{x}</li>)}</ol>;}"
+            },
+            "solution": "Add \"Testing and accessibility\" to the array.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<li ___={x}>{x}</li>",
+            "answer": "key"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Study Plan",
+      "module": "React Exercises",
+      "page_start": 60,
+      "page_end": 60,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A six-week plan: week 1 JavaScript and JSX; week 2 components, props and state; week 3 lists and forms; week 4 routing and styling; week 5 effects and advanced hooks; week 6 testing and capstone.</p><p>Reserve time each week for independent practice and explain your solutions aloud. Adjust the schedule to your college workload.</p><h2>Worked example</h2><pre><code>function App(){const [week,W]=useState(1);return &lt;&gt;&lt;p&gt;Week {week} of 6&lt;/p&gt;&lt;progress value={week} max={6}/&gt;&lt;button onClick={()=&gt;W(v=&gt;Math.min(6,v+1))}&gt;Next week&lt;/button&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Progress increases until week six.</p><h2>Practice exercise</h2><p>Add a previous-week button with minimum 1.</p><details><summary>Solution / self-check</summary><pre><code>&lt;button onClick={()=&gt;W(v=&gt;Math.max(1,v-1))}&gt;Previous week&lt;/button&gt;</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [week,W]=useState(1);return <><p>Week {week} of 6</p><progress value={week} max={6}/><button onClick={()=>W(v=>Math.min(6,v+1))}>Next week</button></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a previous-week button with minimum 1.",
+            "starter": {
+              "jsx": "function App(){const [week,W]=useState(1);return <><p>Week {week} of 6</p><progress value={week} max={6}/><button onClick={()=>W(v=>Math.min(6,v+1))}>Next week</button></>;}"
+            },
+            "solution": "<button onClick={()=>W(v=>Math.max(1,v-1))}>Previous week</button>",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "W(v=>Math.___(1,v-1));",
+            "answer": "max"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Server",
+      "module": "React Exercises",
+      "page_start": 61,
+      "page_end": 61,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Vite serves modules during development and creates static production files with its build command. A production static host should serve index.html for SPA routes.</p><p>A React frontend can communicate with a Node.js API. Keep secrets on the backend and configure allowed origins or a proxy; never expose database credentials in the browser.</p><h2>Worked example</h2><pre><code>function App(){return &lt;p&gt;Development server and API are separate services.&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>The message appears.</p><h2>Practice exercise</h2><p>Run a separate Vite practice project without conflicting with CampusCoder ports.</p><details><summary>Solution / self-check</summary><pre><code>npm run dev -- --port 5176</code></pre></details><h2>Local project practice</h2><pre><code>npm run dev -- --port 5176\nnpm run build\nnpm run preview -- --port 4176</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <p>Development server and API are separate services.</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Run a separate Vite practice project without conflicting with CampusCoder ports.",
+            "starter": {
+              "jsx": "function App(){return <p>Development server and API are separate services.</p>;}"
+            },
+            "solution": "npm run dev -- --port 5176",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "npm run ___ -- --port 5176",
+            "answer": "dev"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Interview Prep",
+      "module": "React Exercises",
+      "page_start": 62,
+      "page_end": 62,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Practice explaining rendering, reconciliation, controlled forms, props versus state, effects, keys, context and memoization. Use an example from your own project for every major concept.</p><p>Interview answers should distinguish behavior from performance optimization. Describe how you would validate input, handle errors and test accessibility.</p><h2>Worked example</h2><pre><code>function App(){const [visible,V]=useState(false);return &lt;&gt;&lt;button onClick={()=&gt;V(v=&gt;!v)}&gt;Show answer&lt;/button&gt;{visible&amp;&amp;&lt;p&gt;Props are inputs; state is component-managed data.&lt;/p&gt;}&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>The answer appears when requested.</p><h2>Practice exercise</h2><p>Explain why stable keys matter when inserting list items.</p><details><summary>Solution / self-check</summary><pre><code>Keys preserve sibling identity across insertions and reordering.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [visible,V]=useState(false);return <><button onClick={()=>V(v=>!v)}>Show answer</button>{visible&&<p>Props are inputs; state is component-managed data.</p>}</>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Explain why stable keys matter when inserting list items.",
+            "starter": {
+              "jsx": "function App(){const [visible,V]=useState(false);return <><button onClick={()=>V(v=>!v)}>Show answer</button>{visible&&<p>Props are inputs; state is component-managed data.</p>}</>;}"
+            },
+            "solution": "Keys preserve sibling identity across insertions and reordering.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<li ___={item.id}>{item.title}</li>",
+            "answer": "key"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "React Capstone — Course Dashboard",
+      "module": "Applied Project",
+      "page_start": 63,
+      "page_end": 63,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Build a college course dashboard with searchable courses, controlled enrollment form, progress counters and empty states. Keep state in a parent and pass callbacks down.</p><p>Acceptance tests: filter case-insensitively, display an empty message when there are no matches, prevent completion above total and reset correctly. Do not claim this local demo stores real account data.</p><h2>Worked example</h2><pre><code>function App(){const [q,Q]=useState(&quot;&quot;);const [courses,C]=useState([{id:1,title:&quot;React&quot;,done:0,total:5},{id:2,title:&quot;SQL&quot;,done:0,total:3}]);const visible=courses.filter(c=&gt;c.title.toLowerCase().includes(q.toLowerCase()));return &lt;&gt;&lt;h2&gt;Course dashboard&lt;/h2&gt;&lt;input aria-label=&quot;Search&quot; value={q} onChange={e=&gt;Q(e.target.value)}/&gt;{!visible.length&amp;&amp;&lt;p&gt;No matches&lt;/p&gt;}{visible.map(c=&gt;&lt;section key={c.id}&gt;&lt;h3&gt;{c.title}&lt;/h3&gt;&lt;progress value={c.done} max={c.total}/&gt;&lt;p&gt;{c.done}/{c.total}&lt;/p&gt;&lt;button disabled={c.done===c.total} onClick={()=&gt;C(old=&gt;old.map(x=&gt;x.id===c.id?{...x,done:Math.min(x.total,x.done+1)}:x))}&gt;Complete lesson&lt;/button&gt;&lt;/section&gt;)}&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Search filters courses and completion is capped.</p><h2>Practice exercise</h2><p>Add a reset button for each course and a total completion summary.</p><details><summary>Solution / self-check</summary><pre><code>Use C(old=&gt;old.map(x=&gt;x.id===c.id?{...x,done:0}:x)) for reset; sum done with reduce.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [q,Q]=useState(\"\");const [courses,C]=useState([{id:1,title:\"React\",done:0,total:5},{id:2,title:\"SQL\",done:0,total:3}]);const visible=courses.filter(c=>c.title.toLowerCase().includes(q.toLowerCase()));return <><h2>Course dashboard</h2><input aria-label=\"Search\" value={q} onChange={e=>Q(e.target.value)}/>{!visible.length&&<p>No matches</p>}{visible.map(c=><section key={c.id}><h3>{c.title}</h3><progress value={c.done} max={c.total}/><p>{c.done}/{c.total}</p><button disabled={c.done===c.total} onClick={()=>C(old=>old.map(x=>x.id===c.id?{...x,done:Math.min(x.total,x.done+1)}:x))}>Complete lesson</button></section>)}</>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a reset button for each course and a total completion summary.",
+            "starter": {
+              "jsx": "function App(){const [q,Q]=useState(\"\");const [courses,C]=useState([{id:1,title:\"React\",done:0,total:5},{id:2,title:\"SQL\",done:0,total:3}]);const visible=courses.filter(c=>c.title.toLowerCase().includes(q.toLowerCase()));return <><h2>Course dashboard</h2><input aria-label=\"Search\" value={q} onChange={e=>Q(e.target.value)}/>{!visible.length&&<p>No matches</p>}{visible.map(c=><section key={c.id}><h3>{c.title}</h3><progress value={c.done} max={c.total}/><p>{c.done}/{c.total}</p><button disabled={c.done===c.total} onClick={()=>C(old=>old.map(x=>x.id===c.id?{...x,done:Math.min(x.total,x.done+1)}:x))}>Complete lesson</button></section>)}</>;}"
+            },
+            "solution": "Use C(old=>old.map(x=>x.id===c.id?{...x,done:0}:x)) for reset; sum done with reduce.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "done:Math.___(x.total,x.done+1)",
+            "answer": "min"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "Next.js Introduction",
+      "module": "Next.js Extension",
+      "page_start": 64,
+      "page_end": 64,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Next.js is a React framework that adds routing, rendering and server capabilities. The App Router organizes routes by files and folders.</p><p>Server components are the default in the app directory; client components are needed for interactive hooks and browser APIs. The in-app example is a React equivalent; the actual Next.js framework requires a local server.</p><h2>Worked example</h2><pre><code>function App(){return &lt;main&gt;&lt;h2&gt;College course dashboard&lt;/h2&gt;&lt;p&gt;Next.js route preview&lt;/p&gt;&lt;/main&gt;;}</code></pre><h3>Expected result</h3><p>A simple page.</p><h2>Practice exercise</h2><p>Create a separate Next.js practice project and modify app/page.jsx or app/page.tsx.</p><details><summary>Solution / self-check</summary><pre><code>npx create-next-app@latest cc-next</code></pre></details><h2>Local project practice</h2><pre><code>npx create-next-app@latest cc-next\ncd cc-next\nnpm run dev -- --port 3001</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <main><h2>College course dashboard</h2><p>Next.js route preview</p></main>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Create a separate Next.js practice project and modify app/page.jsx or app/page.tsx.",
+            "starter": {
+              "jsx": "function App(){return <main><h2>College course dashboard</h2><p>Next.js route preview</p></main>;}"
+            },
+            "solution": "npx create-next-app@latest cc-next",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "npx create-next-app@latest ___",
+            "answer": "cc-next"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "Next.js App Router",
+      "module": "Next.js Extension",
+      "page_start": 65,
+      "page_end": 65,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>The app folder uses page files for routes and layout files for shared UI. A folder named courses with page.jsx creates /courses. A dynamic folder such as [id] captures a route segment.</p><p>Use Next.js Link for internal navigation; the preview models the route content only.</p><h2>Worked example</h2><pre><code>function App(){return &lt;&gt;&lt;header&gt;CC Learning&lt;/header&gt;&lt;main&gt;&lt;h2&gt;Courses route&lt;/h2&gt;&lt;/main&gt;&lt;/&gt;;}</code></pre><h3>Expected result</h3><p>Shared header and route content.</p><h2>Practice exercise</h2><p>Create app/courses/page.jsx and a shared app/layout.jsx.</p><details><summary>Solution / self-check</summary><pre><code>export default function Page(){return &lt;h1&gt;Courses&lt;/h1&gt;;}</code></pre></details><h2>Local project practice</h2><pre><code>// app/courses/page.jsx\nexport default function Page(){return &lt;h1&gt;Courses&lt;/h1&gt;;}\n// app/layout.jsx\nexport default function Layout({children}){return &lt;html lang=&quot;en&quot;&gt;&lt;body&gt;{children}&lt;/body&gt;&lt;/html&gt;;}</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){return <><header>CC Learning</header><main><h2>Courses route</h2></main></>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Create app/courses/page.jsx and a shared app/layout.jsx.",
+            "starter": {
+              "jsx": "function App(){return <><header>CC Learning</header><main><h2>Courses route</h2></main></>;}"
+            },
+            "solution": "export default function Page(){return <h1>Courses</h1>;}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "app/courses/___.jsx",
+            "answer": "page"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "Next.js Client and Server Components",
+      "module": "Next.js Extension",
+      "page_start": 66,
+      "page_end": 66,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Server components may read server-side data and keep credentials out of client bundles. Client components can use state, effects and event handlers.</p><p>Place the use client directive at the top of client entry files. Pass serializable values across the boundary, and keep privileged actions validated on the server.</p><h2>Worked example</h2><pre><code>function App(){const [count,C]=useState(0);return &lt;button onClick={()=&gt;C(v=&gt;v+1)}&gt;Client clicks: {count}&lt;/button&gt;;}</code></pre><h3>Expected result</h3><p>Button increments.</p><h2>Practice exercise</h2><p>Create a client Counter component and render it from a server page.</p><details><summary>Solution / self-check</summary><pre><code>&quot;use client&quot;;</code></pre></details><h2>Local project practice</h2><pre><code>// app/Counter.jsx\n&quot;use client&quot;;\nimport {useState} from &quot;react&quot;;\nexport default function Counter(){const [n,N]=useState(0);return &lt;button onClick={()=&gt;N(v=&gt;v+1)}&gt;{n}&lt;/button&gt;;}\n// app/page.jsx\nimport Counter from &quot;./Counter&quot;;\nexport default function Page(){return &lt;Counter/&gt;;}</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [count,C]=useState(0);return <button onClick={()=>C(v=>v+1)}>Client clicks: {count}</button>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Create a client Counter component and render it from a server page.",
+            "starter": {
+              "jsx": "function App(){const [count,C]=useState(0);return <button onClick={()=>C(v=>v+1)}>Client clicks: {count}</button>;}"
+            },
+            "solution": "\"use client\";",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "\"use ___\";",
+            "answer": "client"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "Next.js Data and Route Handlers",
+      "module": "Next.js Extension",
+      "page_start": 67,
+      "page_end": 67,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>Route handlers expose HTTP methods from route.js files. Server-side code should validate authorization, input and errors before accessing a database.</p><p>Server components can fetch data directly from trusted services. The preview uses sample local data; real HTTP handlers require the Next.js server.</p><h2>Worked example</h2><pre><code>function App(){const courses=[{id:1,title:&quot;React&quot;},{id:2,title:&quot;Next.js&quot;}];return &lt;ul&gt;{courses.map(c=&gt;&lt;li key={c.id}&gt;{c.title}&lt;/li&gt;)}&lt;/ul&gt;;}</code></pre><h3>Expected result</h3><p>Two course records are displayed.</p><h2>Practice exercise</h2><p>Add a GET route returning a JSON list of public courses.</p><details><summary>Solution / self-check</summary><pre><code>export function GET(){return Response.json([{id:1,title:&quot;React&quot;}]);}</code></pre></details><h2>Local project practice</h2><pre><code>// app/api/courses/route.js\nexport function GET(){return Response.json([{id:1,title:&quot;React&quot;}]);}</code></pre>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const courses=[{id:1,title:\"React\"},{id:2,title:\"Next.js\"}];return <ul>{courses.map(c=><li key={c.id}>{c.title}</li>)}</ul>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a GET route returning a JSON list of public courses.",
+            "starter": {
+              "jsx": "function App(){const courses=[{id:1,title:\"React\"},{id:2,title:\"Next.js\"}];return <ul>{courses.map(c=><li key={c.id}>{c.title}</li>)}</ul>;}"
+            },
+            "solution": "export function GET(){return Response.json([{id:1,title:\"React\"}]);}",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "export function ___(){return Response.json([]);}",
+            "answer": "GET"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    },
+    {
+      "title": "Next.js Loading and Error States",
+      "module": "Next.js Extension",
+      "page_start": 68,
+      "page_end": 68,
+      "duration": "Self-paced",
+      "content": "<h2>Concept and key principles</h2><p>A loading.jsx file defines a loading boundary for a route segment. An error.jsx client component can display recovery controls for rendering errors.</p><p>Validate error messages and avoid leaking secrets to clients. The example simulates a retryable failure with state; actual route boundaries run in Next.js.</p><h2>Worked example</h2><pre><code>function App(){const [error,E]=useState(true);return error?&lt;&gt;&lt;p role=&quot;alert&quot;&gt;Unable to load courses.&lt;/p&gt;&lt;button onClick={()=&gt;E(false)}&gt;Retry&lt;/button&gt;&lt;/&gt;:&lt;p&gt;Courses loaded&lt;/p&gt;;}</code></pre><h3>Expected result</h3><p>Retry replaces the error with a success message.</p><h2>Practice exercise</h2><p>Add a loading indicator while retrying.</p><details><summary>Solution / self-check</summary><pre><code>Use a pending boolean and render a loading status during retry.</code></pre></details>",
+      "practice": {
+        "subject": "React",
+        "demo": {
+          "jsx": "function App(){const [error,E]=useState(true);return error?<><p role=\"alert\">Unable to load courses.</p><button onClick={()=>E(false)}>Retry</button></>:<p>Courses loaded</p>;}"
+        },
+        "tasks": [
+          {
+            "prompt": "Add a loading indicator while retrying.",
+            "starter": {
+              "jsx": "function App(){const [error,E]=useState(true);return error?<><p role=\"alert\">Unable to load courses.</p><button onClick={()=>E(false)}>Retry</button></>:<p>Courses loaded</p>;}"
+            },
+            "solution": "Use a pending boolean and render a loading status during retry.",
+            "load_solution": false,
+            "solution_label": "suggested change"
+          }
+        ],
+        "checks": [],
+        "quiz": [],
+        "blanks": [
+          {
+            "prompt": "Complete the code for this concept.",
+            "template": "<p role=\"___\">Unable to load courses.</p>",
+            "answer": "alert"
+          }
+        ],
+        "note": "Preview uses React and ReactDOM provided by CampusCoder. For import statements, external packages and Next.js server features, use the local project instructions."
+      }
+    }
+  ]
+}

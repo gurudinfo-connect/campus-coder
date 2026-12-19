@@ -1,0 +1,1418 @@
+{
+  "source_pages": 60,
+  "overview": "<h3>COMPLETE COURSE HANDBOOK</h3><p>SQL &amp; Database Management From data fundamentals to relational design, practical SQL and database optimization.</p>\n<p>Beginner to advanced foundations • MySQL 8.x + Oracle SQL</p>\n<p>What you will learn • Understand relational databases, data types, schema design and integrity rules.</p>\n<p>• Write retrieval queries using operators, string and number functions, grouping, joins and subqueries.</p>\n<p>• Manage tables, records, transactions, permissions and reusable database objects.</p>\n<p>• Model relationships, identify dependencies and normalize tables for reliable applications.</p>\n<p>How to use this handbook Follow the modules in sequence. First read the concept, then run the worked example, compare the expected result and complete the practice exercise without reading its solution. Use the setup lab to create a consistent dataset. Re-run the setup in a new disposable schema if you need to reset your environment.</p>\n<p>Learning environment The primary dialect is MySQL 8.x (InnoDB). Oracle-only examples are explicitly labeled and must be run in a separate Oracle schema. Examples describe expected results from the sample data; version, locale, permissions and client settings may affect execution.</p><h3> COURSE MAP</h3><p>Contents Database Essentials / pages 6–9 Understanding Data • Introduction To Databases • DBMS And SQL Overview • Setting Up the Stage for Action</p>\n<p>Database Schema Design / pages 10–11 Fundamentals of Schema Design and Management • SQL Query Essentials</p>\n<p>Database Integrity Management / pages 12–15 SQL Constraints • Data Integrity Enhancement • Data Relationships • SQL Aliases</p>\n<p>SQL Operators / pages 16–24 Introduction to Operators • Relational Operators • Beyond Symbolic Operators • Between And Operator • Exploring the SQL IN Keyword Operator • IS NULL and IS NOT NULL Operators in SQL • Exploring SQL's LIKE and NOT LIKE Operators • DISTINCT and UNIQUE Keywords in SQL • Data Retrieval in SQL: Using Limit and Offset</p>\n<p>SQL Functions / pages 25–34 Introduction to SQL Functions • Continuing with MySQL String Functions • Mastering CONCAT for Data Concatenation • Continuing Our Journey with SQL String Functions • Expanding Our Knowledge of SQL String Functions • Further Mastery of String Functions in SQL • Mastering Number Functions in SQL • Date and Time Functions in SQL • Control Flow Functions in SQL • Multi-Row Functions in SQL</p><h3> COURSE MAP</h3><p>Contents / continued SQL in Oracle / pages 35–37 The Dual Table in Oracle • Oracle SQL Functions • Control Flow and Conversion Functions in Oracle</p>\n<p>Structuring Data with SQL / pages 38–41 Group By Clause • Advanced SQL Queries Using All Select Clauses • Mastering Subqueries in SQL • Mastering SQL Joins</p>\n<p>SQL Commands / pages 42–46 Commanding SQL • Mastering Data Definition Language (DDL) Commands • Data Manipulation Language (DML) Commands • Transaction Control Language (TCL) Commands • Navigating Data Control Language (DCL)</p>\n<p>Database Objects &amp; Advanced SQL Topics / pages 47–53 Database Objects Introduction &amp; Views • Simplifying Database Management with Synonyms • Understanding Sequences in SQL • Stored Procedures in SQL • Indexes in SQL • Triggers in SQL • Creating Database Objects Using Database Clients</p>\n<p>Database Design and Optimization / pages 54–56 Dependencies &amp; Anomalies in DBMS • Mastering ER Diagrams • Normalization</p>\n<p>Applied labs and assessment / pages 57–60 College enrollment project • Query challenge • Final assessment • Solutions and completion checklist</p>",
+  "lessons": [
+    {
+      "title": "Shared database setup",
+      "module": "Practice Environment",
+      "page_start": 4,
+      "page_end": 4,
+      "duration": "Self-paced",
+      "content": "<pre style=\"white-space:pre-wrap\">Run this script once in a fresh MySQL practice database. It creates the four core tables. If the\nschema already contains objects of these names, use a new empty database instead; do not\ndelete existing tables blindly. The examples assume the seed rows shown on the next page.\n\n  CREATE DATABASE IF NOT EXISTS cc_learning;\n  USE cc_learning;\n  CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL UNIQUE\n  ) ENGINE=InnoDB;\n  CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(80) NOT NULL,\n    dept_id INT NOT NULL,\n    marks INT CHECK (marks BETWEEN 0 AND 100),\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n  ) ENGINE=InnoDB;\n  CREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(100) NOT NULL,\n    fee DECIMAL(8,2) NOT NULL CHECK (fee &gt;= 0)\n  ) ENGINE=InnoDB;\n  CREATE TABLE enrollments (\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    enrolled_on DATE NOT NULL,\n    PRIMARY KEY (student_id, course_id),\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n  ) ENGINE=InnoDB;\n\n\n\nExecution order\nCreate departments and courses before creating or populating their dependent tables. Create\nstudents before enrollments. The primary keys prevent duplicate identifiers; the foreign keys\nprotect relationships. A NULL mark represents a student not yet graded.</pre>",
+      "practice": {
+        "type": "sql",
+        "demo": "SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name;",
+        "demo_label": "SQLite practice equivalent (tables are preloaded)",
+        "tasks": [
+          {
+            "prompt": "Inspect the four preloaded tables and verify the seed row counts.",
+            "starter": "SELECT COUNT(*) AS total FROM students;",
+            "solution": "SELECT COUNT(*) FROM departments;\nSELECT COUNT(*) FROM students;\nSELECT COUNT(*) FROM courses;\nSELECT COUNT(*) FROM enrollments;",
+            "sql_solution": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "Insert and inspect sample data",
+      "module": "Practice Environment",
+      "page_start": 5,
+      "page_end": 5,
+      "duration": "Self-paced",
+      "content": "<pre style=\"white-space:pre-wrap\"> INSERT INTO departments VALUES (10,'Computer Science'), (20,'Electronics');\n INSERT INTO students VALUES\n   (1,'Anu',10,84), (2,'Bala',10,64), (3,'Charan',20,76),\n   (4,'Diya',20,91), (5,'Esha',10,NULL);\n INSERT INTO courses VALUES\n   (101,'SQL Basics',500), (102,'Web Design',600),\n   (103,'Data Modeling',700), (104,'Cloud Basics',800);\n INSERT INTO enrollments VALUES\n   (1,101,'2026-01-10'), (1,102,'2026-02-01'),\n   (2,101,'2026-01-12'), (3,103,'2026-01-20'),\n   (4,101,'2026-02-05'), (4,103,'2026-02-06');\n SELECT * FROM students ORDER BY student_id;\n\n\n\nExpected students table\n student_id           name                          dept_id               marks\n\n 1                    Anu                           10                    84\n\n 2                    Bala                          10                    64\n\n 3                    Charan                        20                    76\n\n 4                    Diya                          20                    91\n\n 5                    Esha                          10                    NULL\n\n\nCheck your setup\n SELECT COUNT(*) FROM departments; -- 2\n SELECT COUNT(*) FROM students;    -- 5\n SELECT COUNT(*) FROM courses;     -- 4\n SELECT COUNT(*) FROM enrollments; -- 6\n\n\n\nKeep the seed records unchanged for predictable results. Write experiments inside transactions\nwhen possible. DDL creates persistent practice objects; run such examples once or remove the\nnamed practice objects before repeating them.</pre>",
+      "practice": {
+        "type": "sql",
+        "demo": "SELECT * FROM students ORDER BY student_id;",
+        "demo_label": "SQLite practice equivalent (tables are preloaded)",
+        "tasks": [
+          {
+            "prompt": "Inspect the four preloaded tables and verify the seed row counts.",
+            "starter": "SELECT COUNT(*) AS total FROM students;",
+            "solution": "SELECT COUNT(*) FROM departments;\nSELECT COUNT(*) FROM students;\nSELECT COUNT(*) FROM courses;\nSELECT COUNT(*) FROM enrollments;",
+            "sql_solution": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "Understanding Data",
+      "module": "Database Essentials",
+      "page_start": 6,
+      "page_end": 6,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Data is a recorded observation, such as a student name, mark, or enrollment date. Information is the meaning obtained by organizing and interpreting those observations. Structured data follows a predictable schema; semi-structured data uses keys or tags (JSON); unstructured data includes free-form text, audio and images. A value has a domain: marks should be numeric and within 0 to 100, whereas a phone number is text because leading zeroes matter. Missing data is different from a zero or empty string. Data quality requires accuracy, completeness, consistency, timeliness and uniqueness.</p><h3>Worked example</h3><pre><code>SELECT 78 AS marks, 'Anu' AS student;</code></pre><h3>Expected result</h3><p>One row: marks 78, student Anu. The column aliases describe the two values.</p><h3>Practice exercise</h3><p>Classify name, marks, attendance date and a lecture recording; choose data types for the first three.</p><details><summary>Solution / self-check</summary><pre><code>Name VARCHAR, marks INT, attendance DATE; recording is unstructured binary/media. Store a\nfile identifier or path rather than assuming the recording is a relational value.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT 78 AS marks, 'Anu' AS student;",
+        "expected": "One row: marks 78, student Anu. The column aliases describe the two values.",
+        "tasks": [
+          {
+            "prompt": "Classify name, marks, attendance date and a lecture recording; choose data types for the first three.",
+            "solution": "Name VARCHAR, marks INT, attendance DATE; recording is unstructured binary/media. Store a\nfile identifier or path rather than assuming the recording is a relational value.",
+            "starter": "SELECT 78 AS marks, 'Anu' AS student;"
+          }
+        ],
+        "demo": "SELECT 78 AS marks, 'Anu' AS student;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Introduction To Databases",
+      "module": "Database Essentials",
+      "page_start": 7,
+      "page_end": 7,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A database is an organized collection of persistent data. A relational database represents facts in tables, with rows for records and columns for attributes. Keys connect related records. A file system may store files without enforcing their relationships; a database can enforce rules and coordinate concurrent changes. Relational systems suit well-defined relationships and transactions; document databases may suit flexible nested records. A schema defines structure; an instance is the data at a particular time. A database server manages storage, permissions, query execution and recovery.</p><h3>Worked example</h3><pre><code>SHOW DATABASES;\nUSE cc_learning;\nSHOW TABLES;</code></pre><h3>Expected result</h3><p>After the setup lab, students, departments, courses and enrollments appear among the tables. The databases displayed depend on account privileges.</p><h3>Practice exercise</h3><p>Which design avoids repeating a department name for every student?</p><details><summary>Solution / self-check</summary><pre><code>Store departments in a separate table and reference its department ID from students.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SHOW DATABASES;\nUSE cc_learning;\nSHOW TABLES;",
+        "expected": "After the setup lab, students, departments, courses and enrollments appear among the tables. The databases displayed depend on account privileges.",
+        "tasks": [
+          {
+            "prompt": "Which design avoids repeating a department name for every student?",
+            "solution": "Store departments in a separate table and reference its department ID from students.",
+            "starter": "SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name;"
+          }
+        ],
+        "demo": "SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "DBMS And SQL Overview",
+      "module": "Database Essentials",
+      "page_start": 8,
+      "page_end": 8,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A DBMS is software that stores, retrieves, secures and manages data. An RDBMS implements the relational model. SQL is a declarative language: describe the result, and the engine chooses a physical execution plan. DDL defines structures, DML changes records, DQL is a common teaching label for SELECT, TCL controls transactions and DCL controls permissions. ACID means atomicity, consistency, isolation and durability. A transaction groups changes that should succeed or fail together. Different products implement different dialects, so do not assume every SQL statement is portable.</p><h3>Worked example</h3><pre><code>SELECT name, marks\nFROM students\nWHERE marks &gt;= 80\nORDER BY marks DESC;</code></pre><h3>Expected result</h3><p>Diya 91, Anu 84. The engine filters before sorting the selected rows.</p><h3>Practice exercise</h3><p>Classify CREATE TABLE, UPDATE, COMMIT, GRANT and SELECT.</p><details><summary>Solution / self-check</summary><pre><code>DDL, DML, TCL, DCL and query/DQL respectively.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name, marks\nFROM students\nWHERE marks >= 80\nORDER BY marks DESC;",
+        "expected": "Diya 91, Anu 84. The engine filters before sorting the selected rows.",
+        "tasks": [
+          {
+            "prompt": "Classify CREATE TABLE, UPDATE, COMMIT, GRANT and SELECT.",
+            "solution": "DDL, DML, TCL, DCL and query/DQL respectively.",
+            "starter": "SELECT name, marks\nFROM students\nWHERE marks >= 80\nORDER BY marks DESC;"
+          }
+        ],
+        "demo": "SELECT name, marks\nFROM students\nWHERE marks >= 80\nORDER BY marks DESC;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Setting Up the Stage for Action",
+      "module": "Database Essentials",
+      "page_start": 9,
+      "page_end": 9,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Use a local MySQL 8.4 or compatible MySQL 8.x server and a SQL client. The server runs the database; the client sends statements to it. Install a server, configure a strong password, keep the listener local for practice and connect using an authorized account. Create a dedicated practice database. Open a query editor, run a statement and inspect the result grid or error message. Use a separate Oracle environment for Oracle-only lessons. The setup script on the following pages creates the common dataset; execute it once before proceeding. Never run classroom DDL in a production database.</p><h3>Worked example</h3><pre><code>SELECT VERSION();\nCREATE DATABASE IF NOT EXISTS cc_learning;\nUSE cc_learning;\nSELECT DATABASE();</code></pre><h3>Expected result</h3><p>The first result is the installed version; the last is cc_learning. If permission is denied, ask the database administrator to create the schema.</p><h3>Practice exercise</h3><p>Connect from your client and confirm the active database. What does a connection refusal mean?</p><details><summary>Solution / self-check</summary><pre><code>Check the server is running, host/port are correct and the account can connect; a refusal usually\noccurs before SQL execution.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT VERSION();\nCREATE DATABASE IF NOT EXISTS cc_learning;\nUSE cc_learning;\nSELECT DATABASE();",
+        "expected": "The first result is the installed version; the last is cc_learning. If permission is denied, ask the database administrator to create the schema.",
+        "tasks": [
+          {
+            "prompt": "Connect from your client and confirm the active database. What does a connection refusal mean?",
+            "solution": "Check the server is running, host/port are correct and the account can connect; a refusal usually\noccurs before SQL execution.",
+            "starter": "SELECT sqlite_version();"
+          }
+        ],
+        "demo": "SELECT sqlite_version();",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Fundamentals of Schema Design and Management",
+      "module": "Database Schema Design",
+      "page_start": 10,
+      "page_end": 10,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Design starts with requirements, not table creation. Identify entities, attributes, identifiers and relationships. Choose a type that matches each domain: INT for identifiers and scores, VARCHAR for bounded text, DATE for calendar dates, DECIMAL for exact monetary values. Avoid storing a derived value when it can be calculated reliably. A primary key uniquely identifies a row; a foreign key references an existing key. In MySQL a database is often called a schema. Use SHOW CREATE TABLE to inspect actual constraints and indexes, and migrate schema changes with reviewed scripts.</p><h3>Worked example</h3><pre><code>DESCRIBE students;\nSHOW CREATE TABLE students;</code></pre><h3>Expected result</h3><p>The first statement lists column types and key flags; the second gives the full CREATE TABLE definition.</p><h3>Practice exercise</h3><p>Design a table for lessons belonging to courses, with a unique lesson number per course.</p><details><summary>Solution / self-check</summary><pre><code>CREATE TABLE lessons (lesson_id INT PRIMARY KEY, course_id INT NOT NULL, lesson_no\n  INT NOT NULL, title VARCHAR(100) NOT NULL, UNIQUE(course_id, lesson_no), FOREIGN\n  KEY(course_id) REFERENCES courses(course_id));</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "DESCRIBE students;\nSHOW CREATE TABLE students;",
+        "expected": "The first statement lists column types and key flags; the second gives the full CREATE TABLE definition.",
+        "tasks": [
+          {
+            "prompt": "Design a table for lessons belonging to courses, with a unique lesson number per course.",
+            "solution": "CREATE TABLE lessons (lesson_id INT PRIMARY KEY, course_id INT NOT NULL, lesson_no\n  INT NOT NULL, title VARCHAR(100) NOT NULL, UNIQUE(course_id, lesson_no), FOREIGN\n  KEY(course_id) REFERENCES courses(course_id));",
+            "starter": "SELECT sql FROM sqlite_schema WHERE name='students';",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT sql FROM sqlite_schema WHERE name='students';",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "SQL Query Essentials",
+      "module": "Database Schema Design",
+      "page_start": 11,
+      "page_end": 11,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>SELECT retrieves a result set. Choose required columns instead of using * in application queries; use WHERE to filter records, ORDER BY to make output deterministic and LIMIT to cap results in MySQL. Strings are enclosed in single quotes; numbers are not. SQL keywords are conventionally uppercase. Use a semicolon to terminate a statement in a script. A query does not alter the underlying rows. SQL tables have no guaranteed display order unless ORDER BY is supplied.</p><h3>Worked example</h3><pre><code>SELECT student_id, name, marks\nFROM students\nWHERE marks &gt;= 70\nORDER BY marks DESC, student_id;</code></pre><h3>Expected result</h3><p>4 Diya 91; 1 Anu 84; 3 Charan 76.</p><h3>Practice exercise</h3><p>Return the names of students with marks below 70, in ascending name order.</p><details><summary>Solution / self-check</summary><pre><code>SELECT name FROM students WHERE marks &lt; 70 ORDER BY name; -- Bala</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT student_id, name, marks\nFROM students\nWHERE marks >= 70\nORDER BY marks DESC, student_id;",
+        "expected": "4 Diya 91; 1 Anu 84; 3 Charan 76.",
+        "tasks": [
+          {
+            "prompt": "Return the names of students with marks below 70, in ascending name order.",
+            "solution": "SELECT name FROM students WHERE marks < 70 ORDER BY name; -- Bala",
+            "starter": "SELECT student_id, name, marks\nFROM students\nWHERE marks >= 70\nORDER BY marks DESC, student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT student_id, name, marks\nFROM students\nWHERE marks >= 70\nORDER BY marks DESC, student_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "SQL Constraints",
+      "module": "Database Integrity Management",
+      "page_start": 12,
+      "page_end": 12,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Constraints are database-enforced rules. PRIMARY KEY combines uniqueness and non-nullability for its columns. NOT NULL requires a value; UNIQUE prevents duplicate non-null values in MySQL (multiple NULL values are allowed); CHECK validates a predicate and DEFAULT supplies a value when omitted. FOREIGN KEY requires a valid referenced key for non-null values. MySQL 8.0.16 and later enforce CHECK. A CHECK that evaluates UNKNOWN can pass, so combine it with NOT NULL when the field is required.</p><h3>Worked example</h3><pre><code>CREATE TABLE practice_scores (\n   score_id INT PRIMARY KEY,\n   marks INT NOT NULL CHECK (marks BETWEEN 0 AND 100),\n   status VARCHAR(12) DEFAULT 'pending'\n);\nINSERT INTO practice_scores(score_id, marks) VALUES (1, 88);</code></pre><h3>Expected result</h3><p>One record with status pending. Inserting marks 120 fails the check.</p><h3>Practice exercise</h3><p>Require a unique non-null email address for a new table.</p><details><summary>Solution / self-check</summary><pre><code>email VARCHAR(150) NOT NULL UNIQUE</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "CREATE TABLE practice_scores (\n   score_id INT PRIMARY KEY,\n   marks INT NOT NULL CHECK (marks BETWEEN 0 AND 100),\n   status VARCHAR(12) DEFAULT 'pending'\n);\nINSERT INTO practice_scores(score_id, marks) VALUES (1, 88);",
+        "expected": "One record with status pending. Inserting marks 120 fails the check.",
+        "tasks": [
+          {
+            "prompt": "Require a unique non-null email address for a new table.",
+            "solution": "email VARCHAR(150) NOT NULL UNIQUE",
+            "starter": "CREATE TABLE practice_scores (\n   score_id INT PRIMARY KEY,\n   marks INT NOT NULL CHECK (marks BETWEEN 0 AND 100),\n   status VARCHAR(12) DEFAULT 'pending'\n);\nINSERT INTO practice_scores(score_id, marks) VALUES (1, 88);"
+          }
+        ],
+        "demo": "CREATE TABLE practice_scores (\n   score_id INT PRIMARY KEY,\n   marks INT NOT NULL CHECK (marks BETWEEN 0 AND 100),\n   status VARCHAR(12) DEFAULT 'pending'\n);\nINSERT INTO practice_scores(score_id, marks) VALUES (1, 88);",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Data Integrity Enhancement",
+      "module": "Database Integrity Management",
+      "page_start": 13,
+      "page_end": 13,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Entity integrity protects row identity; referential integrity prevents invalid references; domain integrity restricts allowable values. Business rules can require additional checks in transactions or application code. Validate data at input and enforce essential constraints in the database, since multiple clients may write to it. Referential actions include RESTRICT/NO ACTION, CASCADE and SET NULL. Cascading deletion should be chosen deliberately, especially for historical records. Test failure cases as well as valid inserts.</p><h3>Worked example</h3><pre><code>INSERT INTO students\n(student_id, name, dept_id, marks)\nVALUES (99, 'Test', 999, 80);</code></pre><h3>Expected result</h3><p>The insert is rejected because department 999 does not exist. No valid student row is created.</p><h3>Practice exercise</h3><p>What happens if a nullable foreign key is set to NULL? When is that appropriate?</p><details><summary>Solution / self-check</summary><pre><code>NULL is normally allowed unless NOT NULL is declared; it can represent an optional relationship,\nnot a nonexistent department ID.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "INSERT INTO students\n(student_id, name, dept_id, marks)\nVALUES (99, 'Test', 999, 80);",
+        "expected": "The insert is rejected because department 999 does not exist. No valid student row is created.",
+        "tasks": [
+          {
+            "prompt": "What happens if a nullable foreign key is set to NULL? When is that appropriate?",
+            "solution": "NULL is normally allowed unless NOT NULL is declared; it can represent an optional relationship,\nnot a nonexistent department ID.",
+            "starter": "INSERT INTO students(student_id,name,dept_id,marks) VALUES (99,'Test',999,80);"
+          }
+        ],
+        "demo": "INSERT INTO students(student_id,name,dept_id,marks) VALUES (99,'Test',999,80);",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Data Relationships",
+      "module": "Database Integrity Management",
+      "page_start": 14,
+      "page_end": 14,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A one-to-one relationship uses a unique foreign key, for example a student profile linked to a student. One-to-many places the foreign key on the many side: one department has many students. Many-to-many uses a junction table containing both foreign keys, for example enrollments connects students and courses. A composite primary key can prevent duplicate pairs. Cardinality describes how many records can be associated; optionality describes whether an association is required.</p><h3>Worked example</h3><pre><code>SELECT e.student_id, e.course_id, c.title\nFROM enrollments e\nJOIN courses c ON c.course_id = e.course_id\nWHERE e.student_id = 1\nORDER BY e.course_id;</code></pre><h3>Expected result</h3><p>1, 101, SQL Basics; 1, 102, Web Design. Anu has two enrollment links.</p><h3>Practice exercise</h3><p>Why not store a comma-separated list of course IDs in students?</p><details><summary>Solution / self-check</summary><pre><code>It makes referential integrity, searching and updates difficult; create one enrollment row per\nstudent/course pair.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT e.student_id, e.course_id, c.title\nFROM enrollments e\nJOIN courses c ON c.course_id = e.course_id\nWHERE e.student_id = 1\nORDER BY e.course_id;",
+        "expected": "1, 101, SQL Basics; 1, 102, Web Design. Anu has two enrollment links.",
+        "tasks": [
+          {
+            "prompt": "Why not store a comma-separated list of course IDs in students?",
+            "solution": "It makes referential integrity, searching and updates difficult; create one enrollment row per\nstudent/course pair.",
+            "starter": "SELECT e.student_id, e.course_id, c.title\nFROM enrollments e\nJOIN courses c ON c.course_id = e.course_id\nWHERE e.student_id = 1\nORDER BY e.course_id;"
+          }
+        ],
+        "demo": "SELECT e.student_id, e.course_id, c.title\nFROM enrollments e\nJOIN courses c ON c.course_id = e.course_id\nWHERE e.student_id = 1\nORDER BY e.course_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "SQL Aliases",
+      "module": "Database Integrity Management",
+      "page_start": 15,
+      "page_end": 15,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Aliases give temporary names to columns or table references in a query. AS improves readability for column aliases; table aliases help qualify ambiguous column names in joins. Aliases do not rename stored tables or columns. In MySQL a SELECT alias may be used in ORDER BY and often GROUP BY or HAVING, but not WHERE at the same query level because filtering is logically earlier. Prefer simple aliases without spaces to avoid quoting problems.</p><h3>Worked example</h3><pre><code>SELECT s.name AS student_name,\n       s.marks AS score\nFROM students AS s\nORDER BY score DESC, s.student_id;</code></pre><h3>Expected result</h3><p>The output headers are student_name and score; Diya appears first.</p><h3>Practice exercise</h3><p>Display course titles with heading course_name.</p><details><summary>Solution / self-check</summary><pre><code>SELECT title AS course_name FROM courses;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT s.name AS student_name,\n       s.marks AS score\nFROM students AS s\nORDER BY score DESC, s.student_id;",
+        "expected": "The output headers are student_name and score; Diya appears first.",
+        "tasks": [
+          {
+            "prompt": "Display course titles with heading course_name.",
+            "solution": "SELECT title AS course_name FROM courses;",
+            "starter": "SELECT s.name AS student_name,\n       s.marks AS score\nFROM students AS s\nORDER BY score DESC, s.student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT s.name AS student_name,\n       s.marks AS score\nFROM students AS s\nORDER BY score DESC, s.student_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Introduction to Operators",
+      "module": "SQL Operators",
+      "page_start": 16,
+      "page_end": 16,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Operators combine values into expressions. Arithmetic operators +, -, *, / and MOD calculate numeric results; comparison operators produce truth values; AND, OR and NOT combine predicates. Multiplication and division bind more tightly than addition and subtraction. Parentheses make evaluation explicit. SQL uses three-valued logic: TRUE, FALSE and UNKNOWN, especially when NULL participates. WHERE retains only TRUE rows. MySQL division by zero typically produces NULL with a warning in SELECT; use NULLIF to guard a denominator.</p><h3>Worked example</h3><pre><code>SELECT 10 + 2 * 3 AS a,\n       (10 + 2) * 3 AS b,\n       MOD(17, 5) AS remainder;</code></pre><h3>Expected result</h3><p>a = 16, b = 36, remainder = 2.</p><h3>Practice exercise</h3><p>Calculate the percentage for 36 out of 45 safely.</p><details><summary>Solution / self-check</summary><pre><code>SELECT 100.0 * 36 / NULLIF(45, 0) AS pct; -- 80</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT 10 + 2 * 3 AS a,\n       (10 + 2) * 3 AS b,\n       MOD(17, 5) AS remainder;",
+        "expected": "a = 16, b = 36, remainder = 2.",
+        "tasks": [
+          {
+            "prompt": "Calculate the percentage for 36 out of 45 safely.",
+            "solution": "SELECT 100.0 * 36 / NULLIF(45, 0) AS pct; -- 80",
+            "starter": "SELECT 10 + 2 * 3 AS a,\n       (10 + 2) * 3 AS b,\n       MOD(17, 5) AS remainder;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT 10 + 2 * 3 AS a,\n       (10 + 2) * 3 AS b,\n       MOD(17, 5) AS remainder;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Relational Operators",
+      "module": "SQL Operators",
+      "page_start": 17,
+      "page_end": 17,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Comparison predicates include =, &lt;&gt; (not equal), &lt;, &lt;=, &gt; and &gt;=. MySQL also recognizes !=. Comparing compatible types avoids surprising implicit conversions. For character comparisons, collation controls case and accent sensitivity; for numeric values, compare numeric types. A predicate involving NULL normally yields UNKNOWN, not true or false. Inclusive boundaries use &lt;= or &gt;=. Compare dates using date literals or explicit conversion rather than ambiguous text.</p><h3>Worked example</h3><pre><code>SELECT name, marks FROM students\nWHERE marks &gt;= 70 AND marks &lt; 90\nORDER BY student_id;</code></pre><h3>Expected result</h3><p>Anu 84; Charan 76.</p><h3>Practice exercise</h3><p>Find students whose marks are not equal to 84; should a NULL mark appear?</p><details><summary>Solution / self-check</summary><pre><code>SELECT name FROM students WHERE marks &lt;&gt; 84; NULL marks do not qualify.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name, marks FROM students\nWHERE marks >= 70 AND marks < 90\nORDER BY student_id;",
+        "expected": "Anu 84; Charan 76.",
+        "tasks": [
+          {
+            "prompt": "Find students whose marks are not equal to 84; should a NULL mark appear?",
+            "solution": "SELECT name FROM students WHERE marks <> 84; NULL marks do not qualify.",
+            "starter": "SELECT name, marks FROM students\nWHERE marks >= 70 AND marks < 90\nORDER BY student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name, marks FROM students\nWHERE marks >= 70 AND marks < 90\nORDER BY student_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Beyond Symbolic Operators",
+      "module": "SQL Operators",
+      "page_start": 18,
+      "page_end": 18,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Logical predicates combine conditions. AND requires both operands true; OR requires at least one true; NOT negates a predicate but does not convert UNKNOWN to true. AND has higher precedence than OR, so use parentheses for mixed conditions. IN, BETWEEN, LIKE, EXISTS and IS NULL express common conditions more clearly than manually combining repeated comparisons. Parentheses are especially important when access restrictions accompany optional filters.</p><h3>Worked example</h3><pre><code>SELECT name FROM students\nWHERE dept_id = 10\n  AND (marks &gt;= 80 OR marks IS NULL)\nORDER BY student_id;</code></pre><h3>Expected result</h3><p>Anu and Esha. Bala is below 80.</p><h3>Practice exercise</h3><p>Find students in department 20 or with marks above 80.</p><details><summary>Solution / self-check</summary><pre><code>SELECT name FROM students WHERE dept_id = 20 OR marks &gt; 80;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name FROM students\nWHERE dept_id = 10\n  AND (marks >= 80 OR marks IS NULL)\nORDER BY student_id;",
+        "expected": "Anu and Esha. Bala is below 80.",
+        "tasks": [
+          {
+            "prompt": "Find students in department 20 or with marks above 80.",
+            "solution": "SELECT name FROM students WHERE dept_id = 20 OR marks > 80;",
+            "starter": "SELECT name FROM students\nWHERE dept_id = 10\n  AND (marks >= 80 OR marks IS NULL)\nORDER BY student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name FROM students\nWHERE dept_id = 10\n  AND (marks >= 80 OR marks IS NULL)\nORDER BY student_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Between And Operator",
+      "module": "SQL Operators",
+      "page_start": 19,
+      "page_end": 19,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>BETWEEN lower AND upper includes both endpoints. It is equivalent to value &gt;= lower AND value &lt;= upper for ordinary comparable values. NOT BETWEEN reverses the condition for non-null values. Use appropriate data types and order the bounds correctly. For timestamps, half-open intervals are safer than a date-only upper bound: timestamp &gt;= start AND timestamp &lt; next_day captures the entire day without relying on fractional-second precision.</p><h3>Worked example</h3><pre><code>SELECT name, marks FROM students\nWHERE marks BETWEEN 76 AND 84\nORDER BY marks;</code></pre><h3>Expected result</h3><p>Charan 76, Anu 84. Both endpoints are included.</p><h3>Practice exercise</h3><p>Find enrollments in January 2026 using a half-open date interval.</p><details><summary>Solution / self-check</summary><pre><code>SELECT * FROM enrollments WHERE enrolled_on &gt;= '2026-01-01' AND enrolled_on &lt;\n  '2026-02-01';</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name, marks FROM students\nWHERE marks BETWEEN 76 AND 84\nORDER BY marks;",
+        "expected": "Charan 76, Anu 84. Both endpoints are included.",
+        "tasks": [
+          {
+            "prompt": "Find enrollments in January 2026 using a half-open date interval.",
+            "solution": "SELECT * FROM enrollments WHERE enrolled_on >= '2026-01-01' AND enrolled_on <\n  '2026-02-01';",
+            "starter": "SELECT name, marks FROM students\nWHERE marks BETWEEN 76 AND 84\nORDER BY marks;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name, marks FROM students\nWHERE marks BETWEEN 76 AND 84\nORDER BY marks;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Exploring the SQL IN Keyword Operator",
+      "module": "SQL Operators",
+      "page_start": 20,
+      "page_end": 20,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>IN tests whether a value matches any member of a list or one-column subquery. It replaces a sequence of OR equality predicates. NOT IN is hazardous when the list or subquery contains NULL: a nonmatching row may evaluate UNKNOWN. NOT EXISTS is often clearer for anti-joins because it checks whether matching rows exist. Use parameter placeholders rather than concatenating user-supplied list values in application SQL.</p><h3>Worked example</h3><pre><code>SELECT title FROM courses\nWHERE course_id IN (101, 103)\nORDER BY course_id;</code></pre><h3>Expected result</h3><p>SQL Basics and Data Modeling.</p><h3>Practice exercise</h3><p>Find students in departments 10 and 20 using IN.</p><details><summary>Solution / self-check</summary><pre><code>SELECT name FROM students WHERE dept_id IN (10, 20);</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT title FROM courses\nWHERE course_id IN (101, 103)\nORDER BY course_id;",
+        "expected": "SQL Basics and Data Modeling.",
+        "tasks": [
+          {
+            "prompt": "Find students in departments 10 and 20 using IN.",
+            "solution": "SELECT name FROM students WHERE dept_id IN (10, 20);",
+            "starter": "SELECT title FROM courses\nWHERE course_id IN (101, 103)\nORDER BY course_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT title FROM courses\nWHERE course_id IN (101, 103)\nORDER BY course_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "IS NULL and IS NOT NULL Operators in SQL",
+      "module": "SQL Operators",
+      "page_start": 21,
+      "page_end": 21,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>NULL represents missing, unknown or inapplicable information; it is not zero, false or an empty string. Use IS NULL and IS NOT NULL rather than = NULL or &lt;&gt; NULL. COALESCE can supply a display substitute, but the stored value remains missing. COUNT(column) ignores NULL, whereas COUNT(*) counts rows. Never replace all missing marks with zero without deciding whether that means absent, ungraded or actually scored zero.</p><h3>Worked example</h3><pre><code>SELECT name FROM students WHERE marks IS NULL;\nSELECT COUNT(*) AS total, COUNT(marks) AS graded\nFROM students;</code></pre><h3>Expected result</h3><p>Esha; total 5, graded 4.</p><h3>Practice exercise</h3><p>List only students with recorded marks.</p><details><summary>Solution / self-check</summary><pre><code>SELECT name, marks FROM students WHERE marks IS NOT NULL;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name FROM students WHERE marks IS NULL;\nSELECT COUNT(*) AS total, COUNT(marks) AS graded\nFROM students;",
+        "expected": "Esha; total 5, graded 4.",
+        "tasks": [
+          {
+            "prompt": "List only students with recorded marks.",
+            "solution": "SELECT name, marks FROM students WHERE marks IS NOT NULL;",
+            "starter": "SELECT name FROM students WHERE marks IS NULL;\nSELECT COUNT(*) AS total, COUNT(marks) AS graded\nFROM students;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name FROM students WHERE marks IS NULL;\nSELECT COUNT(*) AS total, COUNT(marks) AS graded\nFROM students;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Exploring SQL's LIKE and NOT LIKE Operators",
+      "module": "SQL Operators",
+      "page_start": 22,
+      "page_end": 22,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>LIKE performs pattern matching. Percent (%) matches zero or more characters; underscore (_) matches one character. Patterns match the entire string unless wildcards extend them. NOT LIKE excludes matching non-null values. MySQL collation determines case sensitivity; do not assume behavior across systems. A leading wildcard can prevent ordinary B-tree index range lookups. Escape literal wildcard characters with a chosen ESCAPE character when the pattern must match actual punctuation.</p><h3>Worked example</h3><pre><code>SELECT name FROM students\nWHERE name LIKE 'A%';\nSELECT name FROM students\nWHERE name LIKE '_a%';</code></pre><h3>Expected result</h3><p>First result Anu; second Bala. The second pattern requires 'a' in position two.</p><h3>Practice exercise</h3><p>Find course titles containing the word Data.</p><details><summary>Solution / self-check</summary><pre><code>SELECT title FROM courses WHERE title LIKE '%Data%';</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name FROM students\nWHERE name LIKE 'A%';\nSELECT name FROM students\nWHERE name LIKE '_a%';",
+        "expected": "First result Anu; second Bala. The second pattern requires 'a' in position two.",
+        "tasks": [
+          {
+            "prompt": "Find course titles containing the word Data.",
+            "solution": "SELECT title FROM courses WHERE title LIKE '%Data%';",
+            "starter": "SELECT name FROM students\nWHERE name LIKE 'A%';\nSELECT name FROM students\nWHERE name LIKE '_a%';",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name FROM students\nWHERE name LIKE 'A%';\nSELECT name FROM students\nWHERE name LIKE '_a%';",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "DISTINCT and UNIQUE Keywords in SQL",
+      "module": "SQL Operators",
+      "page_start": 23,
+      "page_end": 23,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>DISTINCT removes duplicate result rows based on the entire selected column combination. UNIQUE is usually a schema constraint, not a substitute for DISTINCT in MySQL SELECT. Oracle accepts UNIQUE as a SELECT synonym for DISTINCT, but this is not portable. DISTINCT does not delete rows or change table integrity. GROUP BY can also produce one row per grouping key and can calculate aggregates. Use DISTINCT only when the intended result is truly unique, not to hide an incorrect join.</p><h3>Worked example</h3><pre><code>SELECT DISTINCT dept_id FROM students\nORDER BY dept_id;</code></pre><h3>Expected result</h3><p>10 and 20, each shown once.</p><h3>Practice exercise</h3><p>Return the distinct student/course pairs from enrollments. Is DISTINCT necessary?</p><details><summary>Solution / self-check</summary><pre><code>SELECT DISTINCT student_id, course_id FROM enrollments; the composite primary key\n  already guarantees uniqueness.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT DISTINCT dept_id FROM students\nORDER BY dept_id;",
+        "expected": "10 and 20, each shown once.",
+        "tasks": [
+          {
+            "prompt": "Return the distinct student/course pairs from enrollments. Is DISTINCT necessary?",
+            "solution": "SELECT DISTINCT student_id, course_id FROM enrollments; the composite primary key\n  already guarantees uniqueness.",
+            "starter": "SELECT DISTINCT dept_id FROM students\nORDER BY dept_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT DISTINCT dept_id FROM students\nORDER BY dept_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Data Retrieval in SQL: Using Limit and Offset",
+      "module": "SQL Operators",
+      "page_start": 24,
+      "page_end": 24,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>MySQL LIMIT restricts returned rows; OFFSET skips a number of rows. Pagination needs a stable ordering, ideally including a unique tie-breaker. SQL Server and Oracle use other row-limiting forms; Oracle 12c+ supports OFFSET ... ROWS FETCH NEXT ... ROWS ONLY. Large offsets can be expensive and concurrent inserts may shift rows between pages. Keyset pagination uses the last seen ordered key and a WHERE predicate, often making later pages more efficient.</p><h3>Worked example</h3><pre><code>SELECT student_id, name FROM students\nORDER BY student_id\nLIMIT 2 OFFSET 2;</code></pre><h3>Expected result</h3><p>IDs 3 and 4: Charan and Diya (page two with two rows per page).</p><h3>Practice exercise</h3><p>Write a keyset query for the next two IDs after ID 2.</p><details><summary>Solution / self-check</summary><pre><code>SELECT student_id, name FROM students WHERE student_id &gt; 2 ORDER BY student_id LIMIT\n  2;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT student_id, name FROM students\nORDER BY student_id\nLIMIT 2 OFFSET 2;",
+        "expected": "IDs 3 and 4: Charan and Diya (page two with two rows per page).",
+        "tasks": [
+          {
+            "prompt": "Write a keyset query for the next two IDs after ID 2.",
+            "solution": "SELECT student_id, name FROM students WHERE student_id > 2 ORDER BY student_id LIMIT\n  2;",
+            "starter": "SELECT student_id, name FROM students\nORDER BY student_id\nLIMIT 2 OFFSET 2;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT student_id, name FROM students\nORDER BY student_id\nLIMIT 2 OFFSET 2;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Introduction to SQL Functions",
+      "module": "SQL Functions",
+      "page_start": 25,
+      "page_end": 25,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Functions accept inputs and return values. Scalar functions produce a value for each input row, whereas aggregate functions summarize a set of rows. Functions may be nested, so an inner result becomes the outer input. Some functions are deterministic for the same inputs; current-date and random functions depend on execution context. NULL behavior varies by function. Use aliases for calculated columns, and avoid wrapping indexed columns in functions in filters when an equivalent range predicate is possible.</p><h3>Worked example</h3><pre><code>SELECT name, UPPER(name) AS upper_name,\n       COALESCE(marks, 0) AS display_marks\nFROM students ORDER BY student_id;</code></pre><h3>Expected result</h3><p>Anu becomes ANU; Esha displays 0 without modifying her stored NULL mark.</p><h3>Practice exercise</h3><p>Return each name in lowercase and its character count.</p><details><summary>Solution / self-check</summary><pre><code>SELECT LOWER(name), CHAR_LENGTH(name) FROM students;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name, UPPER(name) AS upper_name,\n       COALESCE(marks, 0) AS display_marks\nFROM students ORDER BY student_id;",
+        "expected": "Anu becomes ANU; Esha displays 0 without modifying her stored NULL mark.",
+        "tasks": [
+          {
+            "prompt": "Return each name in lowercase and its character count.",
+            "solution": "SELECT LOWER(name), CHAR_LENGTH(name) FROM students;",
+            "starter": "SELECT name, UPPER(name) AS upper_name,\n       COALESCE(marks, 0) AS display_marks\nFROM students ORDER BY student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name, UPPER(name) AS upper_name,\n       COALESCE(marks, 0) AS display_marks\nFROM students ORDER BY student_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Continuing with MySQL String Functions",
+      "module": "SQL Functions",
+      "page_start": 26,
+      "page_end": 26,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>UPPER and LOWER change letter case; LENGTH returns byte length in MySQL, whereas CHAR_LENGTH returns characters. TRIM removes leading and trailing spaces by default; LTRIM and RTRIM remove spaces on one side. These operations are useful for display and cleaning imported data. Unicode characters can occupy multiple bytes, so use CHAR_LENGTH to enforce a human-facing character count, and use a suitable character set such as utf8mb4.</p><h3>Worked example</h3><pre><code>SELECT UPPER('sql') AS u, LOWER('SQL') AS l,\n       TRIM(' Anu ') AS clean,\n       CHAR_LENGTH('Anu') AS chars;</code></pre><h3>Expected result</h3><p>SQL, sql, Anu, 3.</p><h3>Practice exercise</h3><p>Clean and lowercase an input value ' College '.</p><details><summary>Solution / self-check</summary><pre><code>SELECT LOWER(TRIM('    College   ')); -- college</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT UPPER('sql') AS u, LOWER('SQL') AS l,\n       TRIM(' Anu ') AS clean,\n       CHAR_LENGTH('Anu') AS chars;",
+        "expected": "SQL, sql, Anu, 3.",
+        "tasks": [
+          {
+            "prompt": "Clean and lowercase an input value ' College '.",
+            "solution": "SELECT LOWER(TRIM('    College   ')); -- college",
+            "starter": "SELECT UPPER('sql') AS u, LOWER('SQL') AS l, TRIM(' Anu ') AS clean, LENGTH('Anu') AS chars;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT UPPER('sql') AS u, LOWER('SQL') AS l, TRIM(' Anu ') AS clean, LENGTH('Anu') AS chars;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Mastering CONCAT for Data Concatenation",
+      "module": "SQL Functions",
+      "page_start": 27,
+      "page_end": 27,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>CONCAT combines strings in the given order. MySQL converts compatible non-string values to strings, but CONCAT returns NULL if any argument is NULL. CONCAT_WS inserts a separator and skips NULL arguments after the separator. Use COALESCE for explicit placeholders. Concatenated values are useful in display labels; do not store redundant full labels when component values already exist. Never confuse string concatenation for display with constructing executable SQL from untrusted input.</p><h3>Worked example</h3><pre><code>SELECT CONCAT(name, ' (#', student_id, ')') AS label\nFROM students WHERE student_id = 1;\nSELECT CONCAT_WS(' / ', 'SQL', NULL, 'Lab');</code></pre><h3>Expected result</h3><p>Anu (#1); SQL / Lab.</p><h3>Practice exercise</h3><p>Display Esha's name and mark as 'Esha: ungraded'.</p><details><summary>Solution / self-check</summary><pre><code>SELECT CONCAT(name, ': ', COALESCE(CAST(marks AS CHAR), 'ungraded')) FROM students\n  WHERE student_id = 5;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT CONCAT(name, ' (#', student_id, ')') AS label\nFROM students WHERE student_id = 1;\nSELECT CONCAT_WS(' / ', 'SQL', NULL, 'Lab');",
+        "expected": "Anu (#1); SQL / Lab.",
+        "tasks": [
+          {
+            "prompt": "Display Esha's name and mark as 'Esha: ungraded'.",
+            "solution": "SELECT CONCAT(name, ': ', COALESCE(CAST(marks AS CHAR), 'ungraded')) FROM students\n  WHERE student_id = 5;",
+            "starter": "SELECT CONCAT(name, ' (#', student_id, ')') AS label\nFROM students WHERE student_id = 1;\nSELECT CONCAT_WS(' / ', 'SQL', NULL, 'Lab');",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT CONCAT(name, ' (#', student_id, ')') AS label\nFROM students WHERE student_id = 1;\nSELECT CONCAT_WS(' / ', 'SQL', NULL, 'Lab');",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Continuing Our Journey with SQL String Functions",
+      "module": "SQL Functions",
+      "page_start": 28,
+      "page_end": 28,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>SUBSTRING extracts part of a string using a one-based starting position and an optional length. LEFT and RIGHT return a specified number of characters from the respective ends. LOCATE finds the first position of a substring and returns zero if it is absent. In MySQL negative SUBSTRING positions count from the end. These functions support parsing structured identifiers, but avoid using them to split a poorly designed database field into multiple relational attributes.</p><h3>Worked example</h3><pre><code>SELECT SUBSTRING('CC-SQL-101', 4, 3) AS code,\n       LEFT('College', 3) AS prefix,\n       RIGHT('CC-SQL-101', 3) AS suffix,\n       LOCATE('SQL', 'CC-SQL-101') AS pos;</code></pre><h3>Expected result</h3><p>SQL, Col, 101, 4.</p><h3>Practice exercise</h3><p>Extract the first two letters and final two letters of 'Database'.</p><details><summary>Solution / self-check</summary><pre><code>SELECT LEFT('Database',2), RIGHT('Database',2); -- Da, se</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT SUBSTRING('CC-SQL-101', 4, 3) AS code,\n       LEFT('College', 3) AS prefix,\n       RIGHT('CC-SQL-101', 3) AS suffix,\n       LOCATE('SQL', 'CC-SQL-101') AS pos;",
+        "expected": "SQL, Col, 101, 4.",
+        "tasks": [
+          {
+            "prompt": "Extract the first two letters and final two letters of 'Database'.",
+            "solution": "SELECT LEFT('Database',2), RIGHT('Database',2); -- Da, se",
+            "starter": "SELECT substr('CC-SQL-101',4,3) AS code, substr('College',1,3) AS prefix, substr('CC-SQL-101',-3) AS suffix, instr('CC-SQL-101','SQL') AS pos;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT substr('CC-SQL-101',4,3) AS code, substr('College',1,3) AS prefix, substr('CC-SQL-101',-3) AS suffix, instr('CC-SQL-101','SQL') AS pos;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Expanding Our Knowledge of SQL String Functions",
+      "module": "SQL Functions",
+      "page_start": 29,
+      "page_end": 29,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>REPLACE substitutes every occurrence of a substring; MySQL REPLACE uses case-sensitive matching. INSERT(str,pos,len,newstr) replaces a segment at a position and is different from the INSERT statement used for rows. LPAD and RPAD pad to a target character length and truncate when the original is longer. Use padding to format codes for display, not as a replacement for numeric primary keys. Validate the final length when exporting fixed-width data.</p><h3>Worked example</h3><pre><code>SELECT REPLACE('SQL-Basics', '-', ' ') AS label,\n       LPAD('7', 4, '0') AS code,\n       INSERT('CC-OLD', 4, 3, 'NEW') AS changed;</code></pre><h3>Expected result</h3><p>SQL Basics, 0007, CC-NEW.</p><h3>Practice exercise</h3><p>Produce a five-character display code for student ID 12.</p><details><summary>Solution / self-check</summary><pre><code>SELECT LPAD('12', 5, '0'); -- 00012</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT REPLACE('SQL-Basics', '-', ' ') AS label,\n       LPAD('7', 4, '0') AS code,\n       INSERT('CC-OLD', 4, 3, 'NEW') AS changed;",
+        "expected": "SQL Basics, 0007, CC-NEW.",
+        "tasks": [
+          {
+            "prompt": "Produce a five-character display code for student ID 12.",
+            "solution": "SELECT LPAD('12', 5, '0'); -- 00012",
+            "starter": "SELECT substr('0000' || '7',-4) AS code;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT substr('0000' || '7',-4) AS code;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Further Mastery of String Functions in SQL",
+      "module": "SQL Functions",
+      "page_start": 30,
+      "page_end": 30,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>REPEAT repeats a string, REVERSE reverses character order and SPACE creates spaces. SUBSTRING_INDEX extracts content before or after a specified count of delimiters; a negative count works from the right. STRCMP compares strings under the applicable collation and returns -1, 0 or 1. Use regular expressions when simple LIKE patterns are insufficient; REGEXP_LIKE is available in modern MySQL. These tools help transform values, but robust parsing should account for malformed input.</p><h3>Worked example</h3><pre><code>SELECT REPEAT('*', 4) AS stars,\n       REVERSE('SQL') AS reversed,\n       SUBSTRING_INDEX('CSE/2026/001', '/', -1) AS serial;</code></pre><h3>Expected result</h3><p>****, LQS, 001.</p><h3>Practice exercise</h3><p>Extract CSE from 'CSE/2026/001' and test whether 'SQL101' starts with letters followed by digits.</p><details><summary>Solution / self-check</summary><pre><code>SELECT SUBSTRING_INDEX('CSE/2026/001','/',1),\n  REGEXP_LIKE('SQL101','^[A-Za-z]+[0-9]+$');</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT REPEAT('*', 4) AS stars,\n       REVERSE('SQL') AS reversed,\n       SUBSTRING_INDEX('CSE/2026/001', '/', -1) AS serial;",
+        "expected": "****, LQS, 001.",
+        "tasks": [
+          {
+            "prompt": "Extract CSE from 'CSE/2026/001' and test whether 'SQL101' starts with letters followed by digits.",
+            "solution": "SELECT SUBSTRING_INDEX('CSE/2026/001','/',1),\n  REGEXP_LIKE('SQL101','^[A-Za-z]+[0-9]+$');",
+            "starter": "SELECT substr('CSE/2026/001',-3) AS serial;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT substr('CSE/2026/001',-3) AS serial;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Mastering Number Functions in SQL",
+      "module": "SQL Functions",
+      "page_start": 31,
+      "page_end": 31,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>ABS returns magnitude; ROUND rounds to a requested decimal precision; CEIL and FLOOR return the nearest integers above and below. MOD returns a remainder; POWER and SQRT compute powers and roots. TRUNCATE discards digits without rounding. Use DECIMAL for financial amounts and explicit precision for reports; floating-point numbers can introduce approximation. Guard division by zero with NULLIF and avoid rounding intermediate values unless required by a business rule.</p><h3>Worked example</h3><pre><code>SELECT ABS(-12), ROUND(83.567, 2),\n       CEIL(4.2), FLOOR(4.8), MOD(19, 4),\n       TRUNCATE(83.567, 2);</code></pre><h3>Expected result</h3><p>12, 83.57, 5, 4, 3, 83.56.</p><h3>Practice exercise</h3><p>Calculate the square root of 81 and the number of 10-seat rooms needed for 43 students.</p><details><summary>Solution / self-check</summary><pre><code>SELECT SQRT(81), CEIL(43 / 10); -- 9, 5</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT ABS(-12), ROUND(83.567, 2),\n       CEIL(4.2), FLOOR(4.8), MOD(19, 4),\n       TRUNCATE(83.567, 2);",
+        "expected": "12, 83.57, 5, 4, 3, 83.56.",
+        "tasks": [
+          {
+            "prompt": "Calculate the square root of 81 and the number of 10-seat rooms needed for 43 students.",
+            "solution": "SELECT SQRT(81), CEIL(43 / 10); -- 9, 5",
+            "starter": "SELECT ABS(-12), ROUND(83.567,2), CEIL(4.2), FLOOR(4.8), MOD(19,4), CAST(83.567*100 AS INTEGER)/100.0;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT ABS(-12), ROUND(83.567,2), CEIL(4.2), FLOOR(4.8), MOD(19,4), CAST(83.567*100 AS INTEGER)/100.0;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Date and Time Functions in SQL",
+      "module": "SQL Functions",
+      "page_start": 32,
+      "page_end": 32,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>DATE stores a calendar date; DATETIME stores date and time without automatic timezone conversion in MySQL, while TIMESTAMP has session-time-zone conversion behavior. CURDATE and NOW return current date and date/time; YEAR, MONTH and DAY extract parts. DATE_ADD shifts a date, DATEDIFF subtracts date portions in days, and DATE_FORMAT formats output. Use ISO-style dates and unambiguous time zones for application events. For indexed date filters, prefer ranges to functions applied to the stored column.</p><h3>Worked example</h3><pre><code>SELECT DATE_ADD('2026-01-10', INTERVAL 7 DAY) AS due,\n       DATEDIFF('2026-01-20','2026-01-10') AS days,\n       DATE_FORMAT('2026-01-10','%d-%m-%Y') AS label;</code></pre><h3>Expected result</h3><p>2026-01-17; 10; 10-01-2026.</p><h3>Practice exercise</h3><p>Find enrollments occurring in February 2026 without wrapping enrolled_on in MONTH().</p><details><summary>Solution / self-check</summary><pre><code>SELECT * FROM enrollments WHERE enrolled_on &gt;= '2026-02-01' AND enrolled_on &lt;\n  '2026-03-01';</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT DATE_ADD('2026-01-10', INTERVAL 7 DAY) AS due,\n       DATEDIFF('2026-01-20','2026-01-10') AS days,\n       DATE_FORMAT('2026-01-10','%d-%m-%Y') AS label;",
+        "expected": "2026-01-17; 10; 10-01-2026.",
+        "tasks": [
+          {
+            "prompt": "Find enrollments occurring in February 2026 without wrapping enrolled_on in MONTH().",
+            "solution": "SELECT * FROM enrollments WHERE enrolled_on >= '2026-02-01' AND enrolled_on <\n  '2026-03-01';",
+            "starter": "SELECT date('2026-01-10','+7 days') AS due, julianday('2026-01-20')-julianday('2026-01-10') AS days, strftime('%d-%m-%Y','2026-01-10') AS label;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT date('2026-01-10','+7 days') AS due, julianday('2026-01-20')-julianday('2026-01-10') AS days, strftime('%d-%m-%Y','2026-01-10') AS label;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Control Flow Functions in SQL",
+      "module": "SQL Functions",
+      "page_start": 33,
+      "page_end": 33,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>CASE chooses a result using ordered conditions and returns ELSE when none match; without ELSE the result is NULL. A searched CASE tests predicates, while a simple CASE compares an expression against alternatives. MySQL IF evaluates a condition; IFNULL replaces NULL; COALESCE returns the first non-null expression; NULLIF returns NULL when two expressions compare equal. CASE is portable and preferred for multi-branch business rules. Order overlapping conditions from the most specific to the broadest.</p><h3>Worked example</h3><pre><code>SELECT name, CASE\n  WHEN marks IS NULL THEN 'Ungraded'\n  WHEN marks &gt;= 80 THEN 'Distinction'\n  WHEN marks &gt;= 60 THEN 'Pass'\n  ELSE 'Needs support' END AS result\nFROM students ORDER BY student_id;</code></pre><h3>Expected result</h3><p>Anu Distinction; Bala Pass; Charan Pass; Diya Distinction; Esha Ungraded.</p><h3>Practice exercise</h3><p>Label recorded marks below 70 as Review, other recorded marks as OK, and NULL as Pending.</p><details><summary>Solution / self-check</summary><pre><code>SELECT name, CASE WHEN marks IS NULL THEN 'Pending' WHEN marks &lt; 70 THEN 'Review'\n  ELSE 'OK' END FROM students;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name, CASE\n  WHEN marks IS NULL THEN 'Ungraded'\n  WHEN marks >= 80 THEN 'Distinction'\n  WHEN marks >= 60 THEN 'Pass'\n  ELSE 'Needs support' END AS result\nFROM students ORDER BY student_id;",
+        "expected": "Anu Distinction; Bala Pass; Charan Pass; Diya Distinction; Esha Ungraded.",
+        "tasks": [
+          {
+            "prompt": "Label recorded marks below 70 as Review, other recorded marks as OK, and NULL as Pending.",
+            "solution": "SELECT name, CASE WHEN marks IS NULL THEN 'Pending' WHEN marks < 70 THEN 'Review'\n  ELSE 'OK' END FROM students;",
+            "starter": "SELECT name, CASE\n  WHEN marks IS NULL THEN 'Ungraded'\n  WHEN marks >= 80 THEN 'Distinction'\n  WHEN marks >= 60 THEN 'Pass'\n  ELSE 'Needs support' END AS result\nFROM students ORDER BY student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name, CASE\n  WHEN marks IS NULL THEN 'Ungraded'\n  WHEN marks >= 80 THEN 'Distinction'\n  WHEN marks >= 60 THEN 'Pass'\n  ELSE 'Needs support' END AS result\nFROM students ORDER BY student_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Multi-Row Functions in SQL",
+      "module": "SQL Functions",
+      "page_start": 34,
+      "page_end": 34,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Aggregate functions summarize input rows. COUNT(*) counts rows; COUNT(column) counts non-null values; SUM and AVG ignore NULL; MIN and MAX return extrema. With no input rows COUNT returns zero and most other aggregates return NULL. COUNT(DISTINCT column) counts unique non-null values. A group query returns one aggregate per group; a window function retains individual rows and computes a value over a related set. Avoid averaging averages unless each group has equal weight.</p><h3>Worked example</h3><pre><code>SELECT COUNT(*) AS n, COUNT(marks) AS graded,\n       SUM(marks) AS total, AVG(marks) AS mean,\n       MIN(marks) AS low, MAX(marks) AS high\nFROM students;</code></pre><h3>Expected result</h3><p>5, 4, 315, 78.75, 64, 91.</p><h3>Practice exercise</h3><p>Count distinct departments and calculate the average only for department 10.</p><details><summary>Solution / self-check</summary><pre><code>SELECT COUNT(DISTINCT dept_id) FROM students; SELECT AVG(marks) FROM students WHERE\n  dept_id = 10; -- 2; 74</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT COUNT(*) AS n, COUNT(marks) AS graded,\n       SUM(marks) AS total, AVG(marks) AS mean,\n       MIN(marks) AS low, MAX(marks) AS high\nFROM students;",
+        "expected": "5, 4, 315, 78.75, 64, 91.",
+        "tasks": [
+          {
+            "prompt": "Count distinct departments and calculate the average only for department 10.",
+            "solution": "SELECT COUNT(DISTINCT dept_id) FROM students; SELECT AVG(marks) FROM students WHERE\n  dept_id = 10; -- 2; 74",
+            "starter": "SELECT COUNT(*) AS n, COUNT(marks) AS graded,\n       SUM(marks) AS total, AVG(marks) AS mean,\n       MIN(marks) AS low, MAX(marks) AS high\nFROM students;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT COUNT(*) AS n, COUNT(marks) AS graded,\n       SUM(marks) AS total, AVG(marks) AS mean,\n       MIN(marks) AS low, MAX(marks) AS high\nFROM students;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "The Dual Table in Oracle",
+      "module": "SQL in Oracle",
+      "page_start": 35,
+      "page_end": 35,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Oracle supplies DUAL as a convenient one-row table for evaluating expressions, constants and functions without reading a business table. Traditional Oracle SQL uses SELECT expression FROM dual; newer Oracle releases permit omission of FROM in some cases, but DUAL remains broadly compatible. It is not a place to store application records. Run Oracle examples in a separate Oracle schema using an Oracle client. Unlike MySQL, Oracle does not use USE database to switch schemas in the same manner.</p><h3>Worked example</h3><pre><code>-- Oracle\nSELECT 12 * 4 AS total, 'CC Learning' AS label\nFROM dual;\nSELECT SYSDATE AS server_date FROM dual;</code></pre><h3>Expected result</h3><p>One row with total 48 and label CC Learning. The date depends on the Oracle server clock.</p><h3>Practice exercise</h3><p>Evaluate 20 + 15 and display the current database server date.</p><details><summary>Solution / self-check</summary><pre><code>SELECT 20 + 15 AS total, SYSDATE AS server_date FROM dual;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "Oracle",
+        "original": "-- Oracle\nSELECT 12 * 4 AS total, 'CC Learning' AS label\nFROM dual;\nSELECT SYSDATE AS server_date FROM dual;",
+        "expected": "One row with total 48 and label CC Learning. The date depends on the Oracle server clock.",
+        "tasks": [
+          {
+            "prompt": "Evaluate 20 + 15 and display the current database server date.",
+            "solution": "SELECT 20 + 15 AS total, SYSDATE AS server_date FROM dual;",
+            "starter": "SELECT 12*4 AS total, 'CC Learning' AS label; SELECT date('now') AS current_date;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT 12*4 AS total, 'CC Learning' AS label; SELECT date('now') AS current_date;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Oracle SQL Functions",
+      "module": "SQL in Oracle",
+      "page_start": 36,
+      "page_end": 36,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Oracle uses UPPER, LOWER, LENGTH, SUBSTR, INSTR, TRIM, ROUND and numeric functions. Concatenation commonly uses ||; Oracle CONCAT accepts two arguments, unlike MySQL's variadic CONCAT. Oracle DATE contains date and time to seconds; SYSDATE returns the database server date/time, while CURRENT_DATE uses the session time zone. ADD_MONTHS shifts by calendar months and TRUNC(date) can remove time. Use explicit format masks for conversions so results are not dependent on session locale.</p><h3>Worked example</h3><pre><code>-- Oracle\nSELECT SUBSTR('Database', 1, 4) AS part,\n       INSTR('CC-SQL', 'SQL') AS pos,\n       'CC' || ' Learning' AS label,\n       TO_CHAR(ADD_MONTHS(DATE '2026-01-15', 1),\n               'YYYY-MM-DD') AS next_month\nFROM dual;</code></pre><h3>Expected result</h3><p>Data, 4, CC Learning, 2026-02-15.</p><h3>Practice exercise</h3><p>Return the last three characters of 'Oracle' and round 7.568 to two decimal places.</p><details><summary>Solution / self-check</summary><pre><code>SELECT SUBSTR('Oracle', -3), ROUND(7.568, 2) FROM dual; -- cle, 7.57</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "Oracle",
+        "original": "-- Oracle\nSELECT SUBSTR('Database', 1, 4) AS part,\n       INSTR('CC-SQL', 'SQL') AS pos,\n       'CC' || ' Learning' AS label,\n       TO_CHAR(ADD_MONTHS(DATE '2026-01-15', 1),\n               'YYYY-MM-DD') AS next_month\nFROM dual;",
+        "expected": "Data, 4, CC Learning, 2026-02-15.",
+        "tasks": [
+          {
+            "prompt": "Return the last three characters of 'Oracle' and round 7.568 to two decimal places.",
+            "solution": "SELECT SUBSTR('Oracle', -3), ROUND(7.568, 2) FROM dual; -- cle, 7.57",
+            "starter": "SELECT substr('Database',1,4) AS part, instr('CC-SQL','SQL') AS pos, 'CC' || ' Learning' AS label, date('2026-01-15','+1 month') AS next_month;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT substr('Database',1,4) AS part, instr('CC-SQL','SQL') AS pos, 'CC' || ' Learning' AS label, date('2026-01-15','+1 month') AS next_month;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Control Flow and Conversion Functions in Oracle",
+      "module": "SQL in Oracle",
+      "page_start": 37,
+      "page_end": 37,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Oracle supports CASE and COALESCE, plus NVL (two arguments), NVL2 (different results depending on NULL), and DECODE (equality-based mapping). Oracle treats zero-length character strings as NULL in typical SQL character contexts. TO_CHAR formats dates and numbers; TO_DATE and TO_NUMBER explicitly convert text. Use format masks and validated input to avoid conversion errors. Prefer CASE for portability and use compatible result types to avoid unintended implicit conversions.</p><h3>Worked example</h3><pre><code>-- Oracle\nSELECT NVL(CAST(NULL AS NUMBER), 0) AS score,\n       DECODE('CSE','CSE','Computing','Other') AS dept,\n       TO_CHAR(TO_DATE('15-02-2026','DD-MM-YYYY'),\n               'YYYY-MM-DD') AS iso_date\nFROM dual;</code></pre><h3>Expected result</h3><p>0, Computing, 2026-02-15.</p><h3>Practice exercise</h3><p>Convert '125' to a number and add 25; replace a null label with Pending.</p><details><summary>Solution / self-check</summary><pre><code>SELECT TO_NUMBER('125') + 25, NVL(CAST(NULL AS VARCHAR2(20)), 'Pending') FROM dual;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "Oracle",
+        "original": "-- Oracle\nSELECT NVL(CAST(NULL AS NUMBER), 0) AS score,\n       DECODE('CSE','CSE','Computing','Other') AS dept,\n       TO_CHAR(TO_DATE('15-02-2026','DD-MM-YYYY'),\n               'YYYY-MM-DD') AS iso_date\nFROM dual;",
+        "expected": "0, Computing, 2026-02-15.",
+        "tasks": [
+          {
+            "prompt": "Convert '125' to a number and add 25; replace a null label with Pending.",
+            "solution": "SELECT TO_NUMBER('125') + 25, NVL(CAST(NULL AS VARCHAR2(20)), 'Pending') FROM dual;",
+            "starter": "SELECT coalesce(NULL,0) AS score, CASE 'CSE' WHEN 'CSE' THEN 'Computing' ELSE 'Other' END AS dept;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT coalesce(NULL,0) AS score, CASE 'CSE' WHEN 'CSE' THEN 'Computing' ELSE 'Other' END AS dept;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Group By Clause",
+      "module": "Structuring Data with SQL",
+      "page_start": 38,
+      "page_end": 38,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>GROUP BY partitions rows by common grouping values. Aggregates then summarize each group. WHERE filters input rows before grouping, while HAVING filters aggregate groups. Select grouped columns or aggregate expressions; MySQL's ONLY_FULL_GROUP_BY also allows columns functionally dependent on grouped keys. NULL grouping values form one group. Add ORDER BY for deterministic results. Avoid grouping by a label if several distinct entities can share that label.</p><h3>Worked example</h3><pre><code>SELECT dept_id, COUNT(*) AS students_count,\n       AVG(marks) AS avg_marks\nFROM students\nGROUP BY dept_id\nORDER BY dept_id;</code></pre><h3>Expected result</h3><p>Department 10: 3 students, average 74; department 20: 2 students, average 83.5.</p><h3>Practice exercise</h3><p>Return only departments with at least three students.</p><details><summary>Solution / self-check</summary><pre><code>SELECT dept_id, COUNT(*) FROM students GROUP BY dept_id HAVING COUNT(*) &gt;= 3; -- 10,\n  3</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT dept_id, COUNT(*) AS students_count,\n       AVG(marks) AS avg_marks\nFROM students\nGROUP BY dept_id\nORDER BY dept_id;",
+        "expected": "Department 10: 3 students, average 74; department 20: 2 students, average 83.5.",
+        "tasks": [
+          {
+            "prompt": "Return only departments with at least three students.",
+            "solution": "SELECT dept_id, COUNT(*) FROM students GROUP BY dept_id HAVING COUNT(*) >= 3; -- 10,\n  3",
+            "starter": "SELECT dept_id, COUNT(*) AS students_count,\n       AVG(marks) AS avg_marks\nFROM students\nGROUP BY dept_id\nORDER BY dept_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT dept_id, COUNT(*) AS students_count,\n       AVG(marks) AS avg_marks\nFROM students\nGROUP BY dept_id\nORDER BY dept_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Advanced SQL Queries Using All Select Clauses",
+      "module": "Structuring Data with SQL",
+      "page_start": 39,
+      "page_end": 39,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A typical query is written SELECT, FROM/JOIN, WHERE, GROUP BY, HAVING, ORDER BY and LIMIT. Logical processing starts with FROM and joins, filters rows, groups and filters groups, computes select results, orders and limits output. Physical execution may differ. Common table expressions (WITH) give intermediate results names. UNION combines compatible result sets removing duplicates; UNION ALL retains them. Window functions such as ROW_NUMBER can rank records without collapsing them.</p><h3>Worked example</h3><pre><code>SELECT dept_id, COUNT(*) AS graded, AVG(marks) AS avg_mark\nFROM students\nWHERE marks IS NOT NULL\nGROUP BY dept_id\nHAVING AVG(marks) &gt;= 75\nORDER BY avg_mark DESC\nLIMIT 1;</code></pre><h3>Expected result</h3><p>Department 20, 2 graded students, average 83.5.</p><h3>Practice exercise</h3><p>Rank graded students from highest marks using ROW_NUMBER and a stable ID tie-breaker.</p><details><summary>Solution / self-check</summary><pre><code>SELECT name, marks, ROW_NUMBER() OVER (ORDER BY marks DESC, student_id) AS rn FROM\n  students WHERE marks IS NOT NULL;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT dept_id, COUNT(*) AS graded, AVG(marks) AS avg_mark\nFROM students\nWHERE marks IS NOT NULL\nGROUP BY dept_id\nHAVING AVG(marks) >= 75\nORDER BY avg_mark DESC\nLIMIT 1;",
+        "expected": "Department 20, 2 graded students, average 83.5.",
+        "tasks": [
+          {
+            "prompt": "Rank graded students from highest marks using ROW_NUMBER and a stable ID tie-breaker.",
+            "solution": "SELECT name, marks, ROW_NUMBER() OVER (ORDER BY marks DESC, student_id) AS rn FROM\n  students WHERE marks IS NOT NULL;",
+            "starter": "SELECT dept_id, COUNT(*) AS graded, AVG(marks) AS avg_mark\nFROM students\nWHERE marks IS NOT NULL\nGROUP BY dept_id\nHAVING AVG(marks) >= 75\nORDER BY avg_mark DESC\nLIMIT 1;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT dept_id, COUNT(*) AS graded, AVG(marks) AS avg_mark\nFROM students\nWHERE marks IS NOT NULL\nGROUP BY dept_id\nHAVING AVG(marks) >= 75\nORDER BY avg_mark DESC\nLIMIT 1;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Mastering Subqueries in SQL",
+      "module": "Structuring Data with SQL",
+      "page_start": 40,
+      "page_end": 40,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A subquery is a SELECT nested within another statement. Scalar subqueries must return at most one row and one column; IN accepts a one-column set. A correlated subquery refers to the outer query; EXISTS tests whether a matching row is present. A derived table appears in FROM and needs an alias in MySQL. ANY and ALL compare against sets. Use NOT EXISTS for missing relationships rather than NOT IN when NULL may occur. Compare query plans instead of assuming joins are always faster.</p><h3>Worked example</h3><pre><code>SELECT name, marks FROM students\nWHERE marks &gt; (SELECT AVG(marks) FROM students)\nORDER BY student_id;\nSELECT s.name FROM students s\nWHERE NOT EXISTS (SELECT 1 FROM enrollments e\n                  WHERE e.student_id = s.student_id);</code></pre><h3>Expected result</h3><p>Anu and Diya exceed the average. Esha has no enrollment.</p><h3>Practice exercise</h3><p>Find courses with at least one enrollment using EXISTS.</p><details><summary>Solution / self-check</summary><pre><code>SELECT c.title FROM courses c WHERE EXISTS (SELECT 1 FROM enrollments e WHERE\n  e.course_id = c.course_id);</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT name, marks FROM students\nWHERE marks > (SELECT AVG(marks) FROM students)\nORDER BY student_id;\nSELECT s.name FROM students s\nWHERE NOT EXISTS (SELECT 1 FROM enrollments e\n                  WHERE e.student_id = s.student_id);",
+        "expected": "Anu and Diya exceed the average. Esha has no enrollment.",
+        "tasks": [
+          {
+            "prompt": "Find courses with at least one enrollment using EXISTS.",
+            "solution": "SELECT c.title FROM courses c WHERE EXISTS (SELECT 1 FROM enrollments e WHERE\n  e.course_id = c.course_id);",
+            "starter": "SELECT name, marks FROM students\nWHERE marks > (SELECT AVG(marks) FROM students)\nORDER BY student_id;\nSELECT s.name FROM students s\nWHERE NOT EXISTS (SELECT 1 FROM enrollments e\n                  WHERE e.student_id = s.student_id);",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT name, marks FROM students\nWHERE marks > (SELECT AVG(marks) FROM students)\nORDER BY student_id;\nSELECT s.name FROM students s\nWHERE NOT EXISTS (SELECT 1 FROM enrollments e\n                  WHERE e.student_id = s.student_id);",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Mastering SQL Joins",
+      "module": "Structuring Data with SQL",
+      "page_start": 41,
+      "page_end": 41,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>INNER JOIN returns matching rows; LEFT JOIN retains all left rows and supplies NULL for missing right values; RIGHT JOIN reverses the preserved side. FULL OUTER JOIN is supported in Oracle but not directly in MySQL; simulate it with a left join plus unmatched right rows using UNION ALL. CROSS JOIN creates a Cartesian product. A self-join compares rows of one table. Keep optional-side filters in ON when unmatched left rows must remain. Join on the correct key to avoid inflated counts.</p><h3>Worked example</h3><pre><code>SELECT s.name, COUNT(e.course_id) AS courses_count\nFROM students s\nLEFT JOIN enrollments e ON e.student_id = s.student_id\nGROUP BY s.student_id, s.name\nORDER BY s.student_id;</code></pre><h3>Expected result</h3><p>Anu 2, Bala 1, Charan 1, Diya 2, Esha 0. COUNT of the right-side key avoids counting missing matches.</p><h3>Practice exercise</h3><p>Show each course title with its number of enrollments, including empty courses.</p><details><summary>Solution / self-check</summary><pre><code>SELECT c.title, COUNT(e.student_id) FROM courses c LEFT JOIN enrollments e ON\n  e.course_id = c.course_id GROUP BY c.course_id, c.title;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT s.name, COUNT(e.course_id) AS courses_count\nFROM students s\nLEFT JOIN enrollments e ON e.student_id = s.student_id\nGROUP BY s.student_id, s.name\nORDER BY s.student_id;",
+        "expected": "Anu 2, Bala 1, Charan 1, Diya 2, Esha 0. COUNT of the right-side key avoids counting missing matches.",
+        "tasks": [
+          {
+            "prompt": "Show each course title with its number of enrollments, including empty courses.",
+            "solution": "SELECT c.title, COUNT(e.student_id) FROM courses c LEFT JOIN enrollments e ON\n  e.course_id = c.course_id GROUP BY c.course_id, c.title;",
+            "starter": "SELECT s.name, COUNT(e.course_id) AS courses_count\nFROM students s\nLEFT JOIN enrollments e ON e.student_id = s.student_id\nGROUP BY s.student_id, s.name\nORDER BY s.student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT s.name, COUNT(e.course_id) AS courses_count\nFROM students s\nLEFT JOIN enrollments e ON e.student_id = s.student_id\nGROUP BY s.student_id, s.name\nORDER BY s.student_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Commanding SQL",
+      "module": "SQL Commands",
+      "page_start": 42,
+      "page_end": 42,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>SQL commands work at different levels: CREATE, ALTER and DROP define objects; INSERT, UPDATE and DELETE change data; SELECT reads data; COMMIT and ROLLBACK control transactions; GRANT and REVOKE control privileges. TRUNCATE removes all rows and in MySQL causes an implicit commit, unlike transactional DELETE on InnoDB. Always inspect the target database and preview the WHERE condition before modifying records. Run commands in a disposable practice schema, keep backups, and avoid using administrator accounts for everyday application access.</p><h3>Worked example</h3><pre><code>SELECT DATABASE();\nSELECT name, marks FROM students\nWHERE student_id = 2;\nSTART TRANSACTION;\nUPDATE students SET marks = 70 WHERE student_id = 2;\nROLLBACK;</code></pre><h3>Expected result</h3><p>Bala begins with 64 marks. The update temporarily changes it to 70, and rollback restores 64.</p><h3>Practice exercise</h3><p>Which command changes a column definition? Which permanently confirms an open transaction?</p><details><summary>Solution / self-check</summary><pre><code>ALTER TABLE; COMMIT.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SELECT DATABASE();\nSELECT name, marks FROM students\nWHERE student_id = 2;\nSTART TRANSACTION;\nUPDATE students SET marks = 70 WHERE student_id = 2;\nROLLBACK;",
+        "expected": "Bala begins with 64 marks. The update temporarily changes it to 70, and rollback restores 64.",
+        "tasks": [
+          {
+            "prompt": "Which command changes a column definition? Which permanently confirms an open transaction?",
+            "solution": "ALTER TABLE; COMMIT.",
+            "starter": "BEGIN; UPDATE students SET marks=70 WHERE student_id=2; SELECT name,marks FROM students WHERE student_id=2; ROLLBACK; SELECT marks FROM students WHERE student_id=2;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "BEGIN; UPDATE students SET marks=70 WHERE student_id=2; SELECT name,marks FROM students WHERE student_id=2; ROLLBACK; SELECT marks FROM students WHERE student_id=2;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Mastering Data Definition Language (DDL) Commands",
+      "module": "SQL Commands",
+      "page_start": 43,
+      "page_end": 43,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>DDL creates and changes schema objects. CREATE TABLE defines columns and constraints; ALTER TABLE adds, modifies or removes definitions; DROP TABLE removes the object and its data; TRUNCATE TABLE empties it. MySQL DDL commonly commits implicitly, so a normal ROLLBACK will not undo it. Use a migration plan, inspect dependent objects, back up data and test the change on a separate database. The following sandbox table is independent of the shared dataset.</p><h3>Worked example</h3><pre><code>CREATE TABLE ddl_demo (id INT PRIMARY KEY);\nALTER TABLE ddl_demo ADD title VARCHAR(100);\nALTER TABLE ddl_demo MODIFY title VARCHAR(150);\nDESCRIBE ddl_demo;\nDROP TABLE ddl_demo;</code></pre><h3>Expected result</h3><p>The table briefly has id and title (VARCHAR(150)); the final command removes it. Re-run from the beginning only after successful cleanup.</p><h3>Practice exercise</h3><p>Create a table called lab_rooms with an integer primary key and a required room name.</p><details><summary>Solution / self-check</summary><pre><code>CREATE TABLE lab_rooms (room_id INT PRIMARY KEY, room_name VARCHAR(50) NOT NULL);</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "CREATE TABLE ddl_demo (id INT PRIMARY KEY);\nALTER TABLE ddl_demo ADD title VARCHAR(100);\nALTER TABLE ddl_demo MODIFY title VARCHAR(150);\nDESCRIBE ddl_demo;\nDROP TABLE ddl_demo;",
+        "expected": "The table briefly has id and title (VARCHAR(150)); the final command removes it. Re-run from the beginning only after successful cleanup.",
+        "tasks": [
+          {
+            "prompt": "Create a table called lab_rooms with an integer primary key and a required room name.",
+            "solution": "CREATE TABLE lab_rooms (room_id INT PRIMARY KEY, room_name VARCHAR(50) NOT NULL);",
+            "starter": "CREATE TABLE ddl_demo(id INT PRIMARY KEY); ALTER TABLE ddl_demo ADD COLUMN title VARCHAR(100); SELECT sql FROM sqlite_schema WHERE name='ddl_demo'; DROP TABLE ddl_demo;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "CREATE TABLE ddl_demo(id INT PRIMARY KEY); ALTER TABLE ddl_demo ADD COLUMN title VARCHAR(100); SELECT sql FROM sqlite_schema WHERE name='ddl_demo'; DROP TABLE ddl_demo;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Data Manipulation Language (DML) Commands",
+      "module": "SQL Commands",
+      "page_start": 44,
+      "page_end": 44,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>INSERT adds rows, UPDATE modifies matching rows, and DELETE removes matching rows. Specify column names in INSERT to avoid relying on physical column order. UPDATE and DELETE without WHERE can affect every row, so preview the target with SELECT first. INSERT INTO ... SELECT copies query results into an appropriate table. InnoDB permits transactional changes to be rolled back before commit. Foreign keys and other constraints are still enforced on DML.</p><h3>Worked example</h3><pre><code>START TRANSACTION;\nINSERT INTO students(student_id,name,dept_id,marks)\nVALUES (90,'Lab Student',10,70);\nUPDATE students SET marks = 75 WHERE student_id = 90;\nSELECT marks FROM students WHERE student_id = 90;\nDELETE FROM students WHERE student_id = 90;\nROLLBACK;</code></pre><h3>Expected result</h3><p>The SELECT returns 75. No ID 90 remains after the transaction. The shared seed rows stay unchanged.</p><h3>Practice exercise</h3><p>Change Charan's score to 80 within a transaction, then undo it.</p><details><summary>Solution / self-check</summary><pre><code>START TRANSACTION; UPDATE students SET marks=80 WHERE student_id=3; ROLLBACK;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "START TRANSACTION;\nINSERT INTO students(student_id,name,dept_id,marks)\nVALUES (90,'Lab Student',10,70);\nUPDATE students SET marks = 75 WHERE student_id = 90;\nSELECT marks FROM students WHERE student_id = 90;\nDELETE FROM students WHERE student_id = 90;\nROLLBACK;",
+        "expected": "The SELECT returns 75. No ID 90 remains after the transaction. The shared seed rows stay unchanged.",
+        "tasks": [
+          {
+            "prompt": "Change Charan's score to 80 within a transaction, then undo it.",
+            "solution": "START TRANSACTION; UPDATE students SET marks=80 WHERE student_id=3; ROLLBACK;",
+            "starter": "BEGIN;\nINSERT INTO students(student_id,name,dept_id,marks)\nVALUES (90,'Lab Student',10,70);\nUPDATE students SET marks = 75 WHERE student_id = 90;\nSELECT marks FROM students WHERE student_id = 90;\nDELETE FROM students WHERE student_id = 90;\nROLLBACK;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "BEGIN;\nINSERT INTO students(student_id,name,dept_id,marks)\nVALUES (90,'Lab Student',10,70);\nUPDATE students SET marks = 75 WHERE student_id = 90;\nSELECT marks FROM students WHERE student_id = 90;\nDELETE FROM students WHERE student_id = 90;\nROLLBACK;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Transaction Control Language (TCL) Commands",
+      "module": "SQL Commands",
+      "page_start": 45,
+      "page_end": 45,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A transaction is a unit of work. START TRANSACTION begins explicit work in MySQL; COMMIT confirms it; ROLLBACK discards uncommitted changes; SAVEPOINT marks a point for partial undo. ACID isolation levels balance concurrency against anomalies such as dirty reads, non-repeatable reads and phantoms. InnoDB uses locking and multiversion concurrency control. SELECT ... FOR UPDATE can lock selected rows in a transaction when coordinating a write. Keep transactions short and retry safely after a deadlock. DDL may implicitly commit, so do not mix it into rollback demonstrations.</p><h3>Worked example</h3><pre><code>START TRANSACTION;\nUPDATE students SET marks = 85 WHERE student_id = 1;\nSAVEPOINT before_second;\nUPDATE students SET marks = 65 WHERE student_id = 2;\nROLLBACK TO SAVEPOINT before_second;\nSELECT marks FROM students WHERE student_id IN (1,2)\nORDER BY student_id;\nROLLBACK;</code></pre><h3>Expected result</h3><p>85 and 64 appear before the final rollback. After it, the original marks 84 and 64 are restored.</p><h3>Practice exercise</h3><p>What would happen if COMMIT replaced the final ROLLBACK?</p><details><summary>Solution / self-check</summary><pre><code>Anu's 85 would persist while Bala remains at 64; the savepoint rollback already undid the second\nupdate.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "START TRANSACTION;\nUPDATE students SET marks = 85 WHERE student_id = 1;\nSAVEPOINT before_second;\nUPDATE students SET marks = 65 WHERE student_id = 2;\nROLLBACK TO SAVEPOINT before_second;\nSELECT marks FROM students WHERE student_id IN (1,2)\nORDER BY student_id;\nROLLBACK;",
+        "expected": "85 and 64 appear before the final rollback. After it, the original marks 84 and 64 are restored.",
+        "tasks": [
+          {
+            "prompt": "What would happen if COMMIT replaced the final ROLLBACK?",
+            "solution": "Anu's 85 would persist while Bala remains at 64; the savepoint rollback already undid the second\nupdate.",
+            "starter": "BEGIN;\nUPDATE students SET marks = 85 WHERE student_id = 1;\nSAVEPOINT before_second;\nUPDATE students SET marks = 65 WHERE student_id = 2;\nROLLBACK TO SAVEPOINT before_second;\nSELECT marks FROM students WHERE student_id IN (1,2)\nORDER BY student_id;\nROLLBACK;"
+          }
+        ],
+        "demo": "BEGIN;\nUPDATE students SET marks = 85 WHERE student_id = 1;\nSAVEPOINT before_second;\nUPDATE students SET marks = 65 WHERE student_id = 2;\nROLLBACK TO SAVEPOINT before_second;\nSELECT marks FROM students WHERE student_id IN (1,2)\nORDER BY student_id;\nROLLBACK;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Navigating Data Control Language (DCL)",
+      "module": "SQL Commands",
+      "page_start": 46,
+      "page_end": 46,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>GRANT assigns privileges and REVOKE removes them. Least privilege means each account receives only the access necessary for its role. A read-only student reporting account should not have DROP, UPDATE or administrator privileges. MySQL accounts include a host component, such as 'reader'@'localhost'. Create accounts using an authorized administrator, use a strong unique password and keep credentials outside source code. Roles can group privileges for multiple accounts. Never grant broad privileges simply to fix an application error.</p><h3>Worked example</h3><pre><code>-- MySQL administrator; replace the password placeholder.\nCREATE USER 'cc_reader'@'localhost'\nIDENTIFIED BY '&lt;your-strong-unique-password&gt;';\nGRANT SELECT ON cc_learning.students\nTO 'cc_reader'@'localhost';\nSHOW GRANTS FOR 'cc_reader'@'localhost';\nREVOKE SELECT ON cc_learning.students\nFROM 'cc_reader'@'localhost';</code></pre><h3>Expected result</h3><p>The grant permits reading students only; after revoke it is removed. Account creation and grant require administrator privileges.</p><h3>Practice exercise</h3><p>Which privilege lets a report read courses but not edit them?</p><details><summary>Solution / self-check</summary><pre><code>GRANT SELECT ON cc_learning.courses TO 'cc_reader'@'localhost'; -- administrator only</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "-- MySQL administrator; replace the password placeholder.\nCREATE USER 'cc_reader'@'localhost'\nIDENTIFIED BY '<your-strong-unique-password>';\nGRANT SELECT ON cc_learning.students\nTO 'cc_reader'@'localhost';\nSHOW GRANTS FOR 'cc_reader'@'localhost';\nREVOKE SELECT ON cc_learning.students\nFROM 'cc_reader'@'localhost';",
+        "expected": "The grant permits reading students only; after revoke it is removed. Account creation and grant require administrator privileges.",
+        "tasks": [
+          {
+            "prompt": "Which privilege lets a report read courses but not edit them?",
+            "solution": "GRANT SELECT ON cc_learning.courses TO 'cc_reader'@'localhost'; -- administrator only"
+          }
+        ],
+        "demo_label": "Original dialect requires a local MySQL or Oracle client; use the separate SQLite workspace for compatible practice."
+      }
+    },
+    {
+      "title": "Database Objects Introduction & Views",
+      "module": "Database Objects & Advanced SQL Topics",
+      "page_start": 47,
+      "page_end": 47,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>Database objects include tables, views, indexes, routines, triggers and, in some systems, sequences and synonyms. A view is a named query that behaves like a virtual table; ordinary views do not store an independent copy of result rows. Views simplify repeated joins and may expose only selected columns. Some views are updatable, but aggregate views generally are not. A view is not automatically a security boundary; check underlying privileges and execution security settings. Materialized views store results in products that support them; MySQL has no native materialized-view object.</p><h3>Worked example</h3><pre><code>CREATE OR REPLACE VIEW graded_students AS\nSELECT student_id, name, marks\nFROM students WHERE marks IS NOT NULL;\nSELECT * FROM graded_students ORDER BY student_id;</code></pre><h3>Expected result</h3><p>Four graded students appear. Esha is excluded; changes to underlying data are reflected on subsequent reads.</p><h3>Practice exercise</h3><p>Create a view showing each department and number of students.</p><details><summary>Solution / self-check</summary><pre><code>CREATE OR REPLACE VIEW department_counts AS SELECT dept_id, COUNT(*) AS n FROM\n  students GROUP BY dept_id;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "CREATE OR REPLACE VIEW graded_students AS\nSELECT student_id, name, marks\nFROM students WHERE marks IS NOT NULL;\nSELECT * FROM graded_students ORDER BY student_id;",
+        "expected": "Four graded students appear. Esha is excluded; changes to underlying data are reflected on subsequent reads.",
+        "tasks": [
+          {
+            "prompt": "Create a view showing each department and number of students.",
+            "solution": "CREATE OR REPLACE VIEW department_counts AS SELECT dept_id, COUNT(*) AS n FROM\n  students GROUP BY dept_id;",
+            "starter": "CREATE VIEW graded_students AS\nSELECT student_id, name, marks\nFROM students WHERE marks IS NOT NULL;\nSELECT * FROM graded_students ORDER BY student_id;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "CREATE VIEW graded_students AS\nSELECT student_id, name, marks\nFROM students WHERE marks IS NOT NULL;\nSELECT * FROM graded_students ORDER BY student_id;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Simplifying Database Management with Synonyms",
+      "module": "Database Objects & Advanced SQL Topics",
+      "page_start": 48,
+      "page_end": 48,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>An Oracle synonym is an alternative name for an object such as a table or view, optionally in another schema. Private synonyms belong to a schema; public synonyms are visible more broadly. A synonym does not grant permission to the target, and the object can still be invalid or missing. Use a private synonym when an application needs a stable name for a qualified object. MySQL has no native CREATE SYNONYM statement; a view may cover some table abstraction use cases, but is not equivalent to a general synonym.</p><h3>Worked example</h3><pre><code>-- Oracle: use a dedicated practice schema.\nCREATE TABLE ora_courses (course_id NUMBER PRIMARY KEY,\n  title VARCHAR2(100));\nINSERT INTO ora_courses VALUES (101, 'SQL Basics');\nCOMMIT;\nCREATE SYNONYM course_catalog FOR ora_courses;\nSELECT * FROM course_catalog;</code></pre><h3>Expected result</h3><p>101, SQL Basics. The synonym resolves to ora_courses; CREATE SYNONYM privilege is required.</p><h3>Practice exercise</h3><p>Remove the alias without deleting its target table.</p><details><summary>Solution / self-check</summary><pre><code>DROP SYNONYM course_catalog; -- Oracle only</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "Oracle",
+        "original": "-- Oracle: use a dedicated practice schema.\nCREATE TABLE ora_courses (course_id NUMBER PRIMARY KEY,\n  title VARCHAR2(100));\nINSERT INTO ora_courses VALUES (101, 'SQL Basics');\nCOMMIT;\nCREATE SYNONYM course_catalog FOR ora_courses;\nSELECT * FROM course_catalog;",
+        "expected": "101, SQL Basics. The synonym resolves to ora_courses; CREATE SYNONYM privilege is required.",
+        "tasks": [
+          {
+            "prompt": "Remove the alias without deleting its target table.",
+            "solution": "DROP SYNONYM course_catalog; -- Oracle only",
+            "sql_solution": true
+          }
+        ],
+        "demo_label": "Original dialect requires a local MySQL or Oracle client; use the separate SQLite workspace for compatible practice."
+      }
+    },
+    {
+      "title": "Understanding Sequences in SQL",
+      "module": "Database Objects & Advanced SQL Topics",
+      "page_start": 49,
+      "page_end": 49,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A sequence generates numeric values independently of a table. Oracle CREATE SEQUENCE defines start and increment; NEXTVAL advances the generator and CURRVAL returns the current session's previously obtained value. Sequences can have gaps due to rollback, caching or concurrency; they do not provide gap-free invoice numbers. MySQL generally uses AUTO_INCREMENT on a table column instead of a native standalone sequence. Generated identifiers should be treated as opaque keys, not as counts of records.</p><h3>Worked example</h3><pre><code>-- Oracle, first execution in a fresh schema\nCREATE SEQUENCE course_seq START WITH 200 INCREMENT BY 1;\nSELECT course_seq.NEXTVAL FROM dual;\nSELECT course_seq.CURRVAL FROM dual;\nSELECT course_seq.NEXTVAL FROM dual;</code></pre><h3>Expected result</h3><p>200, 200, 201 on first use without concurrent calls. CURRVAL needs a prior NEXTVAL in the same session.</p><h3>Practice exercise</h3><p>Define a MySQL auto-generated primary key for a new table.</p><details><summary>Solution / self-check</summary><pre><code>CREATE TABLE auto_demo (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(100));</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "Oracle",
+        "original": "-- Oracle, first execution in a fresh schema\nCREATE SEQUENCE course_seq START WITH 200 INCREMENT BY 1;\nSELECT course_seq.NEXTVAL FROM dual;\nSELECT course_seq.CURRVAL FROM dual;\nSELECT course_seq.NEXTVAL FROM dual;",
+        "expected": "200, 200, 201 on first use without concurrent calls. CURRVAL needs a prior NEXTVAL in the same session.",
+        "tasks": [
+          {
+            "prompt": "Define a MySQL auto-generated primary key for a new table.",
+            "solution": "CREATE TABLE auto_demo (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(100));",
+            "starter": "CREATE TABLE auto_demo(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT); INSERT INTO auto_demo(title) VALUES ('SQL Basics'),('Web Design'); SELECT * FROM auto_demo;",
+            "sql_solution": true
+          }
+        ],
+        "demo": "CREATE TABLE auto_demo(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT); INSERT INTO auto_demo(title) VALUES ('SQL Basics'),('Web Design'); SELECT * FROM auto_demo;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Stored Procedures in SQL",
+      "module": "Database Objects & Advanced SQL Topics",
+      "page_start": 50,
+      "page_end": 50,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A stored procedure is a named server-side routine that can accept IN, OUT and INOUT parameters in MySQL. It can encapsulate repeated operations and can return result sets. CALL invokes it. In the mysql command-line client or compatible script editor, DELIMITER changes statement parsing so semicolons inside BEGIN/END are not treated as the end of CREATE PROCEDURE. DELIMITER is a client instruction, not SQL sent to the server. Validate parameters and privileges; routines should not build unsafe dynamic SQL.</p><h3>Worked example</h3><pre><code>DELIMITER //\nCREATE PROCEDURE dept_students(IN p_dept INT)\nBEGIN\n  SELECT name, marks FROM students\n  WHERE dept_id = p_dept ORDER BY student_id;\nEND//\nDELIMITER ;\nCALL dept_students(20);</code></pre><h3>Expected result</h3><p>Charan 76 and Diya 91. Create the routine once; drop it before redefining it.</p><h3>Practice exercise</h3><p>How can you call the routine for department 10?</p><details><summary>Solution / self-check</summary><pre><code>CALL dept_students(10); -- Anu, Bala, Esha</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "DELIMITER //\nCREATE PROCEDURE dept_students(IN p_dept INT)\nBEGIN\n  SELECT name, marks FROM students\n  WHERE dept_id = p_dept ORDER BY student_id;\nEND//\nDELIMITER ;\nCALL dept_students(20);",
+        "expected": "Charan 76 and Diya 91. Create the routine once; drop it before redefining it.",
+        "tasks": [
+          {
+            "prompt": "How can you call the routine for department 10?",
+            "solution": "CALL dept_students(10); -- Anu, Bala, Esha"
+          }
+        ],
+        "demo_label": "Original dialect requires a local MySQL or Oracle client; use the separate SQLite workspace for compatible practice."
+      }
+    },
+    {
+      "title": "Indexes in SQL",
+      "module": "Database Objects & Advanced SQL Topics",
+      "page_start": 51,
+      "page_end": 51,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>An index is an auxiliary structure that helps the engine find rows. InnoDB commonly uses B-tree indexes; a primary key is clustered, and secondary indexes reference primary-key values. Composite indexes support leftmost prefixes, so column order matters. Indexes speed some reads but consume space and add write overhead. Use EXPLAIN to inspect possible keys, chosen access and estimated rows. A tiny table may be scanned even with an index. Use workload evidence rather than indexing every column.</p><h3>Worked example</h3><pre><code>CREATE INDEX idx_students_dept_marks\nON students(dept_id, marks);\nEXPLAIN SELECT name, marks FROM students\nWHERE dept_id = 10 AND marks &gt;= 70;\nSHOW INDEX FROM students;</code></pre><h3>Expected result</h3><p>The index is listed. EXPLAIN may choose it or a scan depending on estimates; the actual matching student is Anu.</p><h3>Practice exercise</h3><p>Would the index (dept_id, marks) usually support a search on marks alone as a leftmost-prefix range?</p><details><summary>Solution / self-check</summary><pre><code>No. A marks-first index might suit that workload; verify with EXPLAIN and representative data.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "CREATE INDEX idx_students_dept_marks\nON students(dept_id, marks);\nEXPLAIN SELECT name, marks FROM students\nWHERE dept_id = 10 AND marks >= 70;\nSHOW INDEX FROM students;",
+        "expected": "The index is listed. EXPLAIN may choose it or a scan depending on estimates; the actual matching student is Anu.",
+        "tasks": [
+          {
+            "prompt": "Would the index (dept_id, marks) usually support a search on marks alone as a leftmost-prefix range?",
+            "solution": "No. A marks-first index might suit that workload; verify with EXPLAIN and representative data.",
+            "starter": "CREATE INDEX idx_students_dept_marks ON students(dept_id,marks); EXPLAIN QUERY PLAN SELECT name,marks FROM students WHERE dept_id=10 AND marks>=70; SELECT name,marks FROM students WHERE dept_id=10 AND marks>=70;"
+          }
+        ],
+        "demo": "CREATE INDEX idx_students_dept_marks ON students(dept_id,marks); EXPLAIN QUERY PLAN SELECT name,marks FROM students WHERE dept_id=10 AND marks>=70; SELECT name,marks FROM students WHERE dept_id=10 AND marks>=70;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Triggers in SQL",
+      "module": "Database Objects & Advanced SQL Topics",
+      "page_start": 52,
+      "page_end": 52,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A trigger runs automatically for an INSERT, UPDATE or DELETE event on a table. MySQL row triggers run BEFORE or AFTER each affected row. NEW refers to incoming row values and OLD refers to prior values where available. Triggers can enforce specialized rules or write audit records, but hidden side effects make debugging harder. Prefer declarative constraints for simple rules. In transactional tables, trigger-written records participate in the same transaction as the triggering change. Avoid excessive work in a row trigger.</p><h3>Worked example</h3><pre><code>CREATE TABLE mark_audit (audit_id INT AUTO_INCREMENT PRIMARY KEY,\n  student_id INT, old_marks INT, new_marks INT);\nDELIMITER //\nCREATE TRIGGER audit_marks AFTER UPDATE ON students\nFOR EACH ROW BEGIN\n  IF NOT (OLD.marks &lt;=&gt; NEW.marks) THEN\n    INSERT INTO mark_audit(student_id,old_marks,new_marks)\n    VALUES (OLD.student_id,OLD.marks,NEW.marks);\n  END IF;\nEND//\nDELIMITER ;\nSTART TRANSACTION;\nUPDATE students SET marks=85 WHERE student_id=1;\nSELECT * FROM mark_audit;\nROLLBACK;</code></pre><h3>Expected result</h3><p>The audit row records 84 to 85 for student 1, then rollback removes the update and its audit row (InnoDB).</p><h3>Practice exercise</h3><p>Remove the trigger without removing the audit table.</p><details><summary>Solution / self-check</summary><pre><code>DROP TRIGGER audit_marks;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "CREATE TABLE mark_audit (audit_id INT AUTO_INCREMENT PRIMARY KEY,\n  student_id INT, old_marks INT, new_marks INT);\nDELIMITER //\nCREATE TRIGGER audit_marks AFTER UPDATE ON students\nFOR EACH ROW BEGIN\n  IF NOT (OLD.marks <=> NEW.marks) THEN\n    INSERT INTO mark_audit(student_id,old_marks,new_marks)\n    VALUES (OLD.student_id,OLD.marks,NEW.marks);\n  END IF;\nEND//\nDELIMITER ;\nSTART TRANSACTION;\nUPDATE students SET marks=85 WHERE student_id=1;\nSELECT * FROM mark_audit;\nROLLBACK;",
+        "expected": "The audit row records 84 to 85 for student 1, then rollback removes the update and its audit row (InnoDB).",
+        "tasks": [
+          {
+            "prompt": "Remove the trigger without removing the audit table.",
+            "solution": "DROP TRIGGER audit_marks;",
+            "sql_solution": true
+          }
+        ],
+        "demo_label": "Original dialect requires a local MySQL or Oracle client; use the separate SQLite workspace for compatible practice."
+      }
+    },
+    {
+      "title": "Creating Database Objects Using Database Clients",
+      "module": "Database Objects & Advanced SQL Topics",
+      "page_start": 53,
+      "page_end": 53,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A graphical client provides a schema browser, query editor, execution result grid and object inspection. In MySQL Workbench or another compatible client, open the connection, select cc_learning, open a new SQL tab, execute one CREATE statement and refresh the schema tree. Inspect object definitions before editing, save SQL scripts separately and use a transaction for DML. In an Oracle client, choose the Oracle connection and current schema instead. GUI actions generate SQL too; review it before applying destructive changes.</p><h3>Worked example</h3><pre><code>SHOW FULL TABLES;\nSHOW CREATE VIEW graded_students;\nSHOW INDEX FROM students;\nSHOW TRIGGERS;\nSHOW PROCEDURE STATUS WHERE Db = 'cc_learning';</code></pre><h3>Expected result</h3><p>The client returns object metadata for the preceding examples. If a prior object was dropped, it will not appear.</p><h3>Practice exercise</h3><p>Create a practice view using the editor, refresh the Views folder, and inspect its SQL.</p><details><summary>Solution / self-check</summary><pre><code>CREATE VIEW course_titles AS SELECT course_id,title FROM courses; SHOW CREATE VIEW\n  course_titles;</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "SHOW FULL TABLES;\nSHOW CREATE VIEW graded_students;\nSHOW INDEX FROM students;\nSHOW TRIGGERS;\nSHOW PROCEDURE STATUS WHERE Db = 'cc_learning';",
+        "expected": "The client returns object metadata for the preceding examples. If a prior object was dropped, it will not appear.",
+        "tasks": [
+          {
+            "prompt": "Create a practice view using the editor, refresh the Views folder, and inspect its SQL.",
+            "solution": "CREATE VIEW course_titles AS SELECT course_id,title FROM courses; SHOW CREATE VIEW\n  course_titles;",
+            "starter": "SELECT type,name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%';",
+            "sql_solution": true
+          }
+        ],
+        "demo": "SELECT type,name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%';",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Dependencies & Anomalies in DBMS",
+      "module": "Database Design and Optimization",
+      "page_start": 54,
+      "page_end": 54,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>A functional dependency X -&gt; Y means rows agreeing on X must also agree on Y. A candidate key is a minimal attribute set that determines the full row. A partial dependency occurs when a non-prime attribute depends on part of a composite candidate key; a transitive dependency can occur when a non-key determinant determines another non-key attribute. Redundancy causes update anomalies (multiple copies must change), insertion anomalies (one fact requires unrelated data) and deletion anomalies (removing one fact loses another). Analyze business rules, not merely accidental patterns in small samples.</p><h3>Worked example</h3><pre><code>-- Example of a deliberately denormalized report\nSELECT s.student_id, s.name, d.dept_name,\n       c.course_id, c.title\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id;</code></pre><h3>Expected result</h3><p>A report repeats names and titles for multiple enrollments. It is safe as a derived result, but storing it as the sole authoritative table duplicates facts.</p><h3>Practice exercise</h3><p>Identify dependencies in a stored record (student_id, course_id, student_name, course_title, enrolled_on).</p><details><summary>Solution / self-check</summary><pre><code>student_id -&gt; student_name; course_id -&gt; course_title; (student_id, course_id) -&gt; enrolled_on. Store\nstudent, course and enrollment separately.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "-- Example of a deliberately denormalized report\nSELECT s.student_id, s.name, d.dept_name,\n       c.course_id, c.title\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id;",
+        "expected": "A report repeats names and titles for multiple enrollments. It is safe as a derived result, but storing it as the sole authoritative table duplicates facts.",
+        "tasks": [
+          {
+            "prompt": "Identify dependencies in a stored record (student_id, course_id, student_name, course_title, enrolled_on).",
+            "solution": "student_id -> student_name; course_id -> course_title; (student_id, course_id) -> enrolled_on. Store\nstudent, course and enrollment separately.",
+            "starter": "-- Example of a deliberately denormalized report\nSELECT s.student_id, s.name, d.dept_name,\n       c.course_id, c.title\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id;"
+          }
+        ],
+        "demo": "-- Example of a deliberately denormalized report\nSELECT s.student_id, s.name, d.dept_name,\n       c.course_id, c.title\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "Mastering ER Diagrams",
+      "module": "Database Design and Optimization",
+      "page_start": 55,
+      "page_end": 55,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>An entity-relationship diagram models entities, attributes, keys and relationship cardinalities. Identify independent entities before drawing connectors. For each one-to-many relationship, the foreign key belongs on the many side. A many-to-many relationship becomes an associative entity such as Enrollment, with foreign keys to both parents. Optional relationships use nullable foreign keys when appropriate; mandatory participation requires NOT NULL, although a minimum of one child per parent may need an additional business rule. A conceptual ER model becomes a logical schema and then physical tables and indexes.</p><h3>Worked example</h3><pre><code>-- Identify links in the implemented schema\nSELECT TABLE_NAME, COLUMN_NAME, REFERENCED_TABLE_NAME\nFROM information_schema.KEY_COLUMN_USAGE\nWHERE TABLE_SCHEMA='cc_learning'\n  AND REFERENCED_TABLE_NAME IS NOT NULL\nORDER BY TABLE_NAME, COLUMN_NAME;</code></pre><h3>Expected result</h3><p>The shared schema lists students -&gt; departments and enrollments -&gt; students/courses (plus any practice foreign keys created earlier).</p><h3>Practice exercise</h3><p>Model students and clubs, allowing each student to join several clubs.</p><details><summary>Solution / self-check</summary><pre><code>Student(student_id PK), Club(club_id PK), Membership(student_id PK/FK, club_id PK/FK,\njoined_on). Both parents have one-to-many links to Membership.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "-- Identify links in the implemented schema\nSELECT TABLE_NAME, COLUMN_NAME, REFERENCED_TABLE_NAME\nFROM information_schema.KEY_COLUMN_USAGE\nWHERE TABLE_SCHEMA='cc_learning'\n  AND REFERENCED_TABLE_NAME IS NOT NULL\nORDER BY TABLE_NAME, COLUMN_NAME;",
+        "expected": "The shared schema lists students -> departments and enrollments -> students/courses (plus any practice foreign keys created earlier).",
+        "tasks": [
+          {
+            "prompt": "Model students and clubs, allowing each student to join several clubs.",
+            "solution": "Student(student_id PK), Club(club_id PK), Membership(student_id PK/FK, club_id PK/FK,\njoined_on). Both parents have one-to-many links to Membership.",
+            "starter": "SELECT name,sql FROM sqlite_schema WHERE type='table' ORDER BY name;"
+          }
+        ],
+        "demo": "SELECT name,sql FROM sqlite_schema WHERE type='table' ORDER BY name;",
+        "demo_label": "Added SQLite adaptation — original handbook SQL is above"
+      }
+    },
+    {
+      "title": "Normalization",
+      "module": "Database Design and Optimization",
+      "page_start": 56,
+      "page_end": 56,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3><p>First normal form (1NF) avoids repeating groups and keeps one value per attribute in the chosen domain. Second normal form (2NF) requires 1NF and no partial dependencies of non-prime attributes on candidate keys. Third normal form (3NF) requires every nontrivial FD X -&gt; A to have X as a superkey or A as a prime attribute. BCNF requires every nontrivial determinant to be a superkey. Decompose for lossless joins and aim to preserve dependencies. 4NF addresses independent multivalued dependencies; 5NF addresses nontrivial join dependencies. Denormalize only deliberately, with measured workload benefit and a consistency strategy.</p><h3>Worked example</h3><pre><code>-- 3NF design: keep facts about each entity separate.\nSELECT s.name, d.dept_name, c.title, e.enrolled_on\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id\nORDER BY s.student_id, c.course_id;</code></pre><h3>Expected result</h3><p>Six enrollment rows reconstruct the report from normalized tables without storing duplicated department and course descriptions in enrollment.</p><h3>Practice exercise</h3><p>Normalize (student_id, student_name, dept_id, dept_name) with student_id as key.</p><details><summary>Solution / self-check</summary><pre><code>Students(student_id PK, student_name, dept_id FK); Departments(dept_id PK, dept_name). dept_id\n-&gt; dept_name is separated, removing the transitive dependency.</code></pre></details>",
+      "practice": {
+        "type": "sql",
+        "dialect": "MySQL 8.x",
+        "original": "-- 3NF design: keep facts about each entity separate.\nSELECT s.name, d.dept_name, c.title, e.enrolled_on\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id\nORDER BY s.student_id, c.course_id;",
+        "expected": "Six enrollment rows reconstruct the report from normalized tables without storing duplicated department and course descriptions in enrollment.",
+        "tasks": [
+          {
+            "prompt": "Normalize (student_id, student_name, dept_id, dept_name) with student_id as key.",
+            "solution": "Students(student_id PK, student_name, dept_id FK); Departments(dept_id PK, dept_name). dept_id\n-> dept_name is separated, removing the transitive dependency.",
+            "starter": "-- 3NF design: keep facts about each entity separate.\nSELECT s.name, d.dept_name, c.title, e.enrolled_on\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id\nORDER BY s.student_id, c.course_id;"
+          }
+        ],
+        "demo": "-- 3NF design: keep facts about each entity separate.\nSELECT s.name, d.dept_name, c.title, e.enrolled_on\nFROM enrollments e\nJOIN students s ON s.student_id=e.student_id\nJOIN departments d ON d.dept_id=s.dept_id\nJOIN courses c ON c.course_id=e.course_id\nORDER BY s.student_id, c.course_id;",
+        "demo_label": "Handbook example (SQLite-compatible syntax)"
+      }
+    },
+    {
+      "title": "College enrollment management",
+      "module": "Applied labs and assessment",
+      "page_start": 57,
+      "page_end": 57,
+      "duration": "Self-paced",
+      "content": "<pre style=\"white-space:pre-wrap\">Goal: design a small relational system that tracks departments, students, courses and course\nenrollment. Use the shared database and extend it without duplicating source facts.\n\nER diagram / logical model\n  DEPARTMENTS                                        STUDENTS\n  PK dept_id                                1:N      PK student_id\n  dept_name                                          FK dept_id\n                                                     name, marks\n\n\n                                                                            1:N\n\n\n  COURSES                                            ENROLLMENTS\n  PK course_id                              1:N      PK/FK student_id\n  title, fee                                         PK/FK course_id\n                                                     enrolled_on\n\n\n\nImplementation milestones\n1. Verify the primary keys and foreign keys using SHOW CREATE TABLE.\n2. Create a report returning every student and the number of enrollments.\n3. Produce a course popularity report, including courses with no enrollments.\n4. Add a view for graded students and document read-only access requirements.\n5. Test a duplicate enrollment and an invalid foreign key; confirm both fail.\n6. Use EXPLAIN on a query and explain whether an additional index is justified.\n\nAcceptance criteria\nThe seed dataset contains five students, four courses and six enrollment rows. The reports must\npreserve Esha and Cloud Basics even though they have no enrollments. No test should\npermanently modify the seed data.</pre>",
+      "practice": {
+        "type": "sql",
+        "demo": "SELECT s.name, COUNT(e.course_id) AS courses_count\nFROM students s LEFT JOIN enrollments e ON e.student_id=s.student_id\nGROUP BY s.student_id,s.name ORDER BY s.student_id;",
+        "tasks": [
+          {
+            "prompt": "Complete the implementation milestones and verify the acceptance criteria.",
+            "solution": "Compare your work with the reporting and query challenges in the next chapter.",
+            "starter": "SELECT s.name, COUNT(e.course_id) AS courses_count\nFROM students s LEFT JOIN enrollments e ON e.student_id=s.student_id\nGROUP BY s.student_id,s.name ORDER BY s.student_id;"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reporting and query challenges",
+      "module": "Applied labs and assessment",
+      "page_start": 58,
+      "page_end": 58,
+      "duration": "Self-paced",
+      "content": "<pre style=\"white-space:pre-wrap\">Report A / popularity by course\n SELECT c.title, COUNT(e.student_id) AS learners\n FROM courses c LEFT JOIN enrollments e\n   ON c.course_id=e.course_id\n GROUP BY c.course_id,c.title\n ORDER BY learners DESC,c.course_id;\n\n\n\n Course                                                                        Learners\n\n SQL Basics                                                                    3\n\n Data Modeling                                                                 2\n\n Web Design                                                                    1\n\n Cloud Basics                                                                  0\n\n\nReport B / department score dashboard\n SELECT d.dept_name, COUNT(s.student_id) AS total,\n        COUNT(s.marks) AS graded, AVG(s.marks) AS avg_mark\n FROM departments d LEFT JOIN students s\n   ON d.dept_id=s.dept_id\n GROUP BY d.dept_id,d.dept_name;\n\n\n\nComputer Science: total 3, graded 2, mean 74. Electronics: total 2, graded 2, mean 83.5.\n\nChallenge / independently implement\nAdd a report of students with no enrollments using NOT EXISTS. Then list the two highest graded\nstudents. For an application, parameterize a department filter instead of concatenating text into\nSQL.\n\n SELECT s.name FROM students s WHERE NOT EXISTS\n  (SELECT 1 FROM enrollments e WHERE e.student_id=s.student_id);\n SELECT name,marks FROM students WHERE marks IS NOT NULL\n ORDER BY marks DESC,student_id LIMIT 2;\n\n\n\nExpected: Esha; Diya 91 and Anu 84. In application code, use your database driver’s parameter\nbinding API and validate inputs.</pre>",
+      "practice": {
+        "type": "sql",
+        "demo": "SELECT c.title, COUNT(e.student_id) AS learners\n FROM courses c LEFT JOIN enrollments e\n   ON c.course_id=e.course_id\n GROUP BY c.course_id,c.title\n ORDER BY learners DESC,c.course_id;",
+        "tasks": [
+          {
+            "prompt": "Build a report of students with no enrollments, then list the two highest graded students.",
+            "solution": "SELECT s.name FROM students s WHERE NOT EXISTS\n  (SELECT 1 FROM enrollments e WHERE e.student_id=s.student_id);\n SELECT name,marks FROM students WHERE marks IS NOT NULL\n ORDER BY marks DESC,student_id LIMIT 2;",
+            "starter": "SELECT name FROM students;",
+            "sql_solution": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "Knowledge and practical test",
+      "module": "Applied labs and assessment",
+      "page_start": 59,
+      "page_end": 59,
+      "duration": "Self-paced",
+      "content": "<pre style=\"white-space:pre-wrap\">Suggested duration: 60 minutes. Total: 50 marks. Answer without using the solution page; use the\nshared dataset for practical tasks.\n\nPart A / concepts (10 × 2 marks)\n1. Differentiate data from information.\n2. Explain the purpose of a primary key and a foreign key.\n3. What is the difference between NULL and zero?\n4. How does WHERE differ from HAVING?\n5. What does DISTINCT remove?\n6. Explain INNER JOIN versus LEFT JOIN.\n7. What happens to an uncommitted InnoDB update after ROLLBACK?\n8. Why is a sequence not a gap-free counter?\n9. Name one advantage and one cost of indexes.\n10. What is a partial dependency?\nPart B / SQL problems (5 × 6 marks)\n11. List all graded students with scores from 70 through 90, sorted highest first.\n12. Show each department ID, count of students and average recorded mark.\n13. List each course title with its enrollment count, including courses with zero learners.\n14. Find students whose marks exceed the overall average.\n15. Create a view containing student ID, name and recorded marks for students with scores of at\nleast 80.\n\nGrading guidance\nAward practical marks for correct tables and columns (2), filtering or join/group logic (2), correct\nsyntax (1), and expected result or clear explanation (1).</pre>",
+      "practice": {
+        "type": "sql",
+        "quiz": [
+          {
+            "number": 1,
+            "prompt": "Differentiate data from information.",
+            "answer": "Data is recorded facts; information is interpreted meaning.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 2,
+            "prompt": "Explain the purpose of a primary key and a foreign key.",
+            "answer": "A primary key identifies a row; a foreign key validates a relationship.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 3,
+            "prompt": "What is the difference between NULL and zero?",
+            "answer": "NULL is missing or unknown; zero is a numeric value.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 4,
+            "prompt": "How does WHERE differ from HAVING?",
+            "answer": "WHERE filters rows; HAVING filters groups.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 5,
+            "prompt": "What does DISTINCT remove?",
+            "answer": "DISTINCT removes duplicate selected tuples.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 6,
+            "prompt": "Explain INNER JOIN versus LEFT JOIN.",
+            "answer": "INNER returns matches; LEFT also preserves unmatched left rows.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 7,
+            "prompt": "What happens to an uncommitted InnoDB update after ROLLBACK?",
+            "answer": "The update is undone.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 8,
+            "prompt": "Why is a sequence not a gap-free counter?",
+            "answer": "Rollbacks, caching and concurrent allocation can leave gaps.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 9,
+            "prompt": "Name one advantage and one cost of indexes.",
+            "answer": "Faster eligible reads; extra storage and write work.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 10,
+            "prompt": "What is a partial dependency?",
+            "answer": "A non-prime attribute depends on a proper subset of a composite candidate key.",
+            "marks": 2,
+            "coding": false
+          },
+          {
+            "number": 11,
+            "prompt": "List all graded students with scores from 70 through 90, sorted highest first.",
+            "answer": "Anu 84, Charan 76\n  SELECT name,marks FROM students WHERE marks BETWEEN 70 AND 90\n  ORDER BY marks DESC,student_id;",
+            "marks": 6,
+            "coding": true
+          },
+          {
+            "number": 12,
+            "prompt": "Show each department ID, count of students and average recorded mark.",
+            "answer": "10 / 3 / 74; 20 / 2 / 83.5\n  SELECT dept_id,COUNT(*),AVG(marks) FROM students GROUP BY dept_id;",
+            "marks": 6,
+            "coding": true
+          },
+          {
+            "number": 13,
+            "prompt": "List each course title with its enrollment count, including courses with zero learners.",
+            "answer": "101=3, 102=1, 103=2, 104=0\n  SELECT c.title,COUNT(e.student_id) FROM courses c\n  LEFT JOIN enrollments e ON e.course_id=c.course_id\n  GROUP BY c.course_id,c.title;",
+            "marks": 6,
+            "coding": true
+          },
+          {
+            "number": 14,
+            "prompt": "Find students whose marks exceed the overall average.",
+            "answer": "Anu, Diya\n  SELECT name FROM students WHERE marks>(SELECT AVG(marks) FROM students);",
+            "marks": 6,
+            "coding": true
+          },
+          {
+            "number": 15,
+            "prompt": "Create a view containing student ID, name and recorded marks for students with scores of at least 80.",
+            "answer": "Anu, Diya\n  CREATE VIEW distinction_students AS\n  SELECT student_id,name,marks FROM students WHERE marks>=80;",
+            "marks": 6,
+            "coding": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "Solutions and completion checklist",
+      "module": "Applied labs and assessment",
+      "page_start": 60,
+      "page_end": 60,
+      "duration": "Self-paced",
+      "content": "<details><summary>Reveal assessment answer key and completion checklist</summary><pre style=\"white-space:pre-wrap\">Part A / concise answers\n1. Data is recorded facts; information is interpreted meaning. 2. A primary key identifies a row; a\nforeign key validates a relationship. 3. NULL is missing or unknown; zero is a numeric value. 4.\nWHERE filters rows; HAVING filters groups. 5. DISTINCT removes duplicate selected tuples. 6.\nINNER returns matches; LEFT also preserves unmatched left rows. 7. The update is undone. 8.\nRollbacks, caching and concurrent allocation can leave gaps. 9. Faster eligible reads; extra storage\nand write work. 10. A non-prime attribute depends on a proper subset of a composite candidate key.\n\nPart B / sample solutions\n  -- 11: Anu 84, Charan 76\n  SELECT name,marks FROM students WHERE marks BETWEEN 70 AND 90\n  ORDER BY marks DESC,student_id;\n  -- 12: 10 / 3 / 74; 20 / 2 / 83.5\n  SELECT dept_id,COUNT(*),AVG(marks) FROM students GROUP BY dept_id;\n  -- 13: 101=3, 102=1, 103=2, 104=0\n  SELECT c.title,COUNT(e.student_id) FROM courses c\n  LEFT JOIN enrollments e ON e.course_id=c.course_id\n  GROUP BY c.course_id,c.title;\n  -- 14: Anu, Diya\n  SELECT name FROM students WHERE marks&gt;(SELECT AVG(marks) FROM students);\n  -- 15: Anu, Diya\n  CREATE VIEW distinction_students AS\n  SELECT student_id,name,marks FROM students WHERE marks&gt;=80;\n\n\n\nCompletion checklist\nI can create and populate a constrained schema; filter, group and join records; handle NULL\ncorrectly; run safe DML transactions; distinguish MySQL and Oracle features; design views,\nindexes and routines; and explain normalization using functional dependencies.</pre></details>",
+      "practice": {
+        "type": "sql"
+      }
+    }
+  ]
+}

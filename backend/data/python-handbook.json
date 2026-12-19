@@ -1,0 +1,1171 @@
+{
+  "source_pages": 40,
+  "overview": "<h3>Python</h3>\n<p>From your first Python program to data structures, object-oriented design and advanced programming.</p>\n<h3>BEGINNER TO ADVANCED FOUNDATIONS</h3>\n<h3>What you will learn</h3>\n<p>Write Python programs with variables, input, type conversion, operators, functions, conditions and loops. Build a calculator, temperature converter, library checkout, book search and movie rental tool.</p>\n<p>Use lists, tuples, sets, dictionaries and specialized collections to model and process student records. Understand classes, inheritance, polymorphism, abstraction and encapsulation.</p>\n<p>Handle failures, coordinate threads, create iterators and generators, write decorators, transform collections and save data to files.</p>\n<h3>How to use this handbook</h3>\n<p>Follow the four modules in sequence. Read the concept, predict the output, type and run the example, then attempt the exercise before reading the solution. Function homework includes a sample implementation and extension tasks.</p>\n<h3>Learning environment</h3>\n<p>Python 3.10 or newer, a text editor and a terminal. All core examples use the standard library. Work in a separate practice folder. No external packages or internet connection are required after setup.</p>\n<h3>Course outcomes</h3>\n<p>24 syllabus lessons across four modules, with the functions lesson expanded into seven learning and practice sections, followed by two applied labs, a capstone and a final assessment.</p>",
+  "lessons": [
+    {
+      "title": "Set up your coding workspace",
+      "module": "Practice Environment",
+      "page_start": 4,
+      "page_end": 4,
+      "duration": "Self-paced",
+      "content": "<h3>Step 1 - Verify Python</h3>\n<p>Open a terminal. Windows users can try py --version; macOS or Linux users can try python3 --version. If the command is unavailable, install a Python 3 interpreter using your institution&#x27;s approved installer or software manager. Restart the terminal if necessary.</p>\n<h3>Step 2 - Create a folder and virtual environment</h3>\n<pre><code>mkdir cc-python\ncd cc-python\n# Windows PowerShell\npy -m venv .venv\n# macOS or Linux (use instead of the previous command)\npython3 -m venv .venv</code></pre>\n<h3>Step 3 - Choose the interpreter</h3>\n<p>You can run programs directly using the environment interpreter. This avoids activation-policy problems on Windows. An environment is optional for this handbook, but useful for later projects.</p>\n<pre><code># Windows PowerShell\n.\\.venv\\Scripts\\python.exe --version\n# macOS or Linux\n.venv/bin/python --version</code></pre>\n<h3>Step 4 - Save hello.py</h3>\n<pre><code>print(&#x27;CC Learning is ready&#x27;)</code></pre>\n<h3>Step 5 - Run and verify</h3>\n<pre><code># Windows PowerShell\n.\\.venv\\Scripts\\python.exe hello.py\n# macOS or Linux\n.venv/bin/python hello.py</code></pre>\n<p>Expected output: CC Learning is ready. Save each example as its own .py file. If a program fails, read the last line of the traceback and inspect the indicated source line. Use four-space indentation.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [],
+        "demo": {
+          "python": "print('CC Learning is ready')",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "04-set-up-your-coding-workspace.py"
+        }
+      }
+    },
+    {
+      "title": "Introduction to Python",
+      "module": "Python Fundamentals",
+      "page_start": 5,
+      "page_end": 5,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Python is a general-purpose, high-level programming language. It is used for automation, web servers, data analysis, scientific computing and teaching. Python source files contain instructions interpreted by a Python runtime. A program reads input, performs operations and produces output. Python is dynamically typed: a name refers to an object whose type is determined at runtime.</p>\n<p>Python 3 uses indentation to express blocks instead of braces. Its standard library provides tools for dates, files, mathematics and more. Start with short programs and verify the result before combining them into larger applications. The print() function displays values on standard output; strings are written inside quotes.</p>\n<h3>Worked example</h3>\n<pre><code>print(&#x27;Welcome to CC Learning&#x27;)\nprint(&#x27;Python course&#x27;)\nprint(12 + 8)</code></pre>\n<h3>Expected result</h3>\n<p>The first two lines display text. The final line evaluates an arithmetic expression and displays 20.</p>\n<h3>Practice exercise</h3>\n<p>Print your department name and the result of multiplying 7 by 6.</p>\n<details><summary>Solution / self-check</summary><p>print(&#x27;Computer Science&#x27;); print(7 * 6) # 42</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Python is case-sensitive: print and Print are different names. Use Python 3 throughout this course.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Print your department name and the result of multiplying 7 by 6.",
+            "starter": {
+              "python": "print('Welcome to CC Learning')\nprint('Python course')\nprint(12 + 8)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "05-introduction-to-python.py"
+            },
+            "solution": "print('Computer Science'); print(7 * 6) # 42",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "print('Welcome to CC Learning')\nprint('Python course')\nprint(12 + 8)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "05-introduction-to-python.py"
+        }
+      }
+    },
+    {
+      "title": "Getting Started with Coding in Python",
+      "module": "Python Fundamentals",
+      "page_start": 6,
+      "page_end": 6,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Install a Python 3 interpreter if your computer does not already have one. On Windows, use a terminal to check the installation with py --version or python --version. On Linux or macOS, python3 --version is common. A text editor or IDE is useful but is not the interpreter itself. Use the setup page to create a practice folder and save a .py file.</p>\n<p>A script runs from top to bottom unless control flow changes that order. A comment begins with # and is ignored outside a string. The interactive shell is useful for quick tests; a saved script is better for reusable programs. In a script, an expression alone does not automatically print its result.</p>\n<h3>Worked example</h3>\n<pre><code># Save this example as welcome.py\nstudent = &#x27;Anu&#x27;\ncourse = &#x27;Python&#x27;\nprint(f&#x27;{student} is learning {course}.&#x27;)\nprint(&#x27;Lesson completed&#x27;)</code></pre>\n<h3>Expected result</h3>\n<p>Displays Anu is learning Python. followed by Lesson completed. Run the file using py welcome.py on Windows or python3 welcome.py where appropriate.</p>\n<h3>Practice exercise</h3>\n<p>Create profile.py that prints your name, course and semester on separate lines.</p>\n<details><summary>Solution / self-check</summary><p>student = &#x27;Ravi&#x27;; print(student); print(&#x27;Python&#x27;); print(&#x27;Semester 2&#x27;)</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not copy interactive prompts such as &gt;&gt;&gt; into a .py file. Save the file before running it.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create profile.py that prints your name, course and semester on separate lines.",
+            "starter": {
+              "python": "# Save this example as welcome.py\nstudent = 'Anu'\ncourse = 'Python'\nprint(f'{student} is learning {course}.')\nprint('Lesson completed')",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "06-getting-started-with-coding-in-python.py"
+            },
+            "solution": "student = 'Ravi'; print(student); print('Python'); print('Semester 2')",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "# Save this example as welcome.py\nstudent = 'Anu'\ncourse = 'Python'\nprint(f'{student} is learning {course}.')\nprint('Lesson completed')",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "06-getting-started-with-coding-in-python.py"
+        }
+      }
+    },
+    {
+      "title": "Python Syntax and Basic Data Types",
+      "module": "Python Fundamentals",
+      "page_start": 7,
+      "page_end": 7,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A variable is a name bound to a value. Use valid identifiers such as student_name; names cannot begin with a digit or be reserved keywords. Integers (int) store whole numbers; float stores approximate real numbers; str holds text; bool stores True or False; complex stores complex numbers; None represents absence of a value. Python also supports collection types covered later.</p>\n<p>Indent a block consistently, conventionally using four spaces. Use quotes for strings, indexing from zero, and slices with an exclusive stop index. Strings are immutable. An f-string inserts expressions inside braces. Use type() to inspect an object&#x27;s type. Use meaningful names and comments that explain intent.</p>\n<h3>Worked example</h3>\n<pre><code>name = &#x27;Kiran&#x27;\nmarks = 85\naverage = 82.5\npassed = True\nprint(type(marks).__name__, type(average).__name__)\nprint(name[0], name[1:4])\nprint(f&#x27;{name}: {marks}, passed={passed}&#x27;)\nprint(None is None)</code></pre>\n<h3>Expected result</h3>\n<p>The types are int and float. The first letter is K; the slice is ira. The formatted line combines the values, and the last check is True.</p>\n<h3>Practice exercise</h3>\n<p>Create a string &#x27;Python&#x27; and display its last character and first three characters. Identify the type of 3.0.</p>\n<details><summary>Solution / self-check</summary><p>word = &#x27;Python&#x27;; print(word[-1], word[:3]); print(type(3.0).__name__) # n Pyt; float</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not mix tabs and spaces for indentation. 10 and &#x27;10&#x27; are different types; strings cannot be changed in place.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create a string 'Python' and display its last character and first three characters. Identify the type of 3.0.",
+            "starter": {
+              "python": "name = 'Kiran'\nmarks = 85\naverage = 82.5\npassed = True\nprint(type(marks).__name__, type(average).__name__)\nprint(name[0], name[1:4])\nprint(f'{name}: {marks}, passed={passed}')\nprint(None is None)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "07-python-syntax-and-basic-data-types.py"
+            },
+            "solution": "word = 'Python'; print(word[-1], word[:3]); print(type(3.0).__name__) # n Pyt; float",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "name = 'Kiran'\nmarks = 85\naverage = 82.5\npassed = True\nprint(type(marks).__name__, type(average).__name__)\nprint(name[0], name[1:4])\nprint(f'{name}: {marks}, passed={passed}')\nprint(None is None)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "07-python-syntax-and-basic-data-types.py"
+        }
+      }
+    },
+    {
+      "title": "User Inputs feat. Typecasting",
+      "module": "Python Fundamentals",
+      "page_start": 8,
+      "page_end": 8,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>input() reads one line of text from the keyboard and returns a string. Convert numeric text using int() or float() before performing arithmetic. str() converts a value to text, and bool() tests truthiness. An empty string is false, but the nonempty string &#x27;False&#x27; is true. Use strip() to remove surrounding whitespace.</p>\n<p>Conversion may fail: int(&#x27;3.5&#x27;) raises ValueError; float(&#x27;3.5&#x27;) succeeds. Use input validation and exception handling for robust applications. int() truncates a floating-point number toward zero; it does not round. Format decimal output using an f-string such as :.2f. The example uses a try block to catch invalid numeric text.</p>\n<h3>Worked example</h3>\n<pre><code>name = input(&#x27;Student: &#x27;).strip()\ntry:\n    hours = float(input(&#x27;Study hours: &#x27;))\n    if hours &lt; 0:\n        print(&#x27;Hours cannot be negative&#x27;)\n    else:\n        print(f&#x27;{name}: {hours * 60:.0f} minutes&#x27;)\nexcept ValueError:\n    print(&#x27;Enter a valid number&#x27;)</code></pre>\n<h3>Expected result</h3>\n<p>For inputs Anu and 1.5, the result is Anu: 90 minutes. Input abc for hours displays an error message.</p>\n<h3>Practice exercise</h3>\n<p>Read two integer inputs and print their sum. Test 7 and 5, then invalid text.</p>\n<details><summary>Solution / self-check</summary><p>Use try: a = int(input()); b = int(input()); print(a + b), followed on a new line by except ValueError: print(&#x27;Invalid number&#x27;). Expected sum: 12.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Never use eval(input()) to convert user input. For decimal money in real systems, use Decimal rather than binary float.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Read two integer inputs and print their sum. Test 7 and 5, then invalid text.",
+            "starter": {
+              "python": "name = input('Student: ').strip()\ntry:\n    hours = float(input('Study hours: '))\n    if hours < 0:\n        print('Hours cannot be negative')\n    else:\n        print(f'{name}: {hours * 60:.0f} minutes')\nexcept ValueError:\n    print('Enter a valid number')",
+              "stdin": "Anu\n1.5",
+              "localOnly": false,
+              "filename": "08-user-inputs-feat-typecasting.py"
+            },
+            "solution": "Use try: a = int(input()); b = int(input()); print(a + b), followed on a new line by except ValueError: print('Invalid number'). Expected sum: 12.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "name = input('Student: ').strip()\ntry:\n    hours = float(input('Study hours: '))\n    if hours < 0:\n        print('Hours cannot be negative')\n    else:\n        print(f'{name}: {hours * 60:.0f} minutes')\nexcept ValueError:\n    print('Enter a valid number')",
+          "stdin": "Anu\n1.5",
+          "localOnly": false,
+          "filename": "08-user-inputs-feat-typecasting.py"
+        }
+      }
+    },
+    {
+      "title": "Operators in Python",
+      "module": "Python Fundamentals",
+      "page_start": 9,
+      "page_end": 9,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Arithmetic operators include +, -, *, /, //, %, and **. True division / returns a floating-point result for integers; // performs floor division, including toward negative infinity for negative operands. % gives the corresponding remainder, and ** raises a value to a power. Assignment operators such as += update a binding using its previous value.</p>\n<p>Comparison operators (==, !=, &lt;, &lt;=, &gt;, &gt;=) test values. and, or and not combine conditions; and and or can return operands rather than booleans. in tests membership, is tests object identity, and bitwise operators (&amp;, |, ^, ~, &lt;&lt;, &gt;&gt;) work on integers. Parentheses make precedence explicit. Use == for ordinary value comparisons.</p>\n<h3>Worked example</h3>\n<pre><code>print(17 / 5, 17 // 5, 17 % 5)\nprint(2 ** 4, (2 + 3) * 4)\nmarks = 76\nmarks += 4\nprint(marks &gt;= 50 and marks &lt;= 100)\nprint(&#x27;Py&#x27; in &#x27;Python&#x27;)\nprint(5 &amp; 3, 5 | 3)</code></pre>\n<h3>Expected result</h3>\n<p>True division gives 3.4, floor division 3, remainder 2. The next results are 16 and 20, True, True, then 1 and 7.</p>\n<h3>Practice exercise</h3>\n<p>Check whether 28 is divisible by 7, and whether it belongs to the interval 10 to 30 (inclusive).</p>\n<details><summary>Solution / self-check</summary><p>print(28 % 7 == 0); print(10 &lt;= 28 &lt;= 30) # True, True</p></details>\n<h3>Common mistake / best practice</h3>\n<p>= assigns; == compares. Division by zero raises ZeroDivisionError; use is None rather than == None for the None singleton.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Check whether 28 is divisible by 7, and whether it belongs to the interval 10 to 30 (inclusive).",
+            "starter": {
+              "python": "print(17 / 5, 17 // 5, 17 % 5)\nprint(2 ** 4, (2 + 3) * 4)\nmarks = 76\nmarks += 4\nprint(marks >= 50 and marks <= 100)\nprint('Py' in 'Python')\nprint(5 & 3, 5 | 3)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "09-operators-in-python.py"
+            },
+            "solution": "print(28 % 7 == 0); print(10 <= 28 <= 30) # True, True",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "print(17 / 5, 17 // 5, 17 % 5)\nprint(2 ** 4, (2 + 3) * 4)\nmarks = 76\nmarks += 4\nprint(marks >= 50 and marks <= 100)\nprint('Py' in 'Python')\nprint(5 & 3, 5 | 3)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "09-operators-in-python.py"
+        }
+      }
+    },
+    {
+      "title": "Functions in Python - Functions overview",
+      "module": "Python Fundamentals",
+      "page_start": 10,
+      "page_end": 10,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A function is a reusable block of code defined using def. Parameters are names in the definition; arguments are values supplied by a call. A function can return a result to its caller using return. A function without an explicit return returns None. Unlike print(), return makes a value available to subsequent code.</p>\n<p>Use descriptive names, small responsibilities and clear inputs. Python supports positional arguments, keyword arguments, defaults, variable-length arguments and keyword-only parameters. Local names normally exist within the function call. Avoid changing global variables unnecessarily; pass data in and return results instead.</p>\n<h3>Worked example</h3>\n<pre><code>def average(a, b):\n    return (a + b) / 2</code></pre>\n<pre><code>def greeting(name, course=&#x27;Python&#x27;):\n    return f&#x27;{name} studies {course}&#x27;</code></pre>\n<pre><code>print(average(70, 90))\nprint(greeting(&#x27;Anu&#x27;))\nprint(greeting(course=&#x27;SQL&#x27;, name=&#x27;Ravi&#x27;))</code></pre>\n<h3>Expected result</h3>\n<p>80.0 is returned by average. The greetings display Anu studies Python and Ravi studies SQL.</p>\n<h3>Practice exercise</h3>\n<p>Define rectangle_area(length, width) that returns the area. Call it with 8 and 4.</p>\n<details><summary>Solution / self-check</summary><p>def rectangle_area(length, width): return length * width. Then print(rectangle_area(8, 4)) displays 32.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not use a mutable list as a default argument unless shared state is intentional. Use None and create a fresh list inside.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Define rectangle_area(length, width) that returns the area. Call it with 8 and 4.",
+            "starter": {
+              "python": "def average(a, b):\n    return (a + b) / 2\n\ndef greeting(name, course='Python'):\n    return f'{name} studies {course}'\n\nprint(average(70, 90))\nprint(greeting('Anu'))\nprint(greeting(course='SQL', name='Ravi'))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "10-functions-in-python-functions-overview.py"
+            },
+            "solution": "def rectangle_area(length, width): return length * width. Then print(rectangle_area(8, 4)) displays 32.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def average(a, b):\n    return (a + b) / 2\n\ndef greeting(name, course='Python'):\n    return f'{name} studies {course}'\n\nprint(average(70, 90))\nprint(greeting('Anu'))\nprint(greeting(course='SQL', name='Ravi'))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "10-functions-in-python-functions-overview.py"
+        }
+      }
+    },
+    {
+      "title": "Different Types of Functions",
+      "module": "Python Fundamentals",
+      "page_start": 11,
+      "page_end": 11,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Built-in functions such as len(), sum(), sorted() and print() are available without importing a module. User-defined functions are declared with def. A lambda creates a small anonymous function containing one expression. A recursive function calls itself and needs a terminating base case. A higher-order function accepts or returns a function.</p>\n<p>Functions may accept any number of positional arguments via *args, and extra keyword arguments via **kwargs. Type hints document intended types but are not automatically enforced. A function can be passed to sorted as a key, stored in a variable or imported from another module. Keep recursion depth and readability in mind.</p>\n<h3>Worked example</h3>\n<pre><code>def total(*marks):\n    return sum(marks)</code></pre>\n<pre><code>def factorial(n):\n    if n &lt; 0:\n        raise ValueError(&#x27;Use a nonnegative integer&#x27;)\n    return 1 if n &lt;= 1 else n * factorial(n - 1)</code></pre>\n<pre><code>print(total(10, 20, 30))\nprint(factorial(5))\nprint(sorted([&#x27;SQL&#x27;, &#x27;Python&#x27;], key=lambda s: len(s)))</code></pre>\n<h3>Expected result</h3>\n<p>60, 120 and the list [&#x27;SQL&#x27;, &#x27;Python&#x27;] are displayed. factorial(5) multiplies 5 through 1.</p>\n<h3>Practice exercise</h3>\n<p>Write a function that accepts any number of scores and returns the maximum; return None when no scores are supplied.</p>\n<details><summary>Solution / self-check</summary><p>def highest(*scores): return max(scores, default=None). highest(10, 30, 20) returns 30.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Use def for complex logic. Avoid recursion for very large inputs when an iterative solution is simpler.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Write a function that accepts any number of scores and returns the maximum; return None when no scores are supplied.",
+            "starter": {
+              "python": "def total(*marks):\n    return sum(marks)\n\ndef factorial(n):\n    if n < 0:\n        raise ValueError('Use a nonnegative integer')\n    return 1 if n <= 1 else n * factorial(n - 1)\n\nprint(total(10, 20, 30))\nprint(factorial(5))\nprint(sorted(['SQL', 'Python'], key=lambda s: len(s)))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "11-different-types-of-functions.py"
+            },
+            "solution": "def highest(*scores): return max(scores, default=None). highest(10, 30, 20) returns 30.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def total(*marks):\n    return sum(marks)\n\ndef factorial(n):\n    if n < 0:\n        raise ValueError('Use a nonnegative integer')\n    return 1 if n <= 1 else n * factorial(n - 1)\n\nprint(total(10, 20, 30))\nprint(factorial(5))\nprint(sorted(['SQL', 'Python'], key=lambda s: len(s)))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "11-different-types-of-functions.py"
+        }
+      }
+    },
+    {
+      "title": "Calculator tool",
+      "module": "Python Fundamentals",
+      "page_start": 12,
+      "page_end": 12,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>PRACTICE. Build a calculator that accepts two numbers and an operator. Put the calculation in a reusable function so it can be tested without keyboard input. Support addition, subtraction, multiplication and division. Return the computed value and report unsupported operations or division by zero clearly.</p>\n<p>Step 1: define a calculate function. Step 2: dispatch using if/elif branches. Step 3: catch errors in the caller. Step 4: test each operator, negative values and zero. For this example, arguments are already numeric; a menu interface can convert text with float() before calling it.</p>\n<h3>Worked example</h3>\n<pre><code>def calculate(a, b, op):\n    if op == &#x27;+&#x27;: return a + b\n    if op == &#x27;-&#x27;: return a - b\n    if op == &#x27;*&#x27;: return a * b\n    if op == &#x27;/&#x27;:\n        if b == 0: raise ValueError(&#x27;Cannot divide by zero&#x27;)\n        return a / b\n    raise ValueError(&#x27;Unknown operator&#x27;)</code></pre>\n<pre><code>for x, y, op in [(12, 4, &#x27;+&#x27;), (12, 4, &#x27;/&#x27;), (1, 0, &#x27;/&#x27;)]:\n    try:\n        print(calculate(x, y, op))\n    except ValueError as error:\n        print(error)</code></pre>\n<h3>Expected result</h3>\n<p>16, 3.0 and Cannot divide by zero. Try calculate(3, 4, &#x27;*&#x27;) to obtain 12.</p>\n<h3>Practice exercise</h3>\n<p>Add exponentiation and a remainder operator. Test unknown operators and remainder by zero.</p>\n<details><summary>Solution / self-check</summary><p>Add if op == &#x27;**&#x27;: return a ** b. Add a &#x27;%&#x27; branch that checks b == 0 before returning a % b. Test calculate(2, 3, &#x27;**&#x27;) == 8.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not evaluate arbitrary text with eval(). Separate arithmetic, input conversion and output formatting.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Add exponentiation and a remainder operator. Test unknown operators and remainder by zero.",
+            "starter": {
+              "python": "def calculate(a, b, op):\n    if op == '+': return a + b\n    if op == '-': return a - b\n    if op == '*': return a * b\n    if op == '/':\n        if b == 0: raise ValueError('Cannot divide by zero')\n        return a / b\n    raise ValueError('Unknown operator')\n\nfor x, y, op in [(12, 4, '+'), (12, 4, '/'), (1, 0, '/')]:\n    try:\n        print(calculate(x, y, op))\n    except ValueError as error:\n        print(error)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "12-calculator-tool.py"
+            },
+            "solution": "Add if op == '**': return a ** b. Add a '%' branch that checks b == 0 before returning a % b. Test calculate(2, 3, '**') == 8.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def calculate(a, b, op):\n    if op == '+': return a + b\n    if op == '-': return a - b\n    if op == '*': return a * b\n    if op == '/':\n        if b == 0: raise ValueError('Cannot divide by zero')\n        return a / b\n    raise ValueError('Unknown operator')\n\nfor x, y, op in [(12, 4, '+'), (12, 4, '/'), (1, 0, '/')]:\n    try:\n        print(calculate(x, y, op))\n    except ValueError as error:\n        print(error)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "12-calculator-tool.py"
+        }
+      }
+    },
+    {
+      "title": "Temperature Conversion",
+      "module": "Python Fundamentals",
+      "page_start": 13,
+      "page_end": 13,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>HOMEWORK. Convert a temperature from Celsius to Fahrenheit and back using separate functions. Celsius to Fahrenheit uses C * 9/5 + 32; Fahrenheit to Celsius uses (F - 32) * 5/9. The interface should show the unit and round only for display, not during calculation.</p>\n<p>Write both functions, then check the known freezing and boiling points of water at standard pressure. Test negative temperatures and a round-trip conversion. The solution below is one implementation; attempt the assignment first. Extend it with Kelvin if desired (absolute zero is -273.15 degrees Celsius).</p>\n<h3>Worked example</h3>\n<pre><code>def to_fahrenheit(c):\n    return c * 9 / 5 + 32</code></pre>\n<pre><code>def to_celsius(f):\n    return (f - 32) * 5 / 9</code></pre>\n<pre><code>print(f&#x27;{to_fahrenheit(0):.1f} F&#x27;)\nprint(f&#x27;{to_fahrenheit(100):.1f} F&#x27;)\nprint(f&#x27;{to_celsius(98.6):.1f} C&#x27;)\nprint(f&#x27;{to_celsius(to_fahrenheit(-40)):.1f} C&#x27;)</code></pre>\n<h3>Expected result</h3>\n<p>32.0 F, 212.0 F, 37.0 C and -40.0 C. Small floating-point errors may occur before formatting.</p>\n<h3>Practice exercise</h3>\n<p>Add Celsius-to-Kelvin and Kelvin-to-Celsius functions. Reject temperatures below absolute zero.</p>\n<details><summary>Solution / self-check</summary><p>Check c &lt; -273.15 before returning c + 273.15; check k &lt; 0 before returning k - 273.15. Test 0 C -&gt; 273.15 K.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Use a tolerance when testing approximate floats; for example, abs(actual - expected) &lt; 1e-9.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Add Celsius-to-Kelvin and Kelvin-to-Celsius functions. Reject temperatures below absolute zero.",
+            "starter": {
+              "python": "def to_fahrenheit(c):\n    return c * 9 / 5 + 32\n\ndef to_celsius(f):\n    return (f - 32) * 5 / 9\n\nprint(f'{to_fahrenheit(0):.1f} F')\nprint(f'{to_fahrenheit(100):.1f} F')\nprint(f'{to_celsius(98.6):.1f} C')\nprint(f'{to_celsius(to_fahrenheit(-40)):.1f} C')",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "13-temperature-conversion.py"
+            },
+            "solution": "Check c < -273.15 before returning c + 273.15; check k < 0 before returning k - 273.15. Test 0 C -> 273.15 K.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def to_fahrenheit(c):\n    return c * 9 / 5 + 32\n\ndef to_celsius(f):\n    return (f - 32) * 5 / 9\n\nprint(f'{to_fahrenheit(0):.1f} F')\nprint(f'{to_fahrenheit(100):.1f} F')\nprint(f'{to_celsius(98.6):.1f} C')\nprint(f'{to_celsius(to_fahrenheit(-40)):.1f} C')",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "13-temperature-conversion.py"
+        }
+      }
+    },
+    {
+      "title": "Library Checkout System",
+      "module": "Python Fundamentals",
+      "page_start": 14,
+      "page_end": 14,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>HOMEWORK. Create a small inventory that stores book titles and available copy counts. A checkout function should reject unknown titles or books with zero available copies. A return function increases stock only for a book that exists. This demonstration uses a dictionary (covered in the next module) as an in-memory inventory.</p>\n<p>Step 1: create the inventory. Step 2: implement functions that update it and return status messages. Step 3: test an available book, an exhausted book and an unknown title. A real library must also track borrower IDs, individual loans, due dates and authorization; this assignment focuses on basic stock changes.</p>\n<h3>Worked example</h3>\n<pre><code>def checkout(stock, title):\n    if stock.get(title, 0) &lt;= 0:\n        return &#x27;Unavailable&#x27;\n    stock[title] -= 1\n    return &#x27;Checked out&#x27;</code></pre>\n<pre><code>def return_book(stock, title):\n    if title not in stock:\n        return &#x27;Unknown title&#x27;\n    stock[title] += 1\n    return &#x27;Returned&#x27;</code></pre>\n<pre><code>books = {&#x27;Python Basics&#x27;: 1, &#x27;SQL Basics&#x27;: 2}\nprint(checkout(books, &#x27;Python Basics&#x27;))\nprint(checkout(books, &#x27;Python Basics&#x27;))\nprint(return_book(books, &#x27;Python Basics&#x27;))\nprint(books)</code></pre>\n<h3>Expected result</h3>\n<p>Checked out, Unavailable, Returned. The final inventory has 1 Python Basics and 2 SQL Basics copies.</p>\n<h3>Practice exercise</h3>\n<p>Add a list of active loans; prevent a return unless a matching borrower and title exist in that list.</p>\n<details><summary>Solution / self-check</summary><p>Store (borrower, title) pairs on successful checkout; check and remove the matching pair before increasing the count. Reject absent pairs.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>The example alone does not prevent fraudulent repeated returns. Do not treat the in-memory stock demo as a production lending system.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Add a list of active loans; prevent a return unless a matching borrower and title exist in that list.",
+            "starter": {
+              "python": "def checkout(stock, title):\n    if stock.get(title, 0) <= 0:\n        return 'Unavailable'\n    stock[title] -= 1\n    return 'Checked out'\n\ndef return_book(stock, title):\n    if title not in stock:\n        return 'Unknown title'\n    stock[title] += 1\n    return 'Returned'\n\nbooks = {'Python Basics': 1, 'SQL Basics': 2}\nprint(checkout(books, 'Python Basics'))\nprint(checkout(books, 'Python Basics'))\nprint(return_book(books, 'Python Basics'))\nprint(books)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "14-library-checkout-system.py"
+            },
+            "solution": "Store (borrower, title) pairs on successful checkout; check and remove the matching pair before increasing the count. Reject absent pairs.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def checkout(stock, title):\n    if stock.get(title, 0) <= 0:\n        return 'Unavailable'\n    stock[title] -= 1\n    return 'Checked out'\n\ndef return_book(stock, title):\n    if title not in stock:\n        return 'Unknown title'\n    stock[title] += 1\n    return 'Returned'\n\nbooks = {'Python Basics': 1, 'SQL Basics': 2}\nprint(checkout(books, 'Python Basics'))\nprint(checkout(books, 'Python Basics'))\nprint(return_book(books, 'Python Basics'))\nprint(books)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "14-library-checkout-system.py"
+        }
+      }
+    },
+    {
+      "title": "Book Search System",
+      "module": "Python Fundamentals",
+      "page_start": 15,
+      "page_end": 15,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>HOMEWORK. Build a function that accepts a collection of titles and a search term, then returns matching titles. Support case-insensitive partial matches and remove leading/trailing whitespace. Reject an empty search term or return an empty result. Use a loop to check each book. Later lessons explain lists and comprehensions in detail.</p>\n<p>Step 1: define search_books. Step 2: normalize the query using strip and casefold. Step 3: compare with normalized titles. Step 4: return matching original titles without modifying the catalog. Test a mixed-case query, an absent query and an empty query. casefold is useful for Unicode-aware case-insensitive comparisons.</p>\n<h3>Worked example</h3>\n<pre><code>def search_books(books, query):\n    query = query.strip().casefold()\n    if not query:\n        return []\n    matches = []\n    for title in books:\n        if query in title.casefold():\n            matches.append(title)\n    return matches</code></pre>\n<pre><code>catalog = [&#x27;Python Basics&#x27;, &#x27;SQL&#x27;, &#x27;Advanced Python&#x27;]\nprint(search_books(catalog, &#x27; PYTHON &#x27;))\nprint(search_books(catalog, &#x27;Java&#x27;))</code></pre>\n<h3>Expected result</h3>\n<p>The first search returns [&#x27;Python Basics&#x27;, &#x27;Advanced Python&#x27;]. The second returns an empty list [].</p>\n<h3>Practice exercise</h3>\n<p>Extend the search to include author names. Use records containing title and author, then return matches if either field contains the query.</p>\n<details><summary>Solution / self-check</summary><p>For each book dictionary, test query in book[&#x27;title&#x27;].casefold() or query in book[&#x27;author&#x27;].casefold(). Append the original record if true.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Normalize for matching but display original text. Search results should not mutate the catalog.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Extend the search to include author names. Use records containing title and author, then return matches if either field contains the query.",
+            "starter": {
+              "python": "def search_books(books, query):\n    query = query.strip().casefold()\n    if not query:\n        return []\n    matches = []\n    for title in books:\n        if query in title.casefold():\n            matches.append(title)\n    return matches\n\ncatalog = ['Python Basics', 'SQL', 'Advanced Python']\nprint(search_books(catalog, ' PYTHON '))\nprint(search_books(catalog, 'Java'))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "15-book-search-system.py"
+            },
+            "solution": "For each book dictionary, test query in book['title'].casefold() or query in book['author'].casefold(). Append the original record if true.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def search_books(books, query):\n    query = query.strip().casefold()\n    if not query:\n        return []\n    matches = []\n    for title in books:\n        if query in title.casefold():\n            matches.append(title)\n    return matches\n\ncatalog = ['Python Basics', 'SQL', 'Advanced Python']\nprint(search_books(catalog, ' PYTHON '))\nprint(search_books(catalog, 'Java'))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "15-book-search-system.py"
+        }
+      }
+    },
+    {
+      "title": "Movie Rental System",
+      "module": "Python Fundamentals",
+      "page_start": 16,
+      "page_end": 16,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>HOMEWORK. Calculate rental charges for a movie based on the number of rental days and a daily fee. Apply a discount of 10 percent for five or more days. Use separate functions for calculation and display. The example uses Decimal with a decimal string rate to avoid binary floating-point currency errors.</p>\n<p>Validate that days is a positive integer and the rate is nonnegative. Compute the subtotal and discount, then round to two decimal places. Test one day, five days and invalid input. A real rental platform would additionally track inventory, due dates and payments; this exercise only calculates charges.</p>\n<h3>Worked example</h3>\n<pre><code>from decimal import Decimal, ROUND_HALF_UP</code></pre>\n<pre><code>def rental_cost(days, rate):\n    if type(days) is not int or days &lt;= 0 or rate &lt; 0:\n        raise ValueError(&#x27;Invalid rental&#x27;)\n    amount = days * rate\n    if days &gt;= 5:\n        amount *= Decimal(&#x27;0.90&#x27;)\n    return amount.quantize(Decimal(&#x27;0.01&#x27;), rounding=ROUND_HALF_UP)</code></pre>\n<pre><code>rate = Decimal(&#x27;60.00&#x27;)\nprint(rental_cost(1, rate))\nprint(rental_cost(5, rate))</code></pre>\n<h3>Expected result</h3>\n<p>60.00 and 270.00. A five-day subtotal of 300.00 receives a 30.00 discount.</p>\n<h3>Practice exercise</h3>\n<p>Add an optional late-days count and a late fee of 20.00 per late day. Reject negative late days. Test one rental day and two late days.</p>\n<details><summary>Solution / self-check</summary><p>Validate late_days is a nonnegative integer; add Decimal(&#x27;20.00&#x27;) * late_days after calculating the rental discount. Expected amount: 100.00.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Pass Decimal rates from validated strings. Do not use float as the input to a currency Decimal calculation.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Add an optional late-days count and a late fee of 20.00 per late day. Reject negative late days. Test one rental day and two late days.",
+            "starter": {
+              "python": "from decimal import Decimal, ROUND_HALF_UP\n\ndef rental_cost(days, rate):\n    if type(days) is not int or days <= 0 or rate < 0:\n        raise ValueError('Invalid rental')\n    amount = days * rate\n    if days >= 5:\n        amount *= Decimal('0.90')\n    return amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n\nrate = Decimal('60.00')\nprint(rental_cost(1, rate))\nprint(rental_cost(5, rate))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "16-movie-rental-system.py"
+            },
+            "solution": "Validate late_days is a nonnegative integer; add Decimal('20.00') * late_days after calculating the rental discount. Expected amount: 100.00.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from decimal import Decimal, ROUND_HALF_UP\n\ndef rental_cost(days, rate):\n    if type(days) is not int or days <= 0 or rate < 0:\n        raise ValueError('Invalid rental')\n    amount = days * rate\n    if days >= 5:\n        amount *= Decimal('0.90')\n    return amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n\nrate = Decimal('60.00')\nprint(rental_cost(1, rate))\nprint(rental_cost(5, rate))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "16-movie-rental-system.py"
+        }
+      }
+    },
+    {
+      "title": "Control Constructs",
+      "module": "Python Fundamentals",
+      "page_start": 17,
+      "page_end": 17,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Conditional statements select behavior based on a condition. if checks the first condition, elif tests an alternative and else handles remaining cases. A for loop visits items in an iterable; range(start, stop, step) generates integer values excluding stop. A while loop repeats while its condition is true. Use break to exit and continue to skip the current iteration.</p>\n<p>Control flow can be nested. pass is a placeholder that does nothing. A loop else runs if the loop finishes without break. Python 3.10+ also supports match/case for structural pattern matching. Prefer straightforward conditions, avoid infinite loops, and test boundary cases. The example checks scores and counts passing results.</p>\n<h3>Worked example</h3>\n<pre><code>marks = [40, 75, 90, 55]\npassed = 0\nfor mark in marks:\n    if mark &gt;= 85:\n        print(&#x27;Excellent&#x27;)\n    elif mark &gt;= 50:\n        print(&#x27;Pass&#x27;)\n    else:\n        print(&#x27;Fail&#x27;)\n        continue\n    passed += 1\nprint(&#x27;Passed:&#x27;, passed)\ncount = 3\nwhile count &gt; 0:\n    print(count)\n    count -= 1</code></pre>\n<h3>Expected result</h3>\n<p>Fail, Pass, Excellent, Pass; Passed: 3; then the countdown 3, 2, 1.</p>\n<h3>Practice exercise</h3>\n<p>Print every even number from 2 to 10 using a for loop. Then find the first multiple of 7 greater than 20.</p>\n<details><summary>Solution / self-check</summary><p>for n in range(2, 11, 2): print(n). For the search, loop through range(21, 100) and break after printing the first n with n % 7 == 0 (21).</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Update while-loop state so it can terminate. Order grade conditions from highest to lowest to prevent incorrect classification.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Print every even number from 2 to 10 using a for loop. Then find the first multiple of 7 greater than 20.",
+            "starter": {
+              "python": "marks = [40, 75, 90, 55]\npassed = 0\nfor mark in marks:\n    if mark >= 85:\n        print('Excellent')\n    elif mark >= 50:\n        print('Pass')\n    else:\n        print('Fail')\n        continue\n    passed += 1\nprint('Passed:', passed)\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "17-control-constructs.py"
+            },
+            "solution": "for n in range(2, 11, 2): print(n). For the search, loop through range(21, 100) and break after printing the first n with n % 7 == 0 (21).",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "marks = [40, 75, 90, 55]\npassed = 0\nfor mark in marks:\n    if mark >= 85:\n        print('Excellent')\n    elif mark >= 50:\n        print('Pass')\n    else:\n        print('Fail')\n        continue\n    passed += 1\nprint('Passed:', passed)\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "17-control-constructs.py"
+        }
+      }
+    },
+    {
+      "title": "Lists",
+      "module": "Data Structures in Python",
+      "page_start": 18,
+      "page_end": 18,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A list is an ordered, mutable collection that can contain duplicate values. Create one with square brackets, access elements using zero-based indexes and use negative indexes from the end. A slice returns a new list containing the selected elements. Lists can hold mixed types, although collections of consistent records are easier to process.</p>\n<p>append adds one element, extend adds items from an iterable, insert places an element at an index, remove deletes the first matching value and pop removes and returns an item. sort changes the list in place; sorted returns a new list. A list comprehension builds a list from an iterable and optional condition.</p>\n<h3>Worked example</h3>\n<pre><code>marks = [72, 40, 85]\nmarks.append(90)\nmarks[1] = 50\nprint(marks[:2])\nprint(sorted(marks, reverse=True))\nprint([m for m in marks if m &gt;= 75])\ncopy = marks.copy()\ncopy.pop()\nprint(len(marks), len(copy))</code></pre>\n<h3>Expected result</h3>\n<p>[72, 50]; [90, 85, 72, 50]; [85, 90]; finally 4 3. The copied list can change without changing the outer original list.</p>\n<h3>Practice exercise</h3>\n<p>Create a list of five scores, remove the lowest score and compute the average of the remaining scores.</p>\n<details><summary>Solution / self-check</summary><p>scores = [40, 70, 80, 90, 60]; scores.remove(min(scores)); print(sum(scores) / len(scores)) # 75.0</p></details>\n<h3>Common mistake / best practice</h3>\n<p>b = a creates another name for the same list; a.copy() makes a shallow copy, not a recursive copy of nested objects.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create a list of five scores, remove the lowest score and compute the average of the remaining scores.",
+            "starter": {
+              "python": "marks = [72, 40, 85]\nmarks.append(90)\nmarks[1] = 50\nprint(marks[:2])\nprint(sorted(marks, reverse=True))\nprint([m for m in marks if m >= 75])\ncopy = marks.copy()\ncopy.pop()\nprint(len(marks), len(copy))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "18-lists.py"
+            },
+            "solution": "scores = [40, 70, 80, 90, 60]; scores.remove(min(scores)); print(sum(scores) / len(scores)) # 75.0",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "marks = [72, 40, 85]\nmarks.append(90)\nmarks[1] = 50\nprint(marks[:2])\nprint(sorted(marks, reverse=True))\nprint([m for m in marks if m >= 75])\ncopy = marks.copy()\ncopy.pop()\nprint(len(marks), len(copy))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "18-lists.py"
+        }
+      }
+    },
+    {
+      "title": "Tuple",
+      "module": "Data Structures in Python",
+      "page_start": 19,
+      "page_end": 19,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A tuple is an ordered collection whose element references cannot be reassigned after creation. Use parentheses with comma-separated values. A single-element tuple needs a trailing comma: (5,). Tuples are useful for fixed records, coordinates and multiple return values. Indexing and slicing work like lists, and duplicates are allowed.</p>\n<p>Tuple unpacking assigns elements to individual names. A starred target collects remaining values into a list. count and index are common tuple methods. Tuples can be dictionary keys only when all their components are hashable. A mutable object inside a tuple may still be modified.</p>\n<h3>Worked example</h3>\n<pre><code>record = (101, &#x27;Anu&#x27;, &#x27;Python&#x27;)\nstudent_id, name, course = record\nprint(student_id, name, course)\nprint(record[1:])\npoint = (3, 4)\nx, y = point\nprint(x*x + y*y)\nprint(type((5,)).__name__)</code></pre>\n<h3>Expected result</h3>\n<p>101 Anu Python; (&#x27;Anu&#x27;, &#x27;Python&#x27;); 25; tuple. Unpacking creates separate variable bindings.</p>\n<h3>Practice exercise</h3>\n<p>Unpack (102, &#x27;Ravi&#x27;, 80, 90) into student_id, name and a list of scores using a starred target.</p>\n<details><summary>Solution / self-check</summary><p>student_id, name, *scores = (102, &#x27;Ravi&#x27;, 80, 90); print(scores) # [80, 90]</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A tuple cannot be appended to or sorted in place. Convert to a list when you need a mutable sequence.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Unpack (102, 'Ravi', 80, 90) into student_id, name and a list of scores using a starred target.",
+            "starter": {
+              "python": "record = (101, 'Anu', 'Python')\nstudent_id, name, course = record\nprint(student_id, name, course)\nprint(record[1:])\npoint = (3, 4)\nx, y = point\nprint(x*x + y*y)\nprint(type((5,)).__name__)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "19-tuple.py"
+            },
+            "solution": "student_id, name, *scores = (102, 'Ravi', 80, 90); print(scores) # [80, 90]",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "record = (101, 'Anu', 'Python')\nstudent_id, name, course = record\nprint(student_id, name, course)\nprint(record[1:])\npoint = (3, 4)\nx, y = point\nprint(x*x + y*y)\nprint(type((5,)).__name__)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "19-tuple.py"
+        }
+      }
+    },
+    {
+      "title": "Set",
+      "module": "Data Structures in Python",
+      "page_start": 20,
+      "page_end": 20,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A set stores distinct hashable elements without providing a sequence order or positional indexing. Create a set with curly braces containing elements or use set(iterable). An empty set must be created with set(), because {} creates an empty dictionary. Set membership is typically efficient for checking whether a value is present.</p>\n<p>add inserts an element, discard removes an element if present, and remove raises KeyError when it is absent. Union combines elements, intersection finds common elements, difference keeps elements from the left set only, and symmetric difference keeps elements appearing in exactly one set. frozenset is immutable and hashable.</p>\n<h3>Worked example</h3>\n<pre><code>python = {&#x27;Anu&#x27;, &#x27;Ravi&#x27;, &#x27;Maya&#x27;}\nsql = {&#x27;Ravi&#x27;, &#x27;Maya&#x27;, &#x27;Dev&#x27;}\nprint(sorted(python | sql))\nprint(sorted(python &amp; sql))\nprint(sorted(python - sql))\npython.add(&#x27;Dev&#x27;)\npython.discard(&#x27;Unknown&#x27;)\nprint(&#x27;Dev&#x27; in python)</code></pre>\n<h3>Expected result</h3>\n<p>[&#x27;Anu&#x27;, &#x27;Dev&#x27;, &#x27;Maya&#x27;, &#x27;Ravi&#x27;]; [&#x27;Maya&#x27;, &#x27;Ravi&#x27;]; [&#x27;Anu&#x27;]; True. sorted is used for predictable display.</p>\n<h3>Practice exercise</h3>\n<p>Remove duplicates from [3, 1, 3, 2, 1] and show ascending values. Find students taking only SQL before the add operation above.</p>\n<details><summary>Solution / self-check</summary><p>print(sorted(set([3, 1, 3, 2, 1]))) gives [1, 2, 3]. Before the add, sql - python is {&#x27;Dev&#x27;}.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not rely on set iteration order. Lists cannot be set elements because they are mutable and unhashable.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Remove duplicates from [3, 1, 3, 2, 1] and show ascending values. Find students taking only SQL before the add operation above.",
+            "starter": {
+              "python": "python = {'Anu', 'Ravi', 'Maya'}\nsql = {'Ravi', 'Maya', 'Dev'}\nprint(sorted(python | sql))\nprint(sorted(python & sql))\nprint(sorted(python - sql))\npython.add('Dev')\npython.discard('Unknown')\nprint('Dev' in python)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "20-set.py"
+            },
+            "solution": "print(sorted(set([3, 1, 3, 2, 1]))) gives [1, 2, 3]. Before the add, sql - python is {'Dev'}.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "python = {'Anu', 'Ravi', 'Maya'}\nsql = {'Ravi', 'Maya', 'Dev'}\nprint(sorted(python | sql))\nprint(sorted(python & sql))\nprint(sorted(python - sql))\npython.add('Dev')\npython.discard('Unknown')\nprint('Dev' in python)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "20-set.py"
+        }
+      }
+    },
+    {
+      "title": "Dictionary",
+      "module": "Data Structures in Python",
+      "page_start": 21,
+      "page_end": 21,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A dictionary maps unique hashable keys to values. Use key: value pairs in curly braces. Keys can be strings, numbers or appropriate tuples; values can be any Python object. Dictionaries preserve insertion order in modern Python, but access is by key, not by numerical position. A repeated key replaces the previous value.</p>\n<p>Use get(key, default) to safely retrieve a possibly absent key; indexing with an absent key raises KeyError. update merges entries, pop removes a key, and items iterates key-value pairs. Dictionaries may contain nested records. A dictionary comprehension builds mappings from expressions and iterables.</p>\n<h3>Worked example</h3>\n<pre><code>student = {&#x27;id&#x27;: 101, &#x27;name&#x27;: &#x27;Anu&#x27;, &#x27;marks&#x27;: 78}\nstudent[&#x27;marks&#x27;] = 85\nstudent[&#x27;course&#x27;] = &#x27;Python&#x27;\nprint(student.get(&#x27;email&#x27;, &#x27;Not supplied&#x27;))\nfor key in (&#x27;name&#x27;, &#x27;marks&#x27;, &#x27;course&#x27;):\n    print(key, student[key])\nsquares = {n: n*n for n in range(1, 4)}\nprint(squares)</code></pre>\n<h3>Expected result</h3>\n<p>Not supplied; name Anu; marks 85; course Python; {1: 1, 2: 4, 3: 9}.</p>\n<h3>Practice exercise</h3>\n<p>Count occurrences of the words in [&#x27;python&#x27;, &#x27;sql&#x27;, &#x27;python&#x27;] using a dictionary.</p>\n<details><summary>Solution / self-check</summary><p>counts = {}; then for each word, set counts[word] = counts.get(word, 0) + 1. Expected {&#x27;python&#x27;: 2, &#x27;sql&#x27;: 1}.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Avoid adding or deleting dictionary keys while iterating directly over that dictionary. Iterate over a snapshot if necessary.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Count occurrences of the words in ['python', 'sql', 'python'] using a dictionary.",
+            "starter": {
+              "python": "student = {'id': 101, 'name': 'Anu', 'marks': 78}\nstudent['marks'] = 85\nstudent['course'] = 'Python'\nprint(student.get('email', 'Not supplied'))\nfor key in ('name', 'marks', 'course'):\n    print(key, student[key])\nsquares = {n: n*n for n in range(1, 4)}\nprint(squares)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "21-dictionary.py"
+            },
+            "solution": "counts = {}; then for each word, set counts[word] = counts.get(word, 0) + 1. Expected {'python': 2, 'sql': 1}.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "student = {'id': 101, 'name': 'Anu', 'marks': 78}\nstudent['marks'] = 85\nstudent['course'] = 'Python'\nprint(student.get('email', 'Not supplied'))\nfor key in ('name', 'marks', 'course'):\n    print(key, student[key])\nsquares = {n: n*n for n in range(1, 4)}\nprint(squares)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "21-dictionary.py"
+        }
+      }
+    },
+    {
+      "title": "More about Python Data Structures",
+      "module": "Data Structures in Python",
+      "page_start": 22,
+      "page_end": 22,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Select a structure based on the operations needed: list for editable ordered records, tuple for fixed groups, set for uniqueness or membership, and dictionary for lookup by key. Nested structures represent complex records. Python comprehensions, enumerate, zip and sorted simplify transformations when used clearly.</p>\n<p>A stack is a last-in, first-out collection; list append and pop work well for stacks. A queue is first-in, first-out; collections.deque supports efficient removal from the left. Shallow copies preserve references to nested objects. Use copy.deepcopy only when independent nested copies are required.</p>\n<h3>Worked example</h3>\n<pre><code>from collections import deque\nnames = [&#x27;Anu&#x27;, &#x27;Ravi&#x27;, &#x27;Maya&#x27;]\nmarks = [80, 90, 60]\nrecords = dict(zip(names, marks))\nprint(sorted(records.items(), key=lambda p: p[1], reverse=True))\nqueue = deque(names)\nqueue.append(&#x27;Dev&#x27;)\nprint(queue.popleft())\nstack = [&#x27;home&#x27;, &#x27;courses&#x27;]\nprint(stack.pop())</code></pre>\n<h3>Expected result</h3>\n<p>[(&#x27;Ravi&#x27;, 90), (&#x27;Anu&#x27;, 80), (&#x27;Maya&#x27;, 60)]; Anu is first out of the queue; courses is last in and first out of the stack.</p>\n<h3>Practice exercise</h3>\n<p>Use enumerate to print the names with serial numbers beginning at 1. Use a deque to serve two of the waiting students.</p>\n<details><summary>Solution / self-check</summary><p>for i, name in enumerate(names, start=1): print(i, name). For the existing queue call popleft twice, giving Ravi and Maya.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>zip stops at the shortest iterable by default. Check matching lengths before pairing data, or use zip(..., strict=True) on Python 3.10+.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Use enumerate to print the names with serial numbers beginning at 1. Use a deque to serve two of the waiting students.",
+            "starter": {
+              "python": "from collections import deque\nnames = ['Anu', 'Ravi', 'Maya']\nmarks = [80, 90, 60]\nrecords = dict(zip(names, marks))\nprint(sorted(records.items(), key=lambda p: p[1], reverse=True))\nqueue = deque(names)\nqueue.append('Dev')\nprint(queue.popleft())\nstack = ['home', 'courses']\nprint(stack.pop())",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "22-more-about-python-data-structures.py"
+            },
+            "solution": "for i, name in enumerate(names, start=1): print(i, name). For the existing queue call popleft twice, giving Ravi and Maya.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from collections import deque\nnames = ['Anu', 'Ravi', 'Maya']\nmarks = [80, 90, 60]\nrecords = dict(zip(names, marks))\nprint(sorted(records.items(), key=lambda p: p[1], reverse=True))\nqueue = deque(names)\nqueue.append('Dev')\nprint(queue.popleft())\nstack = ['home', 'courses']\nprint(stack.pop())",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "22-more-about-python-data-structures.py"
+        }
+      }
+    },
+    {
+      "title": "Introduction to OOP",
+      "module": "Object-Oriented Programming",
+      "page_start": 23,
+      "page_end": 23,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Object-oriented programming groups data and behavior into classes. A class defines a type; an object is an instance of that type. __init__ initializes a new instance. Instance attributes usually store per-object state and methods operate on that state. self refers to the instance on which a method is called.</p>\n<p>Class attributes are shared unless shadowed by an instance attribute. Instance methods receive self; class methods receive cls and are marked with @classmethod; static methods do not receive an implicit instance or class. Use objects when related state and operations belong together. __str__ defines a friendly string representation.</p>\n<h3>Worked example</h3>\n<pre><code>class Student:\n    college = &#x27;CC Learning&#x27;</code></pre>\n<pre><code>    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks</code></pre>\n<pre><code>    def passed(self):\n        return self.marks &gt;= 50</code></pre>\n<pre><code>    def __str__(self):\n        return f&#x27;{self.name}: {self.marks}&#x27;</code></pre>\n<pre><code>student = Student(&#x27;Anu&#x27;, 85)\nprint(student)\nprint(student.passed(), student.college)</code></pre>\n<h3>Expected result</h3>\n<p>Anu: 85, followed by True CC Learning. Each Student instance can have different marks.</p>\n<h3>Practice exercise</h3>\n<p>Create a Course class with title, duration and a method that returns a descriptive string. Instantiate two courses.</p>\n<details><summary>Solution / self-check</summary><p>Define __init__(self, title, duration), assign both attributes and return f&#x27;{self.title}: {self.duration} hours&#x27; from describe().</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not use a mutable class attribute for data that belongs to each individual instance. Initialize per-instance lists inside __init__.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create a Course class with title, duration and a method that returns a descriptive string. Instantiate two courses.",
+            "starter": {
+              "python": "class Student:\n    college = 'CC Learning'\n\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def passed(self):\n        return self.marks >= 50\n\n    def __str__(self):\n        return f'{self.name}: {self.marks}'\n\nstudent = Student('Anu', 85)\nprint(student)\nprint(student.passed(), student.college)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "23-introduction-to-oop.py"
+            },
+            "solution": "Define __init__(self, title, duration), assign both attributes and return f'{self.title}: {self.duration} hours' from describe().",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "class Student:\n    college = 'CC Learning'\n\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def passed(self):\n        return self.marks >= 50\n\n    def __str__(self):\n        return f'{self.name}: {self.marks}'\n\nstudent = Student('Anu', 85)\nprint(student)\nprint(student.passed(), student.college)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "23-introduction-to-oop.py"
+        }
+      }
+    },
+    {
+      "title": "Inheritance",
+      "module": "Object-Oriented Programming",
+      "page_start": 24,
+      "page_end": 24,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Inheritance allows a derived class to reuse and specialize behavior from a base class. Define class Child(Parent) to inherit accessible attributes and methods. A subclass may override a method by defining another with the same name. super() delegates according to the method resolution order, often to a base-class implementation.</p>\n<p>Inheritance can be single, multilevel, hierarchical or multiple. Multiple inheritance requires care because method lookup follows the MRO. Choose inheritance for genuine is-a relationships; composition is preferable for has-a relationships. An inherited constructor can be used unchanged or extended with super().__init__.</p>\n<h3>Worked example</h3>\n<pre><code>class Person:\n    def __init__(self, name):\n        self.name = name\n    def describe(self):\n        return self.name</code></pre>\n<pre><code>class Student(Person):\n    def __init__(self, name, course):\n        super().__init__(name)\n        self.course = course\n    def describe(self):\n        return f&#x27;{super().describe()} studies {self.course}&#x27;</code></pre>\n<pre><code>s = Student(&#x27;Ravi&#x27;, &#x27;Python&#x27;)\nprint(s.describe())\nprint(isinstance(s, Person))</code></pre>\n<h3>Expected result</h3>\n<p>Ravi studies Python; True. Student extends Person&#x27;s initialization and overrides describe.</p>\n<h3>Practice exercise</h3>\n<p>Create a Teacher subclass of Person with a subject attribute and an overridden describe method.</p>\n<details><summary>Solution / self-check</summary><p>Use super().__init__(name), assign self.subject, and return f&#x27;{self.name} teaches {self.subject}&#x27;. Test Teacher(&#x27;Maya&#x27;, &#x27;SQL&#x27;).</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Call the base initializer when required. Avoid deep inheritance chains when a small composed object is easier to understand.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create a Teacher subclass of Person with a subject attribute and an overridden describe method.",
+            "starter": {
+              "python": "class Person:\n    def __init__(self, name):\n        self.name = name\n    def describe(self):\n        return self.name\n\nclass Student(Person):\n    def __init__(self, name, course):\n        super().__init__(name)\n        self.course = course\n    def describe(self):\n        return f'{super().describe()} studies {self.course}'\n\ns = Student('Ravi', 'Python')\nprint(s.describe())\nprint(isinstance(s, Person))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "24-inheritance.py"
+            },
+            "solution": "Use super().__init__(name), assign self.subject, and return f'{self.name} teaches {self.subject}'. Test Teacher('Maya', 'SQL').",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "class Person:\n    def __init__(self, name):\n        self.name = name\n    def describe(self):\n        return self.name\n\nclass Student(Person):\n    def __init__(self, name, course):\n        super().__init__(name)\n        self.course = course\n    def describe(self):\n        return f'{super().describe()} studies {self.course}'\n\ns = Student('Ravi', 'Python')\nprint(s.describe())\nprint(isinstance(s, Person))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "24-inheritance.py"
+        }
+      }
+    },
+    {
+      "title": "Polymorphism",
+      "module": "Object-Oriented Programming",
+      "page_start": 25,
+      "page_end": 25,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Polymorphism lets different types provide behavior through a common operation. Python often uses duck typing: if an object supports the required operation, its exact class may not matter. Method overriding is a common object-oriented example, while built-in len works with several types that implement a length operation.</p>\n<p>Use consistent method names and contracts across related classes. A caller can operate on objects without branching on every type. Python does not provide Java-style method overloading by defining several methods with the same name; the last definition replaces earlier ones. Use defaults, flexible arguments or explicit dispatch when needed.</p>\n<h3>Worked example</h3>\n<pre><code>class EmailNotice:\n    def send(self):\n        return &#x27;Email notification&#x27;</code></pre>\n<pre><code>class AppNotice:\n    def send(self):\n        return &#x27;App notification&#x27;</code></pre>\n<pre><code>def notify(channel):\n    print(channel.send())</code></pre>\n<pre><code>for channel in [EmailNotice(), AppNotice()]:\n    notify(channel)\nprint(len(&#x27;Python&#x27;), len([1, 2, 3]))</code></pre>\n<h3>Expected result</h3>\n<p>Email notification; App notification; 6 3. notify uses the same interface for two independent classes.</p>\n<h3>Practice exercise</h3>\n<p>Add SMSNotice with a send method that returns &#x27;SMS notification&#x27;. Pass an instance to notify.</p>\n<details><summary>Solution / self-check</summary><p>class SMSNotice: followed by def send(self): return &#x27;SMS notification&#x27; indented inside. notify(SMSNotice()) prints the new message.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A shared method name is not enough: maintain compatible meaning, inputs and return types for interchangeable objects.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Add SMSNotice with a send method that returns 'SMS notification'. Pass an instance to notify.",
+            "starter": {
+              "python": "class EmailNotice:\n    def send(self):\n        return 'Email notification'\n\nclass AppNotice:\n    def send(self):\n        return 'App notification'\n\ndef notify(channel):\n    print(channel.send())\n\nfor channel in [EmailNotice(), AppNotice()]:\n    notify(channel)\nprint(len('Python'), len([1, 2, 3]))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "25-polymorphism.py"
+            },
+            "solution": "class SMSNotice: followed by def send(self): return 'SMS notification' indented inside. notify(SMSNotice()) prints the new message.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "class EmailNotice:\n    def send(self):\n        return 'Email notification'\n\nclass AppNotice:\n    def send(self):\n        return 'App notification'\n\ndef notify(channel):\n    print(channel.send())\n\nfor channel in [EmailNotice(), AppNotice()]:\n    notify(channel)\nprint(len('Python'), len([1, 2, 3]))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "25-polymorphism.py"
+        }
+      }
+    },
+    {
+      "title": "Abstraction",
+      "module": "Object-Oriented Programming",
+      "page_start": 26,
+      "page_end": 26,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Abstraction exposes essential behavior while hiding implementation complexity. Users of an object need to understand its public contract rather than its internal algorithm. An abstract base class can formalize an interface using abc.ABC and @abstractmethod. A concrete subclass must implement all remaining abstract methods before it can be instantiated.</p>\n<p>Abstraction is also possible through ordinary functions, protocols and well-designed APIs. It differs from encapsulation: abstraction focuses on what an object does, while encapsulation controls how related state and implementation are organized. The example defines a scoring contract with two implementations.</p>\n<h3>Worked example</h3>\n<pre><code>from abc import ABC, abstractmethod</code></pre>\n<pre><code>class Assessment(ABC):\n    @abstractmethod\n    def score(self):\n        pass</code></pre>\n<pre><code>class Quiz(Assessment):\n    def score(self):\n        return 8</code></pre>\n<pre><code>class Assignment(Assessment):\n    def score(self):\n        return 15</code></pre>\n<pre><code>print([item.score() for item in [Quiz(), Assignment()]])</code></pre>\n<h3>Expected result</h3>\n<p>[8, 15]. Attempting Assessment() would raise TypeError because score is abstract.</p>\n<h3>Practice exercise</h3>\n<p>Create a Project subclass that implements score and returns 20. Then add an instance to the assessment list.</p>\n<details><summary>Solution / self-check</summary><p>class Project(Assessment): define score(self) returning 20. The new list of scores is [8, 15, 20].</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Abstract base classes enforce implementation of abstract methods, not the correctness of returned values; test the contract separately.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create a Project subclass that implements score and returns 20. Then add an instance to the assessment list.",
+            "starter": {
+              "python": "from abc import ABC, abstractmethod\n\nclass Assessment(ABC):\n    @abstractmethod\n    def score(self):\n        pass\n\nclass Quiz(Assessment):\n    def score(self):\n        return 8\n\nclass Assignment(Assessment):\n    def score(self):\n        return 15\n\nprint([item.score() for item in [Quiz(), Assignment()]])",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "26-abstraction.py"
+            },
+            "solution": "class Project(Assessment): define score(self) returning 20. The new list of scores is [8, 15, 20].",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from abc import ABC, abstractmethod\n\nclass Assessment(ABC):\n    @abstractmethod\n    def score(self):\n        pass\n\nclass Quiz(Assessment):\n    def score(self):\n        return 8\n\nclass Assignment(Assessment):\n    def score(self):\n        return 15\n\nprint([item.score() for item in [Quiz(), Assignment()]])",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "26-abstraction.py"
+        }
+      }
+    },
+    {
+      "title": "Encapsulation",
+      "module": "Object-Oriented Programming",
+      "page_start": 27,
+      "page_end": 27,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Encapsulation bundles state with the methods that maintain it, enabling an object to protect its invariants. Python uses conventions: a leading underscore indicates non-public implementation details, and a double leading underscore triggers name mangling for ordinary class attributes. Neither convention creates a security boundary.</p>\n<p>Properties allow controlled attribute access using @property and an optional setter. Validate changes before assigning them. Expose useful methods rather than encouraging callers to modify internals directly. Avoid relying on naming conventions to protect secrets; actual security requires appropriate access controls outside the object.</p>\n<h3>Worked example</h3>\n<pre><code>class Progress:\n    def __init__(self):\n        self._percent = 0</code></pre>\n<pre><code>    @property\n    def percent(self):\n        return self._percent</code></pre>\n<pre><code>    @percent.setter\n    def percent(self, value):\n        if not 0 &lt;= value &lt;= 100:\n            raise ValueError(&#x27;Progress must be 0 to 100&#x27;)\n        self._percent = value</code></pre>\n<pre><code>p = Progress()\np.percent = 75\nprint(p.percent)</code></pre>\n<h3>Expected result</h3>\n<p>75. Setting p.percent = 120 would raise ValueError and preserve the previous valid state.</p>\n<h3>Practice exercise</h3>\n<p>Modify the setter to allow only integer progress, and test 50, 50.5 and -1.</p>\n<details><summary>Solution / self-check</summary><p>Check type(value) is int and 0 &lt;= value &lt;= 100 before assigning. Accept 50, reject 50.5 and -1.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not treat underscore or name-mangled fields as private security mechanisms. Validate data at application boundaries too.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Modify the setter to allow only integer progress, and test 50, 50.5 and -1.",
+            "starter": {
+              "python": "class Progress:\n    def __init__(self):\n        self._percent = 0\n\n    @property\n    def percent(self):\n        return self._percent\n\n    @percent.setter\n    def percent(self, value):\n        if not 0 <= value <= 100:\n            raise ValueError('Progress must be 0 to 100')\n        self._percent = value\n\np = Progress()\np.percent = 75\nprint(p.percent)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "27-encapsulation.py"
+            },
+            "solution": "Check type(value) is int and 0 <= value <= 100 before assigning. Accept 50, reject 50.5 and -1.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "class Progress:\n    def __init__(self):\n        self._percent = 0\n\n    @property\n    def percent(self):\n        return self._percent\n\n    @percent.setter\n    def percent(self, value):\n        if not 0 <= value <= 100:\n            raise ValueError('Progress must be 0 to 100')\n        self._percent = value\n\np = Progress()\np.percent = 75\nprint(p.percent)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "27-encapsulation.py"
+        }
+      }
+    },
+    {
+      "title": "Exception Handling",
+      "module": "Advanced Python",
+      "page_start": 28,
+      "page_end": 28,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Exceptions signal problems encountered while a program runs. A try block contains operations that may fail; except handles selected exception types; else runs when the try block succeeds; finally runs when leaving the try statement, including after a handled or propagated exception. Use raise to signal an invalid state deliberately.</p>\n<p>Syntax errors prevent parsing, whereas exceptions such as ValueError, TypeError, KeyError and FileNotFoundError occur during execution. Catch only errors you can handle. Use specific types rather than a bare except, and avoid silently suppressing unexpected failures. Context managers automatically release resources.</p>\n<h3>Worked example</h3>\n<pre><code>def divide(text, divisor):\n    try:\n        number = int(text)\n        result = number / divisor\n    except ValueError:\n        return &#x27;Invalid integer&#x27;\n    except ZeroDivisionError:\n        return &#x27;Cannot divide by zero&#x27;\n    else:\n        return result</code></pre>\n<pre><code>print(divide(&#x27;12&#x27;, 3))\nprint(divide(&#x27;abc&#x27;, 3))\nprint(divide(&#x27;12&#x27;, 0))</code></pre>\n<h3>Expected result</h3>\n<p>4.0; Invalid integer; Cannot divide by zero. Each exception selects its matching handler.</p>\n<h3>Practice exercise</h3>\n<p>Write parse_mark(text) that returns an integer from 0 to 100 and raises ValueError otherwise. Test &#x27;80&#x27; and &#x27;120&#x27;.</p>\n<details><summary>Solution / self-check</summary><p>Convert with int(text); if not 0 &lt;= mark &lt;= 100: raise ValueError(&#x27;Invalid mark&#x27;); return mark. Catch ValueError in the caller.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not use exceptions to hide programming bugs. Use finally or with for cleanup, not to overwrite a pending return value.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Write parse_mark(text) that returns an integer from 0 to 100 and raises ValueError otherwise. Test '80' and '120'.",
+            "starter": {
+              "python": "def divide(text, divisor):\n    try:\n        number = int(text)\n        result = number / divisor\n    except ValueError:\n        return 'Invalid integer'\n    except ZeroDivisionError:\n        return 'Cannot divide by zero'\n    else:\n        return result\n\nprint(divide('12', 3))\nprint(divide('abc', 3))\nprint(divide('12', 0))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "28-exception-handling.py"
+            },
+            "solution": "Convert with int(text); if not 0 <= mark <= 100: raise ValueError('Invalid mark'); return mark. Catch ValueError in the caller.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def divide(text, divisor):\n    try:\n        number = int(text)\n        result = number / divisor\n    except ValueError:\n        return 'Invalid integer'\n    except ZeroDivisionError:\n        return 'Cannot divide by zero'\n    else:\n        return result\n\nprint(divide('12', 3))\nprint(divide('abc', 3))\nprint(divide('12', 0))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "28-exception-handling.py"
+        }
+      }
+    },
+    {
+      "title": "Multi-threading",
+      "module": "Advanced Python",
+      "page_start": 29,
+      "page_end": 29,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A thread is an execution flow within a process. Threads share memory, which makes communication convenient but can introduce races when multiple threads modify the same data. Python&#x27;s threading module creates threads; start launches them and join waits for completion. Locks protect critical sections; queues transfer work safely between threads.</p>\n<p>Threads are useful for overlapping I/O such as waiting for files or network responses. In common GIL-enabled CPython builds, threads usually do not accelerate CPU-bound Python code; free-threaded builds can behave differently. Use multiprocessing for appropriate CPU-intensive workloads. The example protects a shared counter with a lock.</p>\n<h3>Worked example</h3>\n<pre><code>from threading import Thread, Lock</code></pre>\n<pre><code>completed = 0\nlock = Lock()</code></pre>\n<pre><code>def worker():\n    global completed\n    for _ in range(1000):\n        with lock:\n            completed += 1</code></pre>\n<pre><code>threads = [Thread(target=worker) for _ in range(3)]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\nprint(completed)</code></pre>\n<h3>Expected result</h3>\n<p>3000 after all three threads complete. The lock prevents competing updates to the shared counter.</p>\n<h3>Practice exercise</h3>\n<p>Change the program to use four threads, each incrementing 500 times. Predict the result before running.</p>\n<details><summary>Solution / self-check</summary><p>Change range(1000) to range(500) and range(3) to range(4). Expected result: 2000.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not depend on thread execution order. Keep lock-protected sections short and avoid acquiring multiple locks in inconsistent order.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Change the program to use four threads, each incrementing 500 times. Predict the result before running.",
+            "starter": {
+              "python": "from threading import Thread, Lock\n\ncompleted = 0\nlock = Lock()\n\ndef worker():\n    global completed\n    for _ in range(1000):\n        with lock:\n            completed += 1\n\nthreads = [Thread(target=worker) for _ in range(3)]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\nprint(completed)",
+              "stdin": "",
+              "localOnly": true,
+              "filename": "29-multi-threading.py"
+            },
+            "solution": "Change range(1000) to range(500) and range(3) to range(4). Expected result: 2000.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from threading import Thread, Lock\n\ncompleted = 0\nlock = Lock()\n\ndef worker():\n    global completed\n    for _ in range(1000):\n        with lock:\n            completed += 1\n\nthreads = [Thread(target=worker) for _ in range(3)]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\nprint(completed)",
+          "stdin": "",
+          "localOnly": true,
+          "filename": "29-multi-threading.py"
+        },
+        "note": "This threading lesson requires local CPython; browser Python does not support native threads. Download the example and execute it locally."
+      }
+    },
+    {
+      "title": "Iterators",
+      "module": "Advanced Python",
+      "page_start": 30,
+      "page_end": 30,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>An iterable is an object that can provide an iterator, such as a list, tuple, string or range. An iterator yields successive values through next(). iter() obtains an iterator; next() raises StopIteration when exhausted unless a default is supplied. A for loop uses this protocol automatically.</p>\n<p>A custom iterator implements __iter__ returning itself and __next__ returning the next value or raising StopIteration. Iterators are generally single-pass and may generate values lazily. Create a new iterator to traverse an ordinary collection again. The example creates a finite sequence of lesson numbers.</p>\n<h3>Worked example</h3>\n<pre><code>class Lessons:\n    def __init__(self, total):\n        self.current = 0\n        self.total = total\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current &gt;= self.total:\n            raise StopIteration\n        self.current += 1\n        return self.current</code></pre>\n<pre><code>it = Lessons(3)\nprint(next(it))\nprint(list(it))\nprint(next(it, &#x27;Done&#x27;))</code></pre>\n<h3>Expected result</h3>\n<p>1; [2, 3]; Done. list consumes the remaining values; next with a default handles exhaustion.</p>\n<h3>Practice exercise</h3>\n<p>Create a new Lessons(4) iterator and print each value using a for loop. Then attempt to reuse it.</p>\n<details><summary>Solution / self-check</summary><p>it = Lessons(4); use for n in it: print(n). A second loop produces no values because it is exhausted.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Do not confuse an iterable with an iterator. A list can be traversed again; an exhausted iterator generally cannot.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create a new Lessons(4) iterator and print each value using a for loop. Then attempt to reuse it.",
+            "starter": {
+              "python": "class Lessons:\n    def __init__(self, total):\n        self.current = 0\n        self.total = total\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.total:\n            raise StopIteration\n        self.current += 1\n        return self.current\n\nit = Lessons(3)\nprint(next(it))\nprint(list(it))\nprint(next(it, 'Done'))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "30-iterators.py"
+            },
+            "solution": "it = Lessons(4); use for n in it: print(n). A second loop produces no values because it is exhausted.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "class Lessons:\n    def __init__(self, total):\n        self.current = 0\n        self.total = total\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.total:\n            raise StopIteration\n        self.current += 1\n        return self.current\n\nit = Lessons(3)\nprint(next(it))\nprint(list(it))\nprint(next(it, 'Done'))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "30-iterators.py"
+        }
+      }
+    },
+    {
+      "title": "Generators",
+      "module": "Advanced Python",
+      "page_start": 31,
+      "page_end": 31,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A generator function uses yield to produce one value and suspend its execution. Calling the function returns a generator iterator without executing its body immediately. Each next() resumes execution until the next yield or termination. Generators are useful for streaming data and avoiding large intermediate lists.</p>\n<p>A generator expression uses parentheses and comprehension-like syntax. It produces values lazily, while a list comprehension builds a complete list. A generator is normally consumed once. Use yield from to delegate to another iterable when appropriate. The example yields only passing scores without building an additional list.</p>\n<h3>Worked example</h3>\n<pre><code>def passing_scores(scores):\n    for mark in scores:\n        if mark &gt;= 50:\n            yield mark</code></pre>\n<pre><code>result = passing_scores([40, 75, 90, 30, 60])\nprint(next(result))\nprint(list(result))\nprint(list(result))\nsquares = (n*n for n in range(4))\nprint(sum(squares))</code></pre>\n<h3>Expected result</h3>\n<p>75; [90, 60]; []; 14. The second list conversion is empty because the generator was already exhausted.</p>\n<h3>Practice exercise</h3>\n<p>Write a generator that yields even numbers from 0 up to but not including a supplied limit. Test limit 7.</p>\n<details><summary>Solution / self-check</summary><p>def evens(limit): yield from range(0, limit, 2). print(list(evens(7))) displays [0, 2, 4, 6].</p></details>\n<h3>Common mistake / best practice</h3>\n<p>A generator may be infinite. Do not convert an unbounded generator to a list; consume only the values required.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Write a generator that yields even numbers from 0 up to but not including a supplied limit. Test limit 7.",
+            "starter": {
+              "python": "def passing_scores(scores):\n    for mark in scores:\n        if mark >= 50:\n            yield mark\n\nresult = passing_scores([40, 75, 90, 30, 60])\nprint(next(result))\nprint(list(result))\nprint(list(result))\nsquares = (n*n for n in range(4))\nprint(sum(squares))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "31-generators.py"
+            },
+            "solution": "def evens(limit): yield from range(0, limit, 2). print(list(evens(7))) displays [0, 2, 4, 6].",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def passing_scores(scores):\n    for mark in scores:\n        if mark >= 50:\n            yield mark\n\nresult = passing_scores([40, 75, 90, 30, 60])\nprint(next(result))\nprint(list(result))\nprint(list(result))\nsquares = (n*n for n in range(4))\nprint(sum(squares))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "31-generators.py"
+        }
+      }
+    },
+    {
+      "title": "Decorators",
+      "module": "Advanced Python",
+      "page_start": 32,
+      "page_end": 32,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>A decorator receives a callable and returns a replacement callable, often a wrapper that extends behavior without changing the original function body. The syntax @decorate above a function definition is approximately equivalent to assigning function = decorate(function). Decorators support reusable logging, timing and validation.</p>\n<p>A wrapper often forwards *args and **kwargs to the original function and returns its result. functools.wraps copies useful metadata such as the original name and docstring. Stacked decorators are applied from the bottom upward. Avoid wrappers that accidentally swallow results or exceptions.</p>\n<h3>Worked example</h3>\n<pre><code>from functools import wraps</code></pre>\n<pre><code>def announce(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f&#x27;Running {func.__name__}&#x27;)\n        return func(*args, **kwargs)\n    return wrapper</code></pre>\n<pre><code>@announce\ndef add(a, b):\n    return a + b</code></pre>\n<pre><code>print(add(4, 6))\nprint(add.__name__)</code></pre>\n<h3>Expected result</h3>\n<p>Running add; 10; add. The decorator adds logging while preserving the return value and function name.</p>\n<h3>Practice exercise</h3>\n<p>Create a decorator that prints &#x27;Finished&#x27; after a successful function call while preserving the returned value.</p>\n<details><summary>Solution / self-check</summary><p>In wrapper, assign result = func(*args, **kwargs), print(&#x27;Finished&#x27;), then return result. Use @wraps(func) on the wrapper.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Logging wrappers should not expose sensitive inputs. Use finally only if cleanup or logging must occur even when an exception is raised.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Create a decorator that prints 'Finished' after a successful function call while preserving the returned value.",
+            "starter": {
+              "python": "from functools import wraps\n\ndef announce(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f'Running {func.__name__}')\n        return func(*args, **kwargs)\n    return wrapper\n\n@announce\ndef add(a, b):\n    return a + b\n\nprint(add(4, 6))\nprint(add.__name__)",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "32-decorators.py"
+            },
+            "solution": "In wrapper, assign result = func(*args, **kwargs), print('Finished'), then return result. Use @wraps(func) on the wrapper.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from functools import wraps\n\ndef announce(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f'Running {func.__name__}')\n        return func(*args, **kwargs)\n    return wrapper\n\n@announce\ndef add(a, b):\n    return a + b\n\nprint(add(4, 6))\nprint(add.__name__)",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "32-decorators.py"
+        }
+      }
+    },
+    {
+      "title": "Manipulating Collections",
+      "module": "Advanced Python",
+      "page_start": 33,
+      "page_end": 33,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Collection processing includes filtering, sorting, grouping, counting and transforming records. Comprehensions are ideal for short transformations. sorted accepts a key function and returns a new list; Python sorting is stable. map and filter return iterators. Use any and all for predicate tests, and enumerate or zip to combine sequences.</p>\n<p>The collections module provides Counter for frequencies, defaultdict for automatic initial values and deque for efficient operations at both ends. itertools supplies lazy tools for combining or slicing iterables. Prefer clear loops over complex nested expressions when transformations require several steps.</p>\n<h3>Worked example</h3>\n<pre><code>from collections import Counter, defaultdict</code></pre>\n<pre><code>courses = [&#x27;Python&#x27;, &#x27;SQL&#x27;, &#x27;Python&#x27;, &#x27;CSS&#x27;]\nprint(Counter(courses).most_common(1))\ngroups = defaultdict(list)\nfor name, course in [(&#x27;Anu&#x27;, &#x27;Python&#x27;), (&#x27;Ravi&#x27;, &#x27;SQL&#x27;),\n                     (&#x27;Maya&#x27;, &#x27;Python&#x27;)]:\n    groups[course].append(name)\nprint(dict(groups))\nmarks = [72, 95, 45, 80]\nprint(sorted(m for m in marks if m &gt;= 50))\nprint(all(m &gt;= 0 for m in marks))</code></pre>\n<h3>Expected result</h3>\n<p>[(&#x27;Python&#x27;, 2)]; {&#x27;Python&#x27;: [&#x27;Anu&#x27;, &#x27;Maya&#x27;], &#x27;SQL&#x27;: [&#x27;Ravi&#x27;]}; [72, 80, 95]; True.</p>\n<h3>Practice exercise</h3>\n<p>Count letter frequencies in &#x27;banana&#x27; and return the two most common letters. Group scores by Pass or Fail.</p>\n<details><summary>Solution / self-check</summary><p>Counter(&#x27;banana&#x27;).most_common(2) gives [(&#x27;a&#x27;, 3), (&#x27;n&#x27;, 2)]. Use defaultdict(list); append each score under &#x27;Pass&#x27; if &gt;= 50, otherwise &#x27;Fail&#x27;.</p></details>\n<h3>Common mistake / best practice</h3>\n<p>all([]) is True and any([]) is False. Check whether a collection is empty before interpreting aggregate results as evidence of success.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Count letter frequencies in 'banana' and return the two most common letters. Group scores by Pass or Fail.",
+            "starter": {
+              "python": "from collections import Counter, defaultdict\n\ncourses = ['Python', 'SQL', 'Python', 'CSS']\nprint(Counter(courses).most_common(1))\ngroups = defaultdict(list)\nfor name, course in [('Anu', 'Python'), ('Ravi', 'SQL'),\n                     ('Maya', 'Python')]:\n    groups[course].append(name)\nprint(dict(groups))\nmarks = [72, 95, 45, 80]\nprint(sorted(m for m in marks if m >= 50))\nprint(all(m >= 0 for m in marks))",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "33-manipulating-collections.py"
+            },
+            "solution": "Counter('banana').most_common(2) gives [('a', 3), ('n', 2)]. Use defaultdict(list); append each score under 'Pass' if >= 50, otherwise 'Fail'.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from collections import Counter, defaultdict\n\ncourses = ['Python', 'SQL', 'Python', 'CSS']\nprint(Counter(courses).most_common(1))\ngroups = defaultdict(list)\nfor name, course in [('Anu', 'Python'), ('Ravi', 'SQL'),\n                     ('Maya', 'Python')]:\n    groups[course].append(name)\nprint(dict(groups))\nmarks = [72, 95, 45, 80]\nprint(sorted(m for m in marks if m >= 50))\nprint(all(m >= 0 for m in marks))",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "33-manipulating-collections.py"
+        }
+      }
+    },
+    {
+      "title": "File Handling in Python",
+      "module": "Advanced Python",
+      "page_start": 34,
+      "page_end": 34,
+      "duration": "Self-paced",
+      "content": "<h3>Concept and key principles</h3>\n<p>Files allow data to survive after a program exits. open accepts a path, mode and optionally an encoding. Mode r reads, w creates or truncates, a appends, x creates only if absent, and b selects binary data. Use with to close files automatically. Text read returns strings; binary read returns bytes.</p>\n<p>pathlib represents filesystem paths. read, readline and iteration retrieve data; write adds text without automatically appending a newline. JSON stores structured data and CSV stores tabular records. Handle missing or malformed files. Work inside a practice folder and never overwrite important files while experimenting.</p>\n<h3>Worked example</h3>\n<pre><code>from pathlib import Path\nimport json\nfrom tempfile import TemporaryDirectory</code></pre>\n<pre><code>with TemporaryDirectory() as folder:\n    path = Path(folder) / &#x27;progress.json&#x27;\n    data = {&#x27;student&#x27;: &#x27;Anu&#x27;, &#x27;completed&#x27;: 3}\n    with path.open(&#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as file:\n        json.dump(data, file)\n    with path.open(&#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:\n        saved = json.load(file)\n    print(saved[&#x27;student&#x27;], saved[&#x27;completed&#x27;])\n    print(path.exists())</code></pre>\n<h3>Expected result</h3>\n<p>Anu 3; True. The temporary folder and its practice file are removed automatically when the outer context exits.</p>\n<h3>Practice exercise</h3>\n<p>Write three course names to courses.txt, one per line, then read and display them. Use a temporary folder for the exercise.</p>\n<details><summary>Solution / self-check</summary><p>Inside TemporaryDirectory, use Path(folder) / &#x27;courses.txt&#x27;; write_text(&#x27;Python\\nSQL\\nCSS\\n&#x27;, encoding=&#x27;utf-8&#x27;), then read_text(encoding=&#x27;utf-8&#x27;).splitlines().</p></details>\n<h3>Common mistake / best practice</h3>\n<p>Mode w truncates existing data. Validate untrusted file paths, catch OSError where appropriate and never deserialize untrusted pickle files.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Write three course names to courses.txt, one per line, then read and display them. Use a temporary folder for the exercise.",
+            "starter": {
+              "python": "from pathlib import Path\nimport json\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'progress.json'\n    data = {'student': 'Anu', 'completed': 3}\n    with path.open('w', encoding='utf-8') as file:\n        json.dump(data, file)\n    with path.open('r', encoding='utf-8') as file:\n        saved = json.load(file)\n    print(saved['student'], saved['completed'])\n    print(path.exists())",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "34-file-handling-in-python.py"
+            },
+            "solution": "Inside TemporaryDirectory, use Path(folder) / 'courses.txt'; write_text('Python\\nSQL\\nCSS\\n', encoding='utf-8'), then read_text(encoding='utf-8').splitlines().",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from pathlib import Path\nimport json\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'progress.json'\n    data = {'student': 'Anu', 'completed': 3}\n    with path.open('w', encoding='utf-8') as file:\n        json.dump(data, file)\n    with path.open('r', encoding='utf-8') as file:\n        saved = json.load(file)\n    print(saved['student'], saved['completed'])\n    print(path.exists())",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "34-file-handling-in-python.py"
+        }
+      }
+    },
+    {
+      "title": "Prime number checker",
+      "module": "Applied Labs",
+      "page_start": 35,
+      "page_end": 35,
+      "duration": "Self-paced",
+      "content": "<h3>Goal</h3>\n<p>Write a function to determine whether an integer is prime. A prime is a whole number greater than 1 with exactly two positive divisors: 1 and itself. Use a loop, a conditional, early return and the integer square root to avoid unnecessary work.</p>\n<h3>Implementation</h3>\n<pre><code>from math import isqrt</code></pre>\n<pre><code>def is_prime(n):\n    if n &lt; 2:\n        return False\n    for divisor in range(2, isqrt(n) + 1):\n        if n % divisor == 0:\n            return False\n    return True</code></pre>\n<pre><code>for n in [1, 2, 9, 17, 25]:\n    print(n, is_prime(n))\nprint([n for n in range(2, 21) if is_prime(n)])</code></pre>\n<h3>Expected output</h3>\n<p>1 False; 2 True; 9 False; 17 True; 25 False. Primes up to 20: [2, 3, 5, 7, 11, 13, 17, 19].</p>\n<h3>How it works</h3>\n<p>If n is composite, at least one factor is no larger than its square root. Checking through isqrt(n) is sufficient. The function returns False immediately on finding a divisor and True only when no divisor is found.</p>\n<h3>Practice tasks</h3>\n<p>1. Read a number using input and validate it. 2. Print primes in an inclusive interval. 3. Test 0, negative values and perfect squares.</p>\n<details><summary>Solution outline</summary><p>Use int(input()) inside a try/except ValueError. For an interval, iterate range(start, end + 1) and filter using is_prime. Negative numbers and 0 are not prime; 49 is not prime.</p></details>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "1. Read a number using input and validate it. 2. Print primes in an inclusive interval. 3. Test 0, negative values and perfect squares.",
+            "starter": {
+              "python": "from math import isqrt\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for divisor in range(2, isqrt(n) + 1):\n        if n % divisor == 0:\n            return False\n    return True\n\nfor n in [1, 2, 9, 17, 25]:\n    print(n, is_prime(n))\nprint([n for n in range(2, 21) if is_prime(n)])",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "35-prime-number-checker.py"
+            },
+            "solution": "Use int(input()) inside a try/except ValueError. For an interval, iterate range(start, end + 1) and filter using is_prime. Negative numbers and 0 are not prime; 49 is not prime.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from math import isqrt\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for divisor in range(2, isqrt(n) + 1):\n        if n % divisor == 0:\n            return False\n    return True\n\nfor n in [1, 2, 9, 17, 25]:\n    print(n, is_prime(n))\nprint([n for n in range(2, 21) if is_prime(n)])",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "35-prime-number-checker.py"
+        }
+      }
+    },
+    {
+      "title": "Student marks report",
+      "module": "Applied Labs",
+      "page_start": 36,
+      "page_end": 36,
+      "duration": "Self-paced",
+      "content": "<h3>Goal</h3>\n<p>Accept a set of valid marks, calculate an average and assign a grade. Demonstrate functions, lists, validation and formatted output. Use these illustrative thresholds for the lab only, not as an official college grading policy.</p>\n<h3>Implementation</h3>\n<pre><code>def report(marks):\n    if not marks or not all(0 &lt;= m &lt;= 100 for m in marks):\n        raise ValueError(&#x27;Marks must be between 0 and 100&#x27;)\n    average = sum(marks) / len(marks)\n    if average &gt;= 90:\n        grade = &#x27;A&#x27;\n    elif average &gt;= 75:\n        grade = &#x27;B&#x27;\n    elif average &gt;= 50:\n        grade = &#x27;C&#x27;\n    else:\n        grade = &#x27;Fail&#x27;\n    return {&#x27;average&#x27;: average, &#x27;grade&#x27;: grade,\n            &#x27;highest&#x27;: max(marks), &#x27;lowest&#x27;: min(marks)}</code></pre>\n<pre><code>result = report([80, 90, 70])\nprint(f&quot;Average: {result[&#x27;average&#x27;]:.2f}&quot;)\nprint(result[&#x27;grade&#x27;], result[&#x27;highest&#x27;], result[&#x27;lowest&#x27;])</code></pre>\n<h3>Expected output</h3>\n<p>Average: 80.00, followed by B 90 70.</p>\n<h3>Practice tasks</h3>\n<p>Test a list with a single mark, an empty list and a score of 110. Add a count of passing marks. Save the report as a JSON file.</p>\n<details><summary>Solution outline</summary><p>A single mark is accepted; the empty list and 110 raise ValueError. Add passing = sum(m &gt;= 50 for m in marks) to the returned dictionary. Use json.dump(result, file) inside a with open block to save the record.</p></details>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Test a list with a single mark, an empty list and a score of 110. Add a count of passing marks. Save the report as a JSON file.",
+            "starter": {
+              "python": "def report(marks):\n    if not marks or not all(0 <= m <= 100 for m in marks):\n        raise ValueError('Marks must be between 0 and 100')\n    average = sum(marks) / len(marks)\n    if average >= 90:\n        grade = 'A'\n    elif average >= 75:\n        grade = 'B'\n    elif average >= 50:\n        grade = 'C'\n    else:\n        grade = 'Fail'\n    return {'average': average, 'grade': grade,\n            'highest': max(marks), 'lowest': min(marks)}\n\nresult = report([80, 90, 70])\nprint(f\"Average: {result['average']:.2f}\")\nprint(result['grade'], result['highest'], result['lowest'])",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "36-student-marks-report.py"
+            },
+            "solution": "A single mark is accepted; the empty list and 110 raise ValueError. Add passing = sum(m >= 50 for m in marks) to the returned dictionary. Use json.dump(result, file) inside a with open block to save the record.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "def report(marks):\n    if not marks or not all(0 <= m <= 100 for m in marks):\n        raise ValueError('Marks must be between 0 and 100')\n    average = sum(marks) / len(marks)\n    if average >= 90:\n        grade = 'A'\n    elif average >= 75:\n        grade = 'B'\n    elif average >= 50:\n        grade = 'C'\n    else:\n        grade = 'Fail'\n    return {'average': average, 'grade': grade,\n            'highest': max(marks), 'lowest': min(marks)}\n\nresult = report([80, 90, 70])\nprint(f\"Average: {result['average']:.2f}\")\nprint(result['grade'], result['highest'], result['lowest'])",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "36-student-marks-report.py"
+        }
+      }
+    },
+    {
+      "title": "CC Learning progress tracker",
+      "module": "Capstone Project",
+      "page_start": 37,
+      "page_end": 37,
+      "duration": "Self-paced",
+      "content": "<h3>Project brief</h3>\n<p>Build a command-line prototype for tracking lesson completion. Each course has a name, total lesson count and completed count. Validate the count, prevent progress from exceeding the total, display percentages and save the data to a JSON file. The project uses local sample data, not production student records.</p>\n<h3>tracker.py - data model and persistence</h3>\n<pre><code>from dataclasses import dataclass, asdict\nfrom pathlib import Path\nimport json</code></pre>\n<pre><code>@dataclass\nclass Course:\n    title: str\n    total: int\n    completed: int = 0</code></pre>\n<pre><code>    def __post_init__(self):\n        if (not self.title.strip() or type(self.total) is not int\n                or type(self.completed) is not int\n                or not 0 &lt;= self.completed &lt;= self.total\n                or self.total &lt;= 0):\n            raise ValueError(&#x27;Invalid course record&#x27;)</code></pre>\n<pre><code>    def complete(self):\n        if self.completed &lt; self.total:\n            self.completed += 1</code></pre>\n<pre><code>    @property\n    def percent(self):\n        return 100 * self.completed / self.total</code></pre>\n<pre><code>def save(courses, path):\n    rows = [asdict(course) for course in courses]\n    path.write_text(json.dumps(rows, indent=2), encoding=&#x27;utf-8&#x27;)</code></pre>\n<pre><code>def load(path):\n    rows = json.loads(path.read_text(encoding=&#x27;utf-8&#x27;))\n    return [Course(**row) for row in rows]</code></pre>\n<h3>Implementation notes</h3>\n<p>dataclass creates an initializer for the fields. __post_init__ validates records after initialization. complete caps progress at the total. asdict converts each instance into a mapping that JSON can store.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Implement the data model and validate a course record. Continue to the next chapter for the entry point.",
+            "starter": {
+              "python": "from dataclasses import dataclass, asdict\nfrom pathlib import Path\nimport json\n\n@dataclass\nclass Course:\n    title: str\n    total: int\n    completed: int = 0\n\n    def __post_init__(self):\n        if (not self.title.strip() or type(self.total) is not int\n                or type(self.completed) is not int\n                or not 0 <= self.completed <= self.total\n                or self.total <= 0):\n            raise ValueError('Invalid course record')\n\n    def complete(self):\n        if self.completed < self.total:\n            self.completed += 1\n\n    @property\n    def percent(self):\n        return 100 * self.completed / self.total\n\ndef save(courses, path):\n    rows = [asdict(course) for course in courses]\n    path.write_text(json.dumps(rows, indent=2), encoding='utf-8')\n\ndef load(path):\n    rows = json.loads(path.read_text(encoding='utf-8'))\n    return [Course(**row) for row in rows]",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "37-cc-learning-progress-tracker.py"
+            },
+            "solution": "See the application entry point in the next chapter.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from dataclasses import dataclass, asdict\nfrom pathlib import Path\nimport json\n\n@dataclass\nclass Course:\n    title: str\n    total: int\n    completed: int = 0\n\n    def __post_init__(self):\n        if (not self.title.strip() or type(self.total) is not int\n                or type(self.completed) is not int\n                or not 0 <= self.completed <= self.total\n                or self.total <= 0):\n            raise ValueError('Invalid course record')\n\n    def complete(self):\n        if self.completed < self.total:\n            self.completed += 1\n\n    @property\n    def percent(self):\n        return 100 * self.completed / self.total\n\ndef save(courses, path):\n    rows = [asdict(course) for course in courses]\n    path.write_text(json.dumps(rows, indent=2), encoding='utf-8')\n\ndef load(path):\n    rows = json.loads(path.read_text(encoding='utf-8'))\n    return [Course(**row) for row in rows]",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "37-cc-learning-progress-tracker.py"
+        }
+      }
+    },
+    {
+      "title": "Run, test and extend",
+      "module": "Capstone Project",
+      "page_start": 38,
+      "page_end": 38,
+      "duration": "Self-paced",
+      "content": "<h3>Step 2 - Add the entry point</h3>\n<p>Append the following code to tracker.py. Use a temporary directory for this first run so that no existing files are overwritten. The program creates two sample courses, completes one lesson, writes the records and loads them again.</p>\n<h3>tracker.py - application entry point</h3>\n<pre><code>from tempfile import TemporaryDirectory</code></pre>\n<pre><code>def main():\n    courses = [Course(&#x27;Python&#x27;, 24), Course(&#x27;SQL&#x27;, 10)]\n    courses[0].complete()\n    with TemporaryDirectory() as folder:\n        path = Path(folder) / &#x27;progress.json&#x27;\n        save(courses, path)\n        restored = load(path)\n        for course in restored:\n            print(f&#x27;{course.title}: {course.completed}/&#x27;\n                  f&#x27;{course.total} ({course.percent:.1f}%)&#x27;)</code></pre>\n<pre><code>if __name__ == &#x27;__main__&#x27;:\n    main()</code></pre>\n<h3>Expected output</h3>\n<p>Python: 1/24 (4.2%) SQL: 0/10 (0.0%)</p>\n<h3>Test checklist</h3>\n<p>Construct Course(&quot;Python&quot;, 1) and call complete twice; completed must be 1. Construct Course(&quot;Python&quot;, 0); it must raise ValueError. Confirm that save and load preserve the title, count and total. Try loading malformed JSON and handle the error in the caller.</p>\n<h3>Extensions</h3>\n<p>Add a search function with casefold, a menu with choices to list courses and mark complete, and a permanent file in your practice directory. Handle FileNotFoundError by initializing sample data, and JSONDecodeError by reporting corrupt data without silently overwriting it.</p>\n<h3>Submission checklist</h3>\n<p>Submit tracker.py, test cases, a sample output and a short explanation of the classes and file format. A real multi-user application requires authentication, server-side validation and durable database transactions; this local prototype does not supply them.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [
+          {
+            "prompt": "Construct Course(\"Python\", 1) and call complete twice; completed must be 1. Construct Course(\"Python\", 0); it must raise ValueError. Confirm that save and load preserve the title, count and total. Try loading malformed JSON and handle the error in the caller.\nAdd a search function with casefold, a menu with choices to list courses and mark complete, and a permanent file in your practice directory. Handle FileNotFoundError by initializing sample data, and JSONDecodeError by reporting corrupt data without silently overwriting it.",
+            "starter": {
+              "python": "from dataclasses import dataclass, asdict\nfrom pathlib import Path\nimport json\n\n@dataclass\nclass Course:\n    title: str\n    total: int\n    completed: int = 0\n\n    def __post_init__(self):\n        if (not self.title.strip() or type(self.total) is not int\n                or type(self.completed) is not int\n                or not 0 <= self.completed <= self.total\n                or self.total <= 0):\n            raise ValueError('Invalid course record')\n\n    def complete(self):\n        if self.completed < self.total:\n            self.completed += 1\n\n    @property\n    def percent(self):\n        return 100 * self.completed / self.total\n\ndef save(courses, path):\n    rows = [asdict(course) for course in courses]\n    path.write_text(json.dumps(rows, indent=2), encoding='utf-8')\n\ndef load(path):\n    rows = json.loads(path.read_text(encoding='utf-8'))\n    return [Course(**row) for row in rows]\n\nfrom tempfile import TemporaryDirectory\n\ndef main():\n    courses = [Course('Python', 24), Course('SQL', 10)]\n    courses[0].complete()\n    with TemporaryDirectory() as folder:\n        path = Path(folder) / 'progress.json'\n        save(courses, path)\n        restored = load(path)\n        for course in restored:\n            print(f'{course.title}: {course.completed}/'\n                  f'{course.total} ({course.percent:.1f}%)')\n\nif __name__ == '__main__':\n    main()",
+              "stdin": "",
+              "localOnly": false,
+              "filename": "38-run-test-and-extend.py"
+            },
+            "solution": "Use the handbook submission checklist and expected output to verify the tracker.",
+            "load_solution": false
+          }
+        ],
+        "demo": {
+          "python": "from dataclasses import dataclass, asdict\nfrom pathlib import Path\nimport json\n\n@dataclass\nclass Course:\n    title: str\n    total: int\n    completed: int = 0\n\n    def __post_init__(self):\n        if (not self.title.strip() or type(self.total) is not int\n                or type(self.completed) is not int\n                or not 0 <= self.completed <= self.total\n                or self.total <= 0):\n            raise ValueError('Invalid course record')\n\n    def complete(self):\n        if self.completed < self.total:\n            self.completed += 1\n\n    @property\n    def percent(self):\n        return 100 * self.completed / self.total\n\ndef save(courses, path):\n    rows = [asdict(course) for course in courses]\n    path.write_text(json.dumps(rows, indent=2), encoding='utf-8')\n\ndef load(path):\n    rows = json.loads(path.read_text(encoding='utf-8'))\n    return [Course(**row) for row in rows]\n\nfrom tempfile import TemporaryDirectory\n\ndef main():\n    courses = [Course('Python', 24), Course('SQL', 10)]\n    courses[0].complete()\n    with TemporaryDirectory() as folder:\n        path = Path(folder) / 'progress.json'\n        save(courses, path)\n        restored = load(path)\n        for course in restored:\n            print(f'{course.title}: {course.completed}/'\n                  f'{course.total} ({course.percent:.1f}%)')\n\nif __name__ == '__main__':\n    main()",
+          "stdin": "",
+          "localOnly": false,
+          "filename": "38-run-test-and-extend.py"
+        }
+      }
+    },
+    {
+      "title": "Python knowledge check",
+      "module": "Final Assessment",
+      "page_start": 39,
+      "page_end": 39,
+      "duration": "Self-paced",
+      "content": "<p>Answer each question before checking the solutions. Award one mark per correct answer. Suggested practice target: at least 16/20; revisit any topic you cannot explain.</p>\n<p>01. What does print(7 // 2) display?</p>\n<p>02. What type does input() return?</p>\n<p>03. What is the output of bool(&quot;False&quot;)?</p>\n<p>04. What is the difference between = and ==?</p>\n<p>05. Why use return in a function?</p>\n<p>06. What is the result of list(range(2, 8, 2))?</p>\n<p>07. How can a list be copied shallowly?</p>\n<p>08. How do you create a one-item tuple?</p>\n<p>09. How do you create an empty set?</p>\n<p>10. How can a missing dictionary key be handled?</p>\n<p>11. What is a class instance?</p>\n<p>12. What is the purpose of super()?</p>\n<p>13. What is polymorphism?</p>\n<p>14. What does @abstractmethod do?</p>\n<p>15. How does a property setter help?</p>\n<p>16. Which exception does int(&quot;abc&quot;) raise?</p>\n<p>17. Why use a lock with shared thread state?</p>\n<p>18. What signals iterator exhaustion?</p>\n<p>19. What does yield do?</p>\n<p>20. Why open a file using with?</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": [],
+        "quiz": [
+          {
+            "number": 1,
+            "prompt": "What does print(7 // 2) display?",
+            "answer": "3. Floor division rounds down."
+          },
+          {
+            "number": 2,
+            "prompt": "What type does input() return?",
+            "answer": "str."
+          },
+          {
+            "number": 3,
+            "prompt": "What is the output of bool(\"False\")?",
+            "answer": "True, because the string is nonempty."
+          },
+          {
+            "number": 4,
+            "prompt": "What is the difference between = and ==?",
+            "answer": "= binds a value; == compares values."
+          },
+          {
+            "number": 5,
+            "prompt": "Why use return in a function?",
+            "answer": "To give a value back to the caller."
+          },
+          {
+            "number": 6,
+            "prompt": "What is the result of list(range(2, 8, 2))?",
+            "answer": "[2, 4, 6]."
+          },
+          {
+            "number": 7,
+            "prompt": "How can a list be copied shallowly?",
+            "answer": "Use a.copy() or a[:]."
+          },
+          {
+            "number": 8,
+            "prompt": "How do you create a one-item tuple?",
+            "answer": "(value,) includes a trailing comma."
+          },
+          {
+            "number": 9,
+            "prompt": "How do you create an empty set?",
+            "answer": "set(), not {}."
+          },
+          {
+            "number": 10,
+            "prompt": "How can a missing dictionary key be handled?",
+            "answer": "Use mapping.get(key, default)."
+          },
+          {
+            "number": 11,
+            "prompt": "What is a class instance?",
+            "answer": "An individual object created from a class."
+          },
+          {
+            "number": 12,
+            "prompt": "What is the purpose of super()?",
+            "answer": "Delegate method lookup according to the MRO."
+          },
+          {
+            "number": 13,
+            "prompt": "What is polymorphism?",
+            "answer": "A common operation with type-specific behavior."
+          },
+          {
+            "number": 14,
+            "prompt": "What does @abstractmethod do?",
+            "answer": "Requires concrete subclasses to implement the method."
+          },
+          {
+            "number": 15,
+            "prompt": "How does a property setter help?",
+            "answer": "It controls and validates attribute updates."
+          },
+          {
+            "number": 16,
+            "prompt": "Which exception does int(\"abc\") raise?",
+            "answer": "ValueError."
+          },
+          {
+            "number": 17,
+            "prompt": "Why use a lock with shared thread state?",
+            "answer": "To protect critical sections against races."
+          },
+          {
+            "number": 18,
+            "prompt": "What signals iterator exhaustion?",
+            "answer": "StopIteration (unless next has a default)."
+          },
+          {
+            "number": 19,
+            "prompt": "What does yield do?",
+            "answer": "Produces a value and suspends generator execution."
+          },
+          {
+            "number": 20,
+            "prompt": "Why open a file using with?",
+            "answer": "It closes the file automatically when the block exits."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Answer key",
+      "module": "Final Assessment",
+      "page_start": 40,
+      "page_end": 40,
+      "duration": "Self-paced",
+      "content": "<p>01. 3. Floor division rounds down.</p>\n<p>02. str.</p>\n<p>03. True, because the string is nonempty.</p>\n<p>04. = binds a value; == compares values.</p>\n<p>05. To give a value back to the caller.</p>\n<p>06. [2, 4, 6].</p>\n<p>07. Use a.copy() or a[:].</p>\n<p>08. (value,) includes a trailing comma.</p>\n<p>09. set(), not {}.</p>\n<p>10. Use mapping.get(key, default).</p>\n<p>11. An individual object created from a class.</p>\n<p>12. Delegate method lookup according to the MRO.</p>\n<p>13. A common operation with type-specific behavior.</p>\n<p>14. Requires concrete subclasses to implement the method.</p>\n<p>15. It controls and validates attribute updates.</p>\n<p>16. ValueError.</p>\n<p>17. To protect critical sections against races.</p>\n<p>18. StopIteration (unless next has a default).</p>\n<p>19. Produces a value and suspends generator execution.</p>\n<p>20. It closes the file automatically when the block exits.</p>\n<h3>Next practice step</h3>\n<p>Rework any missed questions without notes. Complete the capstone and demonstrate its validation, file storage and course progress calculations to a classmate or instructor.</p>",
+      "practice": {
+        "subject": "Python",
+        "tasks": []
+      }
+    }
+  ]
+}
